@@ -1,0 +1,132 @@
+{
+  "id": "level07_meet_team",
+  "level": 7,
+  "title": "Level 07: Meet the Team — Sinkronisasi Sore & Arunika Night",
+  "defaultBackgroundId": "office/main-evening.png",
+  "startLineId": "l7_sync_1",
+  "onCompleteFlag": "l7_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 7,
+    "title": "Level 07 Complete — Meet the Team",
+    "subtitle": "Kamu berhasil menjembatani idealisme desain Maya dengan realitas teknis Kevin, sekaligus mempererat hubungan tim!",
+    "achievementTitle": "Bridge Builder",
+    "achievementDesc": "Menyelaraskan Product Design & Engineering serta meluangkan waktu santai di malam Kota Arunika.",
+    "xpReward": 180,
+    "coinsReward": 220,
+    "unlockedLevel": 8
+  },
+  "lines": {
+    "l7_sync_1": {
+      "id": "l7_sync_1",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Aku sudah bikin prototipe layar kasir baru dengan animasi transisi mulus dan kartu stok interaktif! Pemilik warung pasti langsung jatuh cinta melihat tampilannya.",
+      "nextLineId": "l7_sync_2"
+    },
+    "l7_sync_2": {
+      "id": "l7_sync_2",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "surprised", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Desainnya keren, Maya, tapi jujur—banyak HP Android milik warung masih RAM 2GB, dan modul inventaris kita punya tech debt yang perlu dirapikan dulu. Kalau semua animasi masuk sprint ini, rilis bisa molor.",
+      "nextLineId": "l7_sync_choice"
+    },
+    "l7_sync_choice": {
+      "id": "l7_sync_choice",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "neutral", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Sinkronisasi Lintas Fungsi",
+      "speakerRole": "Product · Design · Tech",
+      "text": "Bagaimana caramu menengahi idealisme desain Maya dan batasan teknis Kevin?",
+      "choices": [
+        {
+          "id": "l7_c_phased",
+          "label": "\"Kita pecah dua fase aja, Sprint 1 fokus alur stok ringan sambil bereskan tech debt, lalu animasi polish masuk iterasi berikutnya.\"",
+          "effects": {
+            "metrics": { "teamTrust": 8, "productQuality": 6, "deliveryProgress": 5 },
+            "relationship": { "npcId": "kevin_park", "friendship": 14, "emotionalConnection": 6 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l7_night_intro"
+        },
+        {
+          "id": "l7_c_design_lite",
+          "label": "\"Kita pertahankan layout visual Maya yang paling membantu kejelasan tombol, tapi pangkas animasi berat agar lancar di HP 2GB.\"",
+          "effects": {
+            "metrics": { "productQuality": 7, "teamTrust": 7, "playerReputation": 4 },
+            "relationship": { "npcId": "maya_putri", "friendship": 14, "emotionalConnection": 6 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l7_night_intro"
+        }
+      ]
+    },
+    "l7_night_intro": {
+      "id": "l7_night_intro",
+      "backgroundId": "city/street-night.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Arunika Street — Malam",
+      "text": "Lega banget akhirnya sepakat! Jam sudah menunjukkan malam dan lampu jalan Arunika lagi cantik banget. Sebelum pulang ke Harmoni Residence, mau ngopi santai sebentar dengan siapa?",
+      "choices": [
+        {
+          "id": "l7_hangout_kevin",
+          "label": "Ngopi malam santai bersama Kevin Park di sudut kedai kopi.",
+          "effects": {
+            "relationship": { "npcId": "kevin_park", "friendship": 18, "emotionalConnection": 10 },
+            "metrics": { "teamTrust": 3 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l7_hangout_done"
+        },
+        {
+          "id": "l7_hangout_maya",
+          "label": "Jalan santai & beli gelato bersama Maya Putri di trotoar Arunika.",
+          "effects": {
+            "relationship": { "npcId": "maya_putri", "friendship": 18, "emotionalConnection": 10 },
+            "metrics": { "teamTrust": 3 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l7_hangout_done"
+        },
+        {
+          "id": "l7_hangout_olivia",
+          "label": "Mampir minum teh hangat bersama Olivia Chen yang baru keluar kantor.",
+          "effects": {
+            "relationship": { "npcId": "olivia_chen", "friendship": 18, "emotionalConnection": 10 },
+            "metrics": { "stakeholderTrust": 3 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l7_hangout_done"
+        }
+      ]
+    },
+    "l7_hangout_done": {
+      "id": "l7_hangout_done",
+      "backgroundId": "city/street-night.png",
+      "activeSpeakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Obrolan santai di luar topik pekerjaan membuat suasana terasa jauh lebih hangat. Perlahan, rekan kerjamu di Kataloka Digital mulai terasa seperti sahabat sejati.",
+      "nextLineId": null
+    }
+  }
+}

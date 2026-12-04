@@ -1,0 +1,99 @@
+{
+  "id": "level10_first_demo",
+  "level": 10,
+  "title": "Level 10: First Demo — Penutup Chapter 1",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l10_start",
+  "onCompleteFlag": "chapter1_demo_done",
+  "levelCompleteReward": {
+    "levelCompleted": 10,
+    "title": "Chapter 1 Complete — First Day, New Life",
+    "subtitle": "Selamat! Kamu telah membuktikan dirimu sebagai Product Manager yang tangguh di Kataloka Digital!",
+    "achievementTitle": "Junior PM Ready",
+    "achievementDesc": "Menuntaskan seluruh 10 level Chapter 1 dan mempresentasikan First Demo Kataloka Bisnis di hadapan CEO.",
+    "xpReward": 300,
+    "coinsReward": 500,
+    "unlockedLevel": 10,
+    "isChapterComplete": true,
+    "nextChapterTeaser": {
+      "title": "Chapter 2: Growing Pains",
+      "description": "Kataloka Bisnis mulai dipakai ribuan UMKM di luar Arunika! Tantangan baru menanti: scaling tim, A/B testing eksperimen growth bersama Daniel, serta kelanjutan cerita pertemanan & slow-burn romance."
+    }
+  },
+  "lines": {
+    "l10_start": {
+      "id": "l10_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Selamat pagi semuanya! Hari ini adalah momen puncak minggu pertamamu, First Demo Kataloka Bisnis di hadapan Sarah Williams, Kevin, Maya, Daniel, dan Nina.",
+      "nextLineId": "l10_sarah_q"
+    },
+    "l10_sarah_q": {
+      "id": "l10_sarah_q",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "thinking", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Demo perbaikan stok offline, notifikasi stok menipis, dan onboarding cepat terlihat sangat solid! Aku punya satu pertanyaan strategis buatmu, mengapa kamu memprioritaskan perbaikan fondasi operasional ini dibanding langsung membangun fitur ekspansi besar?",
+      "choices": [
+        {
+          "id": "l10_c_retention",
+          "label": "\"Karena data wawancara Nina & Maya menunjukkan masalah stok adalah penyebab utama churn UMKM. Memperkuat retensi inti adalah fondasi terkuat sebelum kita scale.\"",
+          "effects": {
+            "metrics": {
+              "productQuality": 8,
+              "teamTrust": 8,
+              "stakeholderTrust": 10,
+              "deliveryProgress": 10,
+              "companyPerformance": 10,
+              "playerReputation": 10
+            },
+            "relationship": { "npcId": "sarah_williams", "friendship": 16, "emotionalConnection": 8 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l10_finale"
+        },
+        {
+          "id": "l10_c_balanced",
+          "label": "\"Dengan kapasitas 12 pts, kombinasi perbaikan bug kritis dan quick win onboarding memberi dampak bisnis tertinggi sekaligus menjaga kecepatan tim engineering tetap sehat.\"",
+          "effects": {
+            "metrics": {
+              "productQuality": 7,
+              "teamTrust": 10,
+              "stakeholderTrust": 9,
+              "deliveryProgress": 10,
+              "companyPerformance": 9,
+              "playerReputation": 10
+            },
+            "relationship": { "npcId": "olivia_chen", "friendship": 16, "emotionalConnection": 8 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l10_finale"
+        }
+      ]
+    },
+    "l10_finale": {
+      "id": "l10_finale",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Jawaban yang tajam, berbasis pengguna, sekaligus sadar kapasitas bisnis. Seluruh tim bertepuk tangan—selamat! Kamu resmi lulus minggu pertama dan siap memimpin tantangan lebih besar di Kataloka Digital!",
+      "nextLineId": null
+    }
+  }
+}

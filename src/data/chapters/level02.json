@@ -1,0 +1,153 @@
+{
+  "id": "level02_first_day",
+  "level": 2,
+  "title": "Level 02: First Day at Kataloka Digital",
+  "defaultBackgroundId": "office/lobby-day.png",
+  "startLineId": "l2_lobby_1",
+  "onCompleteFlag": "l2_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 2,
+    "title": "Level 02 Complete — First Day",
+    "subtitle": "Kamu resmi berkenalan dengan seluruh tim inti Kataloka Digital!",
+    "achievementTitle": "Team Player",
+    "achievementDesc": "Berkenalan dengan Sarah, Olivia, Kevin, Maya, Daniel, dan Nina di hari pertama.",
+    "xpReward": 120,
+    "coinsReward": 150,
+    "unlockedLevel": 3
+  },
+  "lines": {
+    "l2_lobby_1": {
+      "id": "l2_lobby_1",
+      "backgroundId": "office/lobby-day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Selamat datang di Kataloka Digital! Senang sekali akhirnya bisa menyambutmu langsung di lobi pagi ini. Semangat untuk hari pertamamu?",
+      "nextLineId": "l2_lobby_2"
+    },
+    "l2_lobby_2": {
+      "id": "l2_lobby_2",
+      "backgroundId": "office/lobby-day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "neutral", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Pagi. Aku Olivia, Head of Product. Hari ini kita mulai ringan dulu, kenalan sama seluruh lead lintas fungsi supaya kamu memahami ritme kerja 35 orang di sini.",
+      "nextLineId": "l2_lobby_choice"
+    },
+    "l2_lobby_choice": {
+      "id": "l2_lobby_choice",
+      "backgroundId": "office/lobby-day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Ada yang ingin kamu sampaikan sebelum kita masuk ke ruang kerja utama?",
+      "choices": [
+        {
+          "id": "l2_c1_learn",
+          "label": "\"Terima kasih sambutannya! Aku siap mendengarkan dan belajar dari seluruh tim.\"",
+          "effects": {
+            "metrics": { "teamTrust": 4, "stakeholderTrust": 4 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 10, "emotionalConnection": 4 },
+            "storyFlags": { "sarah_intro_done": true, "olivia_briefing_done": true }
+          },
+          "nextLineId": "l2_office_kevin"
+        },
+        {
+          "id": "l2_c2_impact",
+          "label": "\"Tidak sabar langsung ikut mendorong pertumbuhan Kataloka Bisnis untuk UMKM!\"",
+          "effects": {
+            "metrics": { "stakeholderTrust": 5, "companyPerformance": 3 },
+            "relationship": { "npcId": "sarah_williams", "friendship": 10, "emotionalConnection": 4 },
+            "storyFlags": { "sarah_intro_done": true, "olivia_briefing_done": true }
+          },
+          "nextLineId": "l2_office_kevin"
+        }
+      ]
+    },
+    "l2_office_kevin": {
+      "id": "l2_office_kevin",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "neutral", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Hei, aku Kevin dari tim engineering. Kalau nanti kita menyusun backlog, kabari aku lebih awal ya—terutama soal modul inventaris yang lagi lumayan padat.",
+      "nextLineId": "l2_office_maya"
+    },
+    "l2_office_maya": {
+      "id": "l2_office_maya",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Halo!! Aku Maya, Product Designer! Jangan kaget lihat papan tulis penuh sticky notes ya—itu semua catatan riset kita bareng pemilik warung di Arunika!",
+      "nextLineId": "l2_office_daniel"
+    },
+    "l2_office_daniel": {
+      "id": "l2_office_daniel",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
+        { "characterId": "nina", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "daniel_carter",
+      "speakerName": "Daniel Carter",
+      "speakerRole": "Growth Lead",
+      "text": "Welcome aboard! Aku Daniel, pegang Growth. Begitu fitur baru rilis, kita bakal sering lihat funnel akuisisi dan retensi bareng. Siap kejar target kuartal ini?",
+      "nextLineId": "l2_office_nina"
+    },
+    "l2_office_nina": {
+      "id": "l2_office_nina",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "surprised", "slot": "left" },
+        { "characterId": "nina", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "nina",
+      "speakerName": "Nina",
+      "speakerRole": "Customer Success Lead",
+      "text": "Haha, tenang Daniel, baru hari pertama! Hai, aku Nina dari Customer Success. Kapan pun kamu butuh insight langsung dari pemilik toko & UMKM, mampir aja ke tim CS ya!",
+      "effects": {
+        "storyFlags": {
+          "kevin_intro_done": true,
+          "maya_intro_done": true,
+          "daniel_intro_done": true,
+          "nina_intro_done": true
+        },
+        "advanceTime": 60
+      },
+      "nextLineId": "l2_wrap"
+    },
+    "l2_wrap": {
+      "id": "l2_wrap",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "center" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Bagus, semua sudah saling kenal. Setelah ini, temui aku dan Maya di Ruang Rapat untuk sesi Product Walkthrough Kataloka Bisnis!",
+      "nextLineId": null
+    }
+  }
+}

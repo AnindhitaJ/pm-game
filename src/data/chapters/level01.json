@@ -1,0 +1,179 @@
+{
+  "openingCinematic": {
+    "id": "opening_cinematic",
+    "level": 1,
+    "title": "Welcome to Arunika",
+    "defaultBackgroundId": "city/street-day.png",
+    "startLineId": "train_1",
+    "lines": {
+      "train_1": {
+        "id": "train_1",
+        "backgroundId": "city/street-day.png",
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Kereta pagi meluncur pelan memasuki Kota Arunika. Di balik jendela, gedung-gedung kaca kawasan bisnis berpadu dengan pepohonan tropis dan warung kopi yang baru buka.",
+        "nextLineId": "train_2"
+      },
+      "train_2": {
+        "id": "train_2",
+        "backgroundId": "city/street-day.png",
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Di pangkuanmu ada surat penerimaan kerja dari Kataloka Digital — startup 35 orang yang membangun Kataloka Bisnis untuk UMKM Indonesia. Besok adalah hari pertamamu sebagai Product Manager.",
+        "nextLineId": "train_choice"
+      },
+      "train_choice": {
+        "id": "train_choice",
+        "backgroundId": "city/street-day.png",
+        "activeSpeakerId": "protagonist",
+        "speakerName": "Monolog Internal",
+        "text": "Saat kereta berhenti di Stasiun Arunika Sentral, satu pikiran terlintas di kepalamu...",
+        "choices": [
+          {
+            "id": "mindset_excited",
+            "label": "\"I can't believe I'm finally here.\"",
+            "introMindset": "excited",
+            "effects": {
+              "storyFlags": { "intro_mindset": "excited" }
+            },
+            "nextLineId": null
+          },
+          {
+            "id": "mindset_determined",
+            "label": "\"Okay, let's make this work.\"",
+            "introMindset": "determined",
+            "effects": {
+              "storyFlags": { "intro_mindset": "determined" }
+            },
+            "nextLineId": null
+          },
+          {
+            "id": "mindset_cautious",
+            "label": "\"I hope I made the right decision.\"",
+            "introMindset": "cautious",
+            "effects": {
+              "storyFlags": { "intro_mindset": "cautious" }
+            },
+            "nextLineId": null
+          }
+        ]
+      }
+    }
+  },
+  "lookAround": {
+    "id": "l1_look_around",
+    "level": 1,
+    "title": "Harmoni Residence",
+    "defaultBackgroundId": "apartment/main-day.png",
+    "startLineId": "look_1",
+    "onCompleteFlag": "l1_looked_around",
+    "lines": {
+      "look_1": {
+        "id": "look_1",
+        "backgroundId": "apartment/main-day.png",
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Cahaya pagi masuk lewat jendela besar Harmoni Residence, menerangi sudut kamar studionya. Meja kerja masih kosong menunggu laptopmu, dan kulkas kecil di sudut baru terisi dua botol air mineral.",
+        "nextLineId": "look_2"
+      },
+      "look_2": {
+        "id": "look_2",
+        "backgroundId": "apartment/main-day.png",
+        "activeSpeakerId": "protagonist",
+        "speakerName": "Pikiranmu",
+        "text": "Masih sederhana, tapi tempat ini terasa hangat. Begitu kardus pindahan dibongkar dan dekorasi terpasang, kamar ini pasti terasa seperti rumah.",
+        "nextLineId": null
+      }
+    }
+  },
+  "unpackBox": {
+    "id": "l1_unpack_box",
+    "level": 1,
+    "title": "Unpack Moving Box",
+    "defaultBackgroundId": "apartment/main-day.png",
+    "startLineId": "box_1",
+    "onCompleteFlag": "l1_unpacked_box",
+    "lines": {
+      "box_1": {
+        "id": "box_1",
+        "backgroundId": "apartment/main-day.png",
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Kamu membuka kardus pindahan terakhir di lantai Harmoni Residence. Ada satu barang favorit yang ingin kamu pasang lebih dulu untuk menghidupkan suasana kamar.",
+        "choices": [
+          {
+            "id": "decor_purple_lamp",
+            "label": "Purple Lamp — Lampu meja ungu lembut untuk suasana malam yang tenang.",
+            "starterDecor": "purple_lamp",
+            "effects": {
+              "storyFlags": { "l1_unpacked_box": true, "starter_decor": "purple_lamp" }
+            },
+            "nextLineId": "box_done"
+          },
+          {
+            "id": "decor_little_plant",
+            "label": "Little Plant — Tanaman sukulen mungil di dekat jendela.",
+            "starterDecor": "little_plant",
+            "effects": {
+              "storyFlags": { "l1_unpacked_box": true, "starter_decor": "little_plant" }
+            },
+            "nextLineId": "box_done"
+          },
+          {
+            "id": "decor_wall_art",
+            "label": "Wall Art — Poster ilustrasi kota Arunika di dinding tengah.",
+            "starterDecor": "wall_art",
+            "effects": {
+              "storyFlags": { "l1_unpacked_box": true, "starter_decor": "wall_art" }
+            },
+            "nextLineId": "box_done"
+          }
+        ]
+      },
+      "box_done": {
+        "id": "box_done",
+        "backgroundId": "apartment/main-day.png",
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Sempurna! Dekorasi pertamamu sudah terpasang rapi di Harmoni Residence. Sekarang kamar ini mulai punya karaktermu sendiri.",
+        "nextLineId": null
+      }
+    }
+  },
+  "getSomeRest": {
+    "id": "l1_get_rest",
+    "level": 1,
+    "title": "First Night in Arunika",
+    "defaultBackgroundId": "apartment/main-night.png",
+    "startLineId": "night_1",
+    "onCompleteFlag": "l1_completed",
+    "levelCompleteReward": {
+      "levelCompleted": 1,
+      "title": "Level 01 Complete — Welcome to Arunika",
+      "subtitle": "Kamu telah menetap di Harmoni Residence dan siap memulai hari pertama di Kataloka Digital!",
+      "achievementTitle": "First Steps",
+      "achievementDesc": "Menyelesaikan malam pertama di Kota Arunika & siap masuk kantor.",
+      "xpReward": 100,
+      "coinsReward": 150,
+      "unlockedLevel": 2
+    },
+    "lines": {
+      "night_1": {
+        "id": "night_1",
+        "backgroundId": "apartment/main-night.png",
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Lampu-lampu Kota Arunika mulai berkelip di luar jendela. Jadwal onboarding dari HR Kataloka Digital sudah tercatat rapi untuk besok pagi pukul 09:00.",
+        "nextLineId": "night_2"
+      },
+      "night_2": {
+        "id": "night_2",
+        "backgroundId": "apartment/main-night.png",
+        "activeSpeakerId": "protagonist",
+        "speakerName": "Pikiranmu",
+        "text": "Tarik napas pelan... Besok perjalanan baruku sebagai Product Manager di Kataloka Digital resmi dimulai. Selamat malam, Arunika.",
+        "nextLineId": null
+      }
+    }
+  }
+}

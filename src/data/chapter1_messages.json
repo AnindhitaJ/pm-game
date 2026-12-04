@@ -1,0 +1,265 @@
+{
+  "chapter": 1,
+  "threads": [
+    {
+      "id": "hr_kataloka",
+      "title": "HR Kataloka Digital",
+      "subtitle": "People & Onboarding Team",
+      "isGroup": false,
+      "avatarInitials": "HR",
+      "avatarColor": "#7252A5"
+    },
+    {
+      "id": "kataloka_team",
+      "title": "Kataloka Product Team",
+      "subtitle": "Sarah, Olivia, Kevin, Maya, Daniel, Nina",
+      "isGroup": true,
+      "avatarInitials": "KT",
+      "avatarColor": "#A88BCB"
+    },
+    {
+      "id": "olivia_chen",
+      "title": "Olivia Chen",
+      "subtitle": "Head of Product",
+      "isGroup": false,
+      "avatarInitials": "OC",
+      "avatarColor": "#E8B8C6"
+    },
+    {
+      "id": "daniel_carter",
+      "title": "Daniel Carter",
+      "subtitle": "Growth Lead · Urgent Request",
+      "isGroup": false,
+      "avatarInitials": "DC",
+      "avatarColor": "#2D8A8A"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg_hr_onboarding_1",
+      "threadId": "hr_kataloka",
+      "senderName": "HR Kataloka Digital",
+      "senderRole": "People Ops",
+      "text": "Halo! Selamat datang di Kota Arunika & Harmoni Residence. Kami sudah menyiapkan jadwal onboarding hari Selasa pukul 09:00 di Lobi Kataloka Digital. Apakah kamu sudah menerima detailnya?",
+      "timestamp": "16:30"
+    },
+    {
+      "id": "msg_team_welcome",
+      "threadId": "kataloka_team",
+      "senderName": "Sarah Williams",
+      "senderRole": "CEO",
+      "text": "Selamat pagi semuanya! Hari ini PM baru kita resmi bergabung di Kataloka Digital. Mari sambut dengan hangat dan bantu onboarding ke produk Kataloka Bisnis.",
+      "timestamp": "07:05"
+    },
+    {
+      "id": "msg_team_maya_hi",
+      "threadId": "kataloka_team",
+      "senderName": "Maya Putri",
+      "senderRole": "Product Designer",
+      "text": "Selamat bergabung! Tidak sabar kolaborasi riset UMKM bareng nanti di kantor.",
+      "timestamp": "07:08"
+    },
+    {
+      "id": "msg_olivia_day1_task",
+      "threadId": "olivia_chen",
+      "senderName": "Olivia Chen",
+      "senderRole": "Head of Product",
+      "text": "Pagi! Untuk tugas pertamamu (Level 1–2), kenali produk Kataloka Bisnis dan bantu kita memilah kebutuhan utama pengguna UMKM. Kalau sudah siap, langsung berangkat ke kantor ya—temui aku di area meeting.",
+      "timestamp": "07:10"
+    },
+    {
+      "id": "msg_team_arrived_office",
+      "threadId": "kataloka_team",
+      "senderName": "Nina",
+      "senderRole": "Customer Success Lead",
+      "text": "Info terbaru, pagi ini masuk 14 tiket baru dari pemilik warung & toko kelontong soal pencatatan stok harian di Kataloka Bisnis. Sudah aku rangkum buat diskusi discovery!",
+      "timestamp": "09:05",
+      "unlockCondition": {
+        "location": "business_district"
+      }
+    },
+    {
+      "id": "msg_olivia_after_briefing",
+      "threadId": "olivia_chen",
+      "senderName": "Olivia Chen",
+      "senderRole": "Head of Product",
+      "text": "Diskusi yang bagus tadi! Langkah selanjutnya, coba ngobrol dengan Kevin Park di area engineering supaya kita punya gambaran realistis soal kondisi codebase dan kapasitas sprint minggu ini.",
+      "timestamp": "09:35",
+      "unlockCondition": {
+        "requiredFlags": ["olivia_briefing_done"]
+      }
+    },
+    {
+      "id": "msg_team_after_kevin",
+      "threadId": "kataloka_team",
+      "senderName": "Kevin Park",
+      "senderRole": "Tech Lead",
+      "text": "Baru selesai sinkronisasi awal dengan PM baru kita. Tim engineering siap ikut sesi discovery UMKM supaya estimasi requirement nanti lebih akurat.",
+      "timestamp": "10:15",
+      "unlockCondition": {
+        "requiredFlags": ["kevin_intro_done"]
+      }
+    },
+    {
+      "id": "msg_olivia_day2_morning",
+      "threadId": "olivia_chen",
+      "senderName": "Olivia Chen",
+      "senderRole": "Head of Product",
+      "text": "Selamat pagi di hari kedua! Semoga istirahatmu cukup semalam. Hari ini kita lanjut mempertajam User Needs dan menyusun backlog prioritas pertama.",
+      "timestamp": "07:05",
+      "unlockCondition": {
+        "minDay": 2
+      }
+    },
+    {
+      "id": "msg_olivia_after_case1",
+      "threadId": "olivia_chen",
+      "senderName": "Olivia Chen",
+      "senderRole": "Head of Product",
+      "text": "Keren! Hasil penyaringan permintaan UMKM kamu di Kataloka Workspace sudah masuk. Sekarang coba buka Case 2 di laptop untuk menyusun Sprint Backlog pertama bersama Kevin.",
+      "timestamp": "11:30",
+      "unlockCondition": {
+        "requiredFlags": ["case_1_done"]
+      }
+    },
+    {
+      "id": "msg_daniel_urgent_flash_sale",
+      "threadId": "daniel_carter",
+      "senderName": "Daniel Carter",
+      "senderRole": "Growth Lead",
+      "text": "URGENT! Kita butuh fitur Promo Flash Sale masuk sprint minggu ini supaya target akuisisi UMKM kuartal ini langsung tembus! Bisa kita bahas sekarang di ruang kerja?",
+      "timestamp": "13:15",
+      "unlockCondition": {
+        "requiredFlags": ["l4_completed"]
+      }
+    },
+    {
+      "id": "msg_team_after_case2",
+      "threadId": "kataloka_team",
+      "senderName": "Sarah Williams",
+      "senderRole": "CEO",
+      "text": "Sprint Plan pertama Kataloka Bisnis sudah terkunci! Terima kasih buat kolaborasi rapi antara Product, Engineering, dan CS. Mari kita eksekusi dengan fokus!",
+      "timestamp": "14:00",
+      "unlockCondition": {
+        "requiredFlags": ["case_2_done"]
+      }
+    }
+  ],
+  "dailySchedule": [
+    {
+      "id": "sched_morning_check",
+      "time": "07:00",
+      "title": "Cek KataChat & persiapan pagi",
+      "locationLabel": "Harmoni Residence"
+    },
+    {
+      "id": "sched_olivia_briefing",
+      "time": "09:00",
+      "title": "Briefing Produk Kataloka Bisnis (Olivia Chen)",
+      "locationLabel": "Kataloka Digital Office",
+      "completedFlag": "olivia_briefing_done"
+    },
+    {
+      "id": "sched_kevin_sync",
+      "time": "10:30",
+      "title": "Sinkronisasi Teknis & Kapasitas Tim (Kevin Park)",
+      "locationLabel": "Kataloka Digital Office",
+      "completedFlag": "kevin_intro_done"
+    },
+    {
+      "id": "sched_case_1",
+      "time": "11:00",
+      "title": "Case 1: Saring Permintaan UMKM di Laptop",
+      "locationLabel": "Meja Kerja — Kataloka Workspace",
+      "completedFlag": "case_1_done"
+    },
+    {
+      "id": "sched_case_2",
+      "time": "13:30",
+      "title": "Case 2: Susun Sprint Backlog Pertama",
+      "locationLabel": "Meja Kerja — Kataloka Workspace",
+      "completedFlag": "case_2_done"
+    },
+    {
+      "id": "sched_evening_rest",
+      "time": "18:00",
+      "title": "Pulang ke Apartment & Istirahat",
+      "locationLabel": "Harmoni Residence"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "ms_discovery",
+      "levelRange": "Lv. 1–2",
+      "title": "Product Discovery",
+      "topic": "Memahami masalah inti operasional UMKM di Kataloka Bisnis.",
+      "minLevel": 1
+    },
+    {
+      "id": "ms_user_needs",
+      "levelRange": "Lv. 3–5",
+      "title": "User Needs",
+      "topic": "Menggali kebutuhan nyata pengguna bersama CS & Product Design.",
+      "minLevel": 3
+    },
+    {
+      "id": "ms_requirements",
+      "levelRange": "Lv. 6–8",
+      "title": "Requirement Gathering",
+      "topic": "Merumuskan spesifikasi fitur yang jelas & terukur.",
+      "minLevel": 6
+    },
+    {
+      "id": "ms_backlog",
+      "levelRange": "Lv. 9–10",
+      "title": "Backlog Management",
+      "topic": "Menyusun prioritas sprint yang realistis bersama tim engineering.",
+      "minLevel": 9
+    }
+  ],
+  "knowledgeCards": [
+    {
+      "id": "kc_problem_vs_solution",
+      "title": "Problem Statement vs. Solution",
+      "category": "PM Academy · Level 03",
+      "summary": "Problem Statement menjelaskan hambatan inti pengguna tanpa mengunci bentuk fitur tertentu, sehingga tim bebas menemukan solusi terbaik.",
+      "takeaways": [
+        "Gali alasan di balik permintaan fitur mentah (tanyakan 'kenapa' di balik tombol atau export Excel).",
+        "Problem yang tajam memudahkan Product Designer & Tech Lead merancang solusi yang ramping."
+      ],
+      "unlockFlag": "kc_problem_vs_solution"
+    },
+    {
+      "id": "kc_discovery_basics",
+      "title": "Product Discovery 101",
+      "category": "Product Discovery",
+      "summary": "Product Discovery memastikan tim membangun solusi yang tepat sebelum menghabiskan waktu membangunnya.",
+      "takeaways": [
+        "Pisahkan 'permintaan fitur' dari 'masalah inti pengguna'.",
+        "Validasi asumsi bersama pengguna nyata (UMKM) dan tim Customer Success."
+      ]
+    },
+    {
+      "id": "kc_prioritization_tradeoff",
+      "title": "Prioritas: User Needs vs. Stakeholder Push",
+      "category": "Prioritization",
+      "summary": "PM harus menyeimbangkan dorongan cepat dari bisnis dengan fondasi pengalaman pengguna yang sehat.",
+      "takeaways": [
+        "Fitur besar di atas alur dasar yang bermasalah akan meningkatkan churn.",
+        "Gunakan transparansi dampak & risiko saat berdiskusi dengan stakeholder."
+      ],
+      "unlockFlag": "olivia_briefing_done"
+    },
+    {
+      "id": "kc_engineering_alignment",
+      "title": "Kolaborasi PM & Engineering",
+      "category": "Delivery & Alignment",
+      "summary": "Melibatkan Tech Lead sejak awal membantu mengurangi kejutan teknis dan menjaga kesehatan codebase.",
+      "takeaways": [
+        "Sisihkan ruang untuk merapikan tech debt agar kecepatan delivery jangka panjang terjaga.",
+        "Hindari mengunci deadline sepihak tanpa estimasi kapasitas tim."
+      ],
+      "unlockFlag": "kevin_intro_done"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "characters": [
+    {
+      "id": "sarah_williams",
+      "name": "Sarah Williams",
+      "role": "CEO",
+      "personality": "Ambitious, charismatic",
+      "bio": "Pendiri Kataloka Digital yang visioner. Fokus mendorong Kataloka Bisnis menjadi tulang punggung digital UMKM di Arunika.",
+      "avatarInitials": "SW",
+      "avatarColor": "#4B3C9E",
+      "accentColor": "#E5A9B8",
+      "spriteColors": {
+        "shirt": "#8E44AD",
+        "hair": "#D4A359"
+      },
+      "officePosition": {
+        "col": 6,
+        "row": 8
+      },
+      "hangoutSpot": "Kopi Rooftop Business District"
+    },
+    {
+      "id": "olivia_chen",
+      "name": "Olivia Chen",
+      "role": "Head of Product",
+      "personality": "Analytical, disciplined",
+      "bio": "Mentor langsungmu di tim produk. Sangat menghargai keputusan berbasis riset pengguna, struktur yang jelas, dan empati terhadap UMKM.",
+      "avatarInitials": "OC",
+      "avatarColor": "#6D5BD0",
+      "accentColor": "#E5A9B8",
+      "spriteColors": {
+        "shirt": "#E5A9B8",
+        "hair": "#2D2640"
+      },
+      "officePosition": {
+        "col": 12,
+        "row": 8
+      },
+      "hangoutSpot": "Kedai Teh Matcha Arunika"
+    },
+    {
+      "id": "kevin_park",
+      "name": "Kevin Park",
+      "role": "Tech Lead",
+      "personality": "Quiet, logical, dependable",
+      "bio": "Arsitek teknis Kataloka Bisnis. Tidak banyak basa-basi, tapi sangat bisa diandalkan saat diajak merancang solusi yang realistis dan stabil.",
+      "avatarInitials": "KP",
+      "avatarColor": "#3B5998",
+      "accentColor": "#93B8E8",
+      "spriteColors": {
+        "shirt": "#93B8E8",
+        "hair": "#232033"
+      },
+      "officePosition": {
+        "col": 22,
+        "row": 7
+      },
+      "hangoutSpot": "Ramen & Coffee Corner"
+    },
+    {
+      "id": "maya_putri",
+      "name": "Maya Putri",
+      "role": "Product Designer",
+      "personality": "Creative, expressive",
+      "bio": "Desainer produk yang antusias turun langsung ke pasar dan warung untuk mengamati kebiasaan pengguna UMKM secara nyata.",
+      "avatarInitials": "MP",
+      "avatarColor": "#D97A96",
+      "accentColor": "#FAF3E7",
+      "spriteColors": {
+        "shirt": "#F2994A",
+        "hair": "#3B2820"
+      },
+      "officePosition": {
+        "col": 9,
+        "row": 13
+      },
+      "hangoutSpot": "Kafe Sketsa & Gelato"
+    },
+    {
+      "id": "daniel_carter",
+      "name": "Daniel Carter",
+      "role": "Growth Lead",
+      "personality": "Confident, competitive",
+      "bio": "Penggerak metrik akuisisi dan retensi. Menyukai eksperimen cepat dan angka pertumbuhan yang tajam untuk membuktikan dampak bisnis.",
+      "avatarInitials": "DC",
+      "avatarColor": "#2D8A8A",
+      "accentColor": "#93B8E8",
+      "spriteColors": {
+        "shirt": "#4EA89E",
+        "hair": "#5C4033"
+      },
+      "officePosition": {
+        "col": 25,
+        "row": 11
+      },
+      "hangoutSpot": "Bistro Cepat Saji Arunika"
+    },
+    {
+      "id": "nina",
+      "name": "Nina",
+      "role": "Customer Success Lead",
+      "personality": "Friendly, observant",
+      "bio": "Garda terdepan yang paling memahami keluh kesah dan cerita sukses pemilik warung pengguna Kataloka Bisnis setiap hari.",
+      "avatarInitials": "NN",
+      "avatarColor": "#7B68EE",
+      "accentColor": "#E5A9B8",
+      "spriteColors": {
+        "shirt": "#6FCF97",
+        "hair": "#2E2538"
+      },
+      "officePosition": {
+        "col": 27,
+        "row": 16
+      },
+      "hangoutSpot": "Warung Kopi Susu Langganan"
+    }
+  ]
+}

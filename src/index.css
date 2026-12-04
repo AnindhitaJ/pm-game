@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vn-purple: #7252A5;
+  --color-vn-lavender: #A88BCB;
+  --color-vn-lilac: #E8DDF3;
+  --color-vn-cream: #FFF5E8;
+  --color-vn-pink: #E8B8C6;
+  --color-vn-blue: #A8C5D5;
+  --color-vn-brown: #A77E62;
+  --color-vn-charcoal: #55505D;
+}
+
+html,
+body,
+#root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #2B2438;
+  color: #55505D;
+}
+
+img {
+  image-rendering: pixelated;
+}
+
+.pixel-panel {
+  border: 3px solid #7252A5;
+  background-color: #FFF5E8;
+  box-shadow: 4px 4px 0px #55505D;
+}
+
+.pixel-card {
+  border: 2px solid #7252A5;
+  background-color: #FFF5E8;
+  box-shadow: 3px 3px 0px rgba(85, 80, 93, 0.35);
+}
+
+.pixel-btn {
+  border: 2px solid #55505D;
+  box-shadow: 2px 2px 0px #55505D;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #55505D;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #55505D;
+}
+
+@keyframes vn-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vn-bust-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-vn-fade {
+  animation: vn-fade-in 0.45s ease-out both;
+}
+
+.animate-vn-bust {
+  animation: vn-bust-enter 0.28s ease-out both;
+}

@@ -1,0 +1,106 @@
+{
+  "id": "level05_first_request",
+  "level": 5,
+  "title": "Level 05: The First Request — Promo Flash Sale",
+  "defaultBackgroundId": "office/main-day.png",
+  "startLineId": "l5_intro",
+  "onCompleteFlag": "l5_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 5,
+    "title": "Level 05 Complete — The First Request",
+    "subtitle": "Kamu berhasil menavigasi permintaan mendesak stakeholder pertamamu dengan komunikasi yang terukur!",
+    "xpReward": 160,
+    "coinsReward": 200,
+    "unlockedLevel": 6
+  },
+  "lines": {
+    "l5_intro": {
+      "id": "l5_intro",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "daniel_carter",
+      "speakerName": "Daniel Carter",
+      "speakerRole": "Growth Lead",
+      "text": "Thanks sudah cepat merespons KataChat! Jadi begini, kampanye akuisisi UMKM kita bulan ini butuh dorongan cepat. Aku ingin kita segera merilis fitur \"Promo Flash Sale\" minggu ini juga supaya angka transaksi melonjak!",
+      "nextLineId": "l5_olivia_note"
+    },
+    "l5_olivia_note": {
+      "id": "l5_olivia_note",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "thinking", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Ide Daniel menarik untuk metrik jangka pendek, tapi ingat hasil risetmu bareng Nina tadi siang—banyak UMKM masih mengeluhkan stok tidak sinkron. Keputusan komunikasi ada di tanganmu sebagai PM.",
+      "nextLineId": "l5_choice"
+    },
+    "l5_choice": {
+      "id": "l5_choice",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "neutral", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "daniel_carter",
+      "speakerName": "Daniel Carter",
+      "speakerRole": "Growth Lead",
+      "text": "Gimana? Bisa langsung kita masukkan Promo Flash Sale ke sprint minggu ini?",
+      "choices": [
+        {
+          "id": "l5_c_validate",
+          "label": "\"Ide bagus untuk growth, Daniel! Yuk kita validasi dulu datanya bareng Nina & Olivia sambil memastikan fondasi stok aman agar promo tidak bikin kasir error.\"",
+          "effects": {
+            "metrics": { "stakeholderTrust": 5, "teamTrust": 6, "productQuality": 5 },
+            "relationship": { "npcId": "daniel_carter", "friendship": 14, "emotionalConnection": 6 },
+            "storyFlags": { "l5_strategy": "data_validation" },
+            "advanceTime": 30
+          },
+          "nextLineId": "l5_resp_validate"
+        },
+        {
+          "id": "l5_c_yes",
+          "label": "\"Siap Daniel, langsung kita masukkan ke sprint minggu ini supaya target growth langsung terkejar!\"",
+          "effects": {
+            "metrics": { "stakeholderTrust": 6, "deliveryProgress": 4, "teamTrust": -4, "productQuality": -3 },
+            "relationship": { "npcId": "daniel_carter", "friendship": 16, "emotionalConnection": 4 },
+            "storyFlags": { "l5_strategy": "immediate_yes" },
+            "advanceTime": 30
+          },
+          "nextLineId": "l5_resp_yes"
+        }
+      ]
+    },
+    "l5_resp_validate": {
+      "id": "l5_resp_validate",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "daniel_carter",
+      "speakerName": "Daniel Carter",
+      "speakerRole": "Growth Lead",
+      "text": "Fair enough! Kalau promo jalan tapi stok malah kacau, retensi juga bakal turun. Aku suka caramu menjelaskan trade-off-nya dengan data. Yuk kita masukkan dulu ke papan ide bersama request lain!",
+      "nextLineId": null
+    },
+    "l5_resp_yes": {
+      "id": "l5_resp_yes",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "surprised", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Daniel pasti senang, tapi pastikan kamu segera mengelompokkan seluruh ide yang menumpuk di laptop supaya tim engineering tidak kewalahan menghadapi scope yang membengkak.",
+      "nextLineId": null
+    }
+  }
+}

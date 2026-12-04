@@ -1,0 +1,91 @@
+{
+  "id": "level09_small_challenge",
+  "level": 9,
+  "title": "Level 09: A Small Challenge — Krisis Edge Case",
+  "defaultBackgroundId": "office/main-evening.png",
+  "startLineId": "l9_crisis_1",
+  "onCompleteFlag": "l9_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 9,
+    "title": "Level 09 Complete — A Small Challenge",
+    "subtitle": "Kamu telah mengambil keputusan trade-off kritis menjelang rilis. Besok saatnya First Demo di depan CEO!",
+    "xpReward": 200,
+    "coinsReward": 250,
+    "unlockedLevel": 10
+  },
+  "lines": {
+    "l9_crisis_1": {
+      "id": "l9_crisis_1",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "surprised", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Gawat—baru saja ditemukan edge case saat pengujian akhir! Jika kasir warung membatalkan transaksi persis ketika koneksi internet terputus, angka stok inventaris bisa tercatat ganda.",
+      "nextLineId": "l9_crisis_2"
+    },
+    "l9_crisis_2": {
+      "id": "l9_crisis_2",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Besok pagi kita ada First Demo di depan Sarah Williams. Memperbaiki edge case ini butuh waktu sehingga kita harus menunda satu fitur pelengkap, atau kita tetap kejar semua tenggat dengan risiko bug kecil. Apa keputusanmu?",
+      "choices": [
+        {
+          "id": "l9_c_quality",
+          "label": "Jaga Kualitas — Bereskan edge case stok inventaris sampai tuntas, dan potong fitur pelengkap minor dari demo besok.",
+          "effects": {
+            "metrics": { "productQuality": 9, "teamTrust": 7, "deliveryProgress": -2, "playerReputation": 5 },
+            "storyFlags": { "l9_tradeoff_choice": "protect_quality" },
+            "advanceTime": 60
+          },
+          "nextLineId": "l9_resp_quality"
+        },
+        {
+          "id": "l9_c_deadline",
+          "label": "Kejar Tenggat Rilis — Tampilkan semua fitur sesuai jadwal demo, beri catatan mitigasi sementara, dan perbaiki hotfix pasca-demo.",
+          "effects": {
+            "metrics": { "deliveryProgress": 9, "stakeholderTrust": 5, "productQuality": -4, "teamTrust": -2 },
+            "storyFlags": { "l9_tradeoff_choice": "hit_deadline" },
+            "advanceTime": 60
+          },
+          "nextLineId": "l9_resp_deadline"
+        }
+      ]
+    },
+    "l9_resp_quality": {
+      "id": "l9_resp_quality",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Keputusan yang tegas. Dengan fokus pada alur kasir inti, aku jamin besok pagi bug stok ganda sudah 100% beres sebelum First Demo dimulai!",
+      "nextLineId": null
+    },
+    "l9_resp_deadline": {
+      "id": "l9_resp_deadline",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Oke, kita siapkan transparansi risiko secara jujur di slide demo besok. Pastikan kamu siap menjelaskan alasan bisnisnya di hadapan Sarah Williams.",
+      "nextLineId": null
+    }
+  }
+}

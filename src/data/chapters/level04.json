@@ -1,0 +1,115 @@
+{
+  "id": "level04_understanding_users",
+  "level": 4,
+  "title": "Level 04: Understanding Users — Makan Siang di Warung",
+  "defaultBackgroundId": "restaurant/warung-lunch.png",
+  "startLineId": "l4_intro",
+  "onCompleteFlag": "l4_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 4,
+    "title": "Level 04 Complete — Understanding Users",
+    "subtitle": "Kamu berhasil menggali akar masalah nyata 3 pemilik UMKM lewat pertanyaan discovery yang tepat!",
+    "achievementTitle": "Empathy Listener",
+    "achievementDesc": "Ngobrol santai bareng Nina di Warung Arunika dan menggali pain point asli pengguna UMKM.",
+    "xpReward": 150,
+    "coinsReward": 180,
+    "unlockedLevel": 5
+  },
+  "lines": {
+    "l4_intro": {
+      "id": "l4_intro",
+      "backgroundId": "restaurant/warung-lunch.png",
+      "actors": [
+        { "characterId": "nina", "expression": "smile", "slot": "center" }
+      ],
+      "activeSpeakerId": "nina",
+      "speakerName": "Nina",
+      "speakerRole": "Customer Success Lead",
+      "text": "Enak kan makan siang di sini? Sambil nunggu pesanan datang, aku mau cerita dikit soal obrolanku kemarin sama 3 user kita—Ibu Sari yang punya warung kelontong, Pak Budi pemilik toko sembako, sama Mbak Rina dari kedai kopi.",
+      "nextLineId": "l4_transcript_1"
+    },
+    "l4_transcript_1": {
+      "id": "l4_transcript_1",
+      "backgroundId": "restaurant/warung-lunch.png",
+      "actors": [
+        { "characterId": "nina", "expression": "neutral", "slot": "center" }
+      ],
+      "activeSpeakerId": "nina",
+      "speakerName": "Cerita #1 — Ibu Sari (Warung Kelontong)",
+      "speakerRole": "Catatan Lapangan Nina",
+      "text": "Kata Ibu Sari, \"Mbak, tolong dong bikinin tombol cetak laporan bulanan yang gede! Tiap malam saya capek cocokin stok gula sama minyak yang suka ilang catatannya pas WiFi warung lagi mati.\"",
+      "nextLineId": "l4_transcript_2"
+    },
+    "l4_transcript_2": {
+      "id": "l4_transcript_2",
+      "backgroundId": "restaurant/warung-lunch.png",
+      "actors": [
+        { "characterId": "nina", "expression": "thinking", "slot": "center" }
+      ],
+      "activeSpeakerId": "nina",
+      "speakerName": "Cerita #2 & #3 — Pak Budi & Mbak Rina",
+      "speakerRole": "Catatan Lapangan Nina",
+      "text": "Terus Pak Budi minta fitur kamera scan barcode mahal biar cepat. Nah kalau Mbak Rina curhat, pas antrean kopi lagi ramai, kasirnya suka nggak ngeh bahan mana yang tinggal dikit—eh tahu-tahu susu habis jam 3 sore.",
+      "nextLineId": "l4_choice"
+    },
+    "l4_choice": {
+      "id": "l4_choice",
+      "backgroundId": "restaurant/warung-lunch.png",
+      "actors": [
+        { "characterId": "nina", "expression": "thinking", "slot": "center" }
+      ],
+      "activeSpeakerId": "nina",
+      "speakerName": "Nina",
+      "speakerRole": "Customer Success Lead",
+      "text": "Lucu ya, ketiganya langsung minta fitur ini-itu. Menurutmu, kalau nanti kita ngobrol lagi sama mereka, pertanyaan apa yang paling pas buat cari tahu akar masalah aslinya?",
+      "choices": [
+        {
+          "id": "l4_c_discovery",
+          "label": "\"Boleh ceritain momen terakhir pas stok nggak cocok atau tiba-tiba habis? Bagian mana yang paling bikin repot pas warung lagi ramai?\"",
+          "effects": {
+            "metrics": { "productQuality": 7, "teamTrust": 5, "playerReputation": 4 },
+            "relationship": { "npcId": "nina", "friendship": 14, "emotionalConnection": 8 },
+            "storyFlags": { "l4_discovery_quality": "high" },
+            "advanceTime": 60
+          },
+          "nextLineId": "l4_resp_good"
+        },
+        {
+          "id": "l4_c_leading",
+          "label": "\"Kalau minggu depan kami bikinin tombol Export PDF sama scan barcode, Ibu dan Bapak pasti langsung pakai tiap hari kan?\"",
+          "effects": {
+            "metrics": { "deliveryProgress": 3, "productQuality": -2 },
+            "relationship": { "npcId": "nina", "friendship": 6, "emotionalConnection": 2 },
+            "storyFlags": { "l4_discovery_quality": "leading" },
+            "advanceTime": 60
+          },
+          "nextLineId": "l4_resp_learn"
+        }
+      ]
+    },
+    "l4_resp_good": {
+      "id": "l4_resp_good",
+      "backgroundId": "restaurant/warung-lunch.png",
+      "actors": [
+        { "characterId": "nina", "expression": "smile", "slot": "center" }
+      ],
+      "activeSpeakerId": "nina",
+      "speakerName": "Nina",
+      "speakerRole": "Customer Success Lead",
+      "text": "Nah, mantap! Begitu ditanya cerita kejadian aslinya, langsung kelihatan masalah utamanya di stok offline sama pengingat stok menipis. Eh—HP-mu bunyi tuh, kayaknya ada chat urgent dari Daniel!",
+      "nextLineId": null
+    },
+    "l4_resp_learn": {
+      "id": "l4_resp_learn",
+      "backgroundId": "restaurant/warung-lunch.png",
+      "actors": [
+        { "characterId": "nina", "expression": "surprised", "slot": "center" }
+      ],
+      "activeSpeakerId": "nina",
+      "speakerName": "Nina",
+      "speakerRole": "Customer Success Lead",
+      "text": "Eits, hati-hati—kalau nanyanya gitu, biasanya user bakal jawab 'iya' karena sungkan, padahal masalah utamanya di stok offline & telat restock. Yuk kita catat insight-nya—eh, Daniel baru nge-chat urgent di KataChat tuh!",
+      "nextLineId": null
+    }
+  }
+}

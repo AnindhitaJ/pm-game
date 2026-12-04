@@ -1,0 +1,36 @@
+{
+  "id": "level06_too_many_ideas",
+  "level": 6,
+  "title": "Level 06: Too Many Ideas — Affinity Grouping",
+  "defaultBackgroundId": "office/main-day.png",
+  "startLineId": "l6_intro",
+  "onCompleteFlag": "l6_intro_seen",
+  "lines": {
+    "l6_intro": {
+      "id": "l6_intro",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "surprised", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Waduh, lihat papan ide kita! Ada 6 kartu permintaan fitur yang menumpuk dari Nina, Daniel, dan hasil observasi desainku — semuanya terlihat penting kalau dibaca sekaligus!",
+      "nextLineId": "l6_olivia"
+    },
+    "l6_olivia": {
+      "id": "l6_olivia",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "neutral", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Saatnya pakai teknik Affinity Grouping! Buka Laptop (Career Dashboard) lalu kelompokkan 6 kartu itu ke 3 kategori, yaitu Bug / Usability, Growth Experiment, dan Core UMKM Need.",
+      "nextLineId": null
+    }
+  }
+}

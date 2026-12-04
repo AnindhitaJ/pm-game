@@ -1,0 +1,36 @@
+{
+  "id": "level08_first_backlog",
+  "level": 8,
+  "title": "Level 08: The First Backlog — Sprint 1 Planning",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l8_intro",
+  "onCompleteFlag": "l8_intro_seen",
+  "lines": {
+    "l8_intro": {
+      "id": "l8_intro",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Semua riset UMKM, diskusi stakeholder, dan Affinity Grouping sudah siap. Sekarang saatnya mengunci Sprint 1 Backlog dengan kapasitas maksimal 12 story points dari tim Kevin.",
+      "nextLineId": "l8_kevin"
+    },
+    "l8_kevin": {
+      "id": "l8_kevin",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Buka Laptop → Product Backlog Board → Case 2 dan pilih 3 item prioritas terbaik (Impact vs. Effort) yang seimbang antara perbaikan bug inventaris dan fitur inti UMKM!",
+      "nextLineId": null
+    }
+  }
+}

@@ -1,0 +1,1078 @@
+import { create } from 'zustand';
+import rawShopData from '../data/apartment_shop.json';
+import rawLevelsData from '../data/chapter1_levels.json';
+import rawMessagesData from '../data/chapter1_messages.json';
+import rawCharactersData from '../data/characters.json';
+import {
+  END_TIME,
+  INITIAL_LOCATION,
+  INITIAL_PM_METRICS,
+  START_DAY,
+  START_TIME,
+} from '../data/constants';
+import { soundManager } from '../game/audio/soundManager';
+import type { DialogueEffect, NpcId, StoryFlagValue } from '../types/dialogue';
+import type {
+  CompleteCareerCasePayload,
+  GameState,
+  LocationId,
+  PMMetricKey,
+  SavedGameSnapshot,
+} from '../types/game';
+import {
+  DEFAULT_PLAYER_PROFILE,
+  type ApartmentShopData,
+  type ChapterLevelsData,
+  type DecorItemId,
+  type PlayerProfile,
+} from '../types/player';
+import type {
+  CharactersData,
+  NpcRelationshipState,
+} from '../types/relationship';
+import type {
+  ChapterMessagesData,
+  ChatMessageState,
+  ChatMessageTemplate,
+  ChatThreadId,
+} from '../types/smartphone';
+import type {
+  DialogueHistoryEntry,
+  LevelCompleteSummary,
+  StarterDecorId,
+} from '../types/vn';
+
+const SAVE_STORAGE_KEY = 'pm_simulator_save_v1';
+const SAVE_VERSION = 3;
+
+const chapter1Messages = rawMessagesData as ChapterMessagesData;
+const charactersData = rawCharactersData as CharactersData;
+const shopData = rawShopData as ApartmentShopData;
+const chapter1Levels = rawLevelsData as ChapterLevelsData;
+
+const clamp100 = (value: number): number => Math.max(0, Math.min(100, value));
+
+const parseTimeToMinutes = (timeStr: string): number => {
+  const [hoursStr, minutesStr] = timeStr.split(':');
+  return Number(hoursStr) * 60 + Number(minutesStr);
+};
+
+const formatMinutesToTime = (totalMinutes: number): string => {
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+};
+
+const MAX_MINUTES = parseTimeToMinutes(END_TIME);
+const OFFICE_ARRIVAL_MINUTES = parseTimeToMinutes('09:00');
+const EVENING_RETURN_MINUTES = parseTimeToMinutes('18:00');
+
+const computeNextTime = (currentTime: string, addMinutes: number): string => {
+  const next = Math.min(
+    MAX_MINUTES,
+    parseTimeToMinutes(currentTime) + Math.max(0, addMinutes)
+  );
+  return formatMinutesToTime(next);
+};
+
+const createInitialRelationships = (): Record<NpcId, NpcRelationshipState> => {
+  const map = {} as Record<NpcId, NpcRelationshipState>;
+  for (const ch of charactersData.characters) {
+    map[ch.id] = {
+      friendship: 5,
+      emotionalConnection: 0,
+      lastHangoutDay: null,
+      lastTalkDay: null,
+    };
+  }
+  return map;
+};
+
+const isMessageUnlocked = (
+  msg: ChatMessageTemplate,
+  ctx: {
+    day: number;
+    location: LocationId;
+    storyFlags: Record<string, StoryFlagValue>;
+  }
+): boolean => {
+  const cond = msg.unlockCondition;
+  if (!cond) {
+    return true;
+  }
+  if (typeof cond.minDay === 'number' && ctx.day < cond.minDay) {
+    return false;
+  }
+  if (cond.location && ctx.location !== cond.location) {
+    return false;
+  }
+  if (cond.requiredFlags && cond.requiredFlags.length > 0) {
+    const allMet = cond.requiredFlags.every((flag) =>
+      Boolean(ctx.storyFlags[flag])
+    );
+    if (!allMet) {
+      return false;
+    }
+  }
+  return true;
+};
+
+const mergeUnlockedMessages = (
+  existing: ChatMessageState[],
+  ctx: {
+    day: number;
+    location: LocationId;
+    storyFlags: Record<string, StoryFlagValue>;
+  },
+  playPingIfNew = true
+): { messages: ChatMessageState[]; unreadCount: number } => {
+  const templateById = new Map(chapter1Messages.messages.map((m) => [m.id, m]));
+  const existingIds = new Set(existing.map((m) => m.id));
+  const merged = existing.map((m) => {
+    const tpl = templateById.get(m.id);
+    return tpl ? { ...m, text: tpl.text } : m;
+  });
+  let addedCount = 0;
+
+  for (const tpl of chapter1Messages.messages) {
+    if (!existingIds.has(tpl.id) && isMessageUnlocked(tpl, ctx)) {
+      merged.push({
+        id: tpl.id,
+        threadId: tpl.threadId,
+        senderName: tpl.senderName,
+        senderRole: tpl.senderRole,
+        text: tpl.text,
+        timestamp: tpl.timestamp,
+        isRead: false,
+      });
+      addedCount += 1;
+    }
+  }
+
+  if (playPingIfNew && addedCount > 0 && existing.length > 0) {
+    soundManager.playSfx('katachat_ping');
+  }
+
+  const unreadCount = merged.filter((m) => !m.isRead).length;
+  return { messages: merged, unreadCount };
+};
+
+const evaluateChapter1Level = (
+  currentLevel: number,
+  location: LocationId,
+  storyFlags: Record<string, StoryFlagValue>
+): number => {
+  let highestLevel = Math.max(1, currentLevel);
+  if (storyFlags.l1_completed) highestLevel = Math.max(highestLevel, 2);
+  if (storyFlags.l2_completed) highestLevel = Math.max(highestLevel, 3);
+  if (storyFlags.l3_completed) highestLevel = Math.max(highestLevel, 4);
+  if (storyFlags.l4_completed) highestLevel = Math.max(highestLevel, 5);
+  if (storyFlags.l5_completed) highestLevel = Math.max(highestLevel, 6);
+  if (storyFlags.l6_completed) highestLevel = Math.max(highestLevel, 7);
+  if (storyFlags.l7_completed) highestLevel = Math.max(highestLevel, 8);
+  if (storyFlags.case_2_done || storyFlags.l8_completed)
+    highestLevel = Math.max(highestLevel, 9);
+  if (storyFlags.l9_completed) highestLevel = Math.max(highestLevel, 10);
+
+  for (const lvl of chapter1Levels.levels) {
+    if (lvl.level > highestLevel) {
+      break;
+    }
+    const cond = lvl.completionCondition;
+    const locationMet = !cond.location || location === cond.location;
+    const flagsMet =
+      !cond.requiredFlags ||
+      cond.requiredFlags.every((flag) => Boolean(storyFlags[flag]));
+
+    if (locationMet && flagsMet && lvl.level < 10) {
+      highestLevel = Math.max(highestLevel, lvl.level + 1);
+    }
+  }
+
+  return Math.min(10, highestLevel);
+};
+
+export function readSavedSnapshot(): SavedGameSnapshot | null {
+  try {
+    const raw = window.localStorage.getItem(SAVE_STORAGE_KEY);
+    if (!raw) {
+      return null;
+    }
+    const parsed = JSON.parse(raw) as Partial<SavedGameSnapshot>;
+    if (
+      typeof parsed.day !== 'number' ||
+      typeof parsed.time !== 'string' ||
+      !parsed.location ||
+      !parsed.metrics
+    ) {
+      return null;
+    }
+
+    const baseRelationships = createInitialRelationships();
+    const mergedRelationships = {
+      ...baseRelationships,
+      ...(parsed.relationships ?? {}),
+    };
+
+    const synced = mergeUnlockedMessages(parsed.messages ?? [], {
+      day: parsed.day,
+      location: parsed.location,
+      storyFlags: parsed.storyFlags ?? {},
+    });
+
+    const mergedProfile: PlayerProfile = {
+      ...DEFAULT_PLAYER_PROFILE,
+      ...(parsed.playerProfile ?? {}),
+    };
+
+    return {
+      version: parsed.version ?? SAVE_VERSION,
+      savedAt: parsed.savedAt ?? new Date().toISOString(),
+      day: parsed.day,
+      time: parsed.time,
+      location: parsed.location,
+      currentLevel: parsed.currentLevel ?? 1,
+      xp: parsed.xp ?? 0,
+      coins: parsed.coins ?? 0,
+      skillPoints: parsed.skillPoints ?? 0,
+      playerProfile: mergedProfile,
+      starterDecor: parsed.starterDecor ?? null,
+      ownedDecor: Array.isArray(parsed.ownedDecor) ? parsed.ownedDecor : [],
+      achievements: Array.isArray(parsed.achievements)
+        ? parsed.achievements
+        : [],
+      metrics: { ...INITIAL_PM_METRICS, ...parsed.metrics },
+      storyFlags: parsed.storyFlags ?? {},
+      completedTasks: parsed.completedTasks ?? {},
+      relationships: mergedRelationships,
+      messages: synced.messages,
+      unreadCount: synced.unreadCount,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeSnapshot(state: GameState): string | null {
+  try {
+    const savedAt = new Date().toISOString();
+    const snapshot: SavedGameSnapshot = {
+      version: SAVE_VERSION,
+      savedAt,
+      day: state.day,
+      time: state.time,
+      location: state.location,
+      currentLevel: state.currentLevel,
+      xp: state.xp,
+      coins: state.coins,
+      skillPoints: state.skillPoints,
+      playerProfile: state.playerProfile,
+      starterDecor: state.starterDecor,
+      ownedDecor: state.ownedDecor,
+      achievements: state.achievements,
+      metrics: state.metrics,
+      storyFlags: state.storyFlags,
+      completedTasks: state.completedTasks,
+      relationships: state.relationships,
+      messages: state.messages,
+      unreadCount: state.unreadCount,
+    };
+    window.localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(snapshot));
+    return savedAt;
+  } catch {
+    return null;
+  }
+}
+
+export function isHangoutTimeAllowed(timeStr: string): boolean {
+  const mins = parseTimeToMinutes(timeStr);
+  const isLunch =
+    mins >= parseTimeToMinutes('12:00') && mins < parseTimeToMinutes('14:00');
+  const isEvening =
+    mins >= parseTimeToMinutes('18:00') && mins <= parseTimeToMinutes('21:00');
+  return isLunch || isEvening;
+}
+
+const initialSaved = typeof window !== 'undefined' ? readSavedSnapshot() : null;
+const defaultMessagesResult = mergeUnlockedMessages([], {
+  day: START_DAY,
+  location: INITIAL_LOCATION,
+  storyFlags: {},
+});
+
+export const useGameStore = create<GameState>((set, get) => ({
+  introPhase: 'title',
+  hasStartedGame: false,
+  playerProfile: initialSaved?.playerProfile ?? { ...DEFAULT_PLAYER_PROFILE },
+  starterDecor: initialSaved?.starterDecor ?? null,
+  ownedDecor: initialSaved?.ownedDecor ?? [],
+  achievements: initialSaved?.achievements ?? [],
+  day: initialSaved?.day ?? START_DAY,
+  time: initialSaved?.time ?? START_TIME,
+  location: initialSaved?.location ?? INITIAL_LOCATION,
+  currentLevel: initialSaved?.currentLevel ?? 1,
+  xp: initialSaved?.xp ?? 0,
+  coins: initialSaved?.coins ?? 0,
+  skillPoints: initialSaved?.skillPoints ?? 0,
+  metrics: initialSaved?.metrics ?? { ...INITIAL_PM_METRICS },
+  storyFlags: initialSaved?.storyFlags ?? {},
+  completedTasks: initialSaved?.completedTasks ?? {},
+  relationships: initialSaved?.relationships ?? createInitialRelationships(),
+  messages: initialSaved?.messages ?? defaultMessagesResult.messages,
+  unreadCount: initialSaved?.unreadCount ?? defaultMessagesResult.unreadCount,
+  lastSavedAt: initialSaved?.savedAt ?? null,
+  activeScriptId: null,
+  activeDialogueNpcId: null,
+  dialogueHistory: [],
+  levelCompleteModal: null,
+  isSmartphoneOpen: false,
+  isSleepModalOpen: false,
+  isCareerDashboardOpen: false,
+  isSaveModalOpen: false,
+  isWardrobeOpen: false,
+  isGameMenuOpen: false,
+
+  startOpeningCinematic: () =>
+    set({
+      introPhase: 'opening_cinematic',
+      hasStartedGame: false,
+      activeScriptId: 'opening_cinematic',
+      activeDialogueNpcId: null,
+      dialogueHistory: [],
+    }),
+
+  finishOpeningCinematic: (mindset: string) =>
+    set((state) => ({
+      introPhase: 'character_creation',
+      activeScriptId: null,
+      storyFlags: {
+        ...state.storyFlags,
+        intro_mindset: mindset,
+      },
+    })),
+
+  startNewGame: (profile: PlayerProfile) => {
+    const prevMindset = get().storyFlags.intro_mindset;
+    const cleanProfile: PlayerProfile = {
+      ...profile,
+      name: profile.name.trim() || DEFAULT_PLAYER_PROFILE.name,
+    };
+    const initFlags: Record<string, StoryFlagValue> = prevMindset
+      ? { intro_mindset: prevMindset }
+      : {};
+    const freshMsgs = mergeUnlockedMessages([], {
+      day: START_DAY,
+      location: INITIAL_LOCATION,
+      storyFlags: initFlags,
+    });
+
+    set({
+      introPhase: 'playing',
+      hasStartedGame: true,
+      playerProfile: cleanProfile,
+      starterDecor: null,
+      ownedDecor: [],
+      achievements: [],
+      day: START_DAY,
+      time: START_TIME,
+      location: INITIAL_LOCATION,
+      currentLevel: 1,
+      xp: 0,
+      coins: 100,
+      skillPoints: 0,
+      metrics: { ...INITIAL_PM_METRICS },
+      storyFlags: initFlags,
+      completedTasks: {},
+      relationships: createInitialRelationships(),
+      messages: freshMsgs.messages,
+      unreadCount: freshMsgs.unreadCount,
+      activeScriptId: null,
+      activeDialogueNpcId: null,
+      levelCompleteModal: null,
+      isSmartphoneOpen: false,
+      isSleepModalOpen: false,
+      isCareerDashboardOpen: false,
+      isSaveModalOpen: false,
+      isWardrobeOpen: false,
+    });
+
+    const savedAt = writeSnapshot(get());
+    if (savedAt) {
+      set({ lastSavedAt: savedAt });
+    }
+  },
+
+  continueSavedGame: () => {
+    const snap = readSavedSnapshot();
+    if (!snap) {
+      return false;
+    }
+    set({
+      introPhase: 'playing',
+      hasStartedGame: true,
+      playerProfile: snap.playerProfile,
+      starterDecor: snap.starterDecor,
+      ownedDecor: snap.ownedDecor,
+      achievements: snap.achievements,
+      day: snap.day,
+      time: snap.time,
+      location: snap.location,
+      currentLevel: snap.currentLevel,
+      xp: snap.xp,
+      coins: snap.coins,
+      skillPoints: snap.skillPoints,
+      metrics: snap.metrics,
+      storyFlags: snap.storyFlags,
+      completedTasks: snap.completedTasks,
+      relationships: snap.relationships,
+      messages: snap.messages,
+      unreadCount: snap.unreadCount,
+      lastSavedAt: snap.savedAt,
+      activeScriptId: null,
+      activeDialogueNpcId: null,
+      levelCompleteModal: null,
+      isSmartphoneOpen: false,
+      isSleepModalOpen: false,
+      isCareerDashboardOpen: false,
+      isSaveModalOpen: false,
+      isWardrobeOpen: false,
+    });
+    return true;
+  },
+
+  updatePlayerProfile: (partial: Partial<PlayerProfile>) => {
+    set((state) => ({
+      playerProfile: {
+        ...state.playerProfile,
+        ...partial,
+      },
+    }));
+    const savedAt = writeSnapshot(get());
+    if (savedAt) {
+      set({ lastSavedAt: savedAt });
+    }
+  },
+
+  setStarterDecor: (decorId: StarterDecorId) => {
+    set((state) => ({
+      starterDecor: decorId,
+      storyFlags: {
+        ...state.storyFlags,
+        l1_unpacked_box: true,
+        starter_decor: decorId,
+      },
+    }));
+    const savedAt = writeSnapshot(get());
+    if (savedAt) {
+      set({ lastSavedAt: savedAt });
+    }
+  },
+
+  buyApartmentDecor: (itemId: DecorItemId) => {
+    const state = get();
+    if (state.ownedDecor.includes(itemId)) {
+      return { ok: false, reason: 'Dekorasi ini sudah kamu miliki.' };
+    }
+    const item = shopData.items.find((i) => i.id === itemId);
+    if (!item) {
+      return { ok: false, reason: 'Item tidak ditemukan.' };
+    }
+    if (state.coins < item.price) {
+      return {
+        ok: false,
+        reason: `Coins tidak cukup (butuh ${item.price} Coins). Selesaikan kasus di Laptop untuk mendapat Coins!`,
+      };
+    }
+
+    set((prev) => ({
+      coins: prev.coins - item.price,
+      ownedDecor: [...prev.ownedDecor, itemId],
+    }));
+
+    const savedAt = writeSnapshot(get());
+    if (savedAt) {
+      set({ lastSavedAt: savedAt });
+    }
+    return { ok: true };
+  },
+
+  playVNScript: (scriptId: string) =>
+    set({
+      activeScriptId: scriptId,
+      activeDialogueNpcId: null,
+      isSmartphoneOpen: false,
+      isCareerDashboardOpen: false,
+      isWardrobeOpen: false,
+      isSleepModalOpen: false,
+      isSaveModalOpen: false,
+    }),
+
+  closeVNScript: () => set({ activeScriptId: null }),
+
+  openDialogue: (npcId: NpcId) =>
+    set({
+      activeDialogueNpcId: npcId,
+      activeScriptId: null,
+      isSmartphoneOpen: false,
+    }),
+
+  closeDialogue: () => set({ activeDialogueNpcId: null }),
+
+  appendHistory: (entry: Omit<DialogueHistoryEntry, 'id'>) =>
+    set((state) => {
+      const last = state.dialogueHistory[state.dialogueHistory.length - 1];
+      if (
+        last &&
+        last.speakerName === entry.speakerName &&
+        last.text === entry.text
+      ) {
+        return state;
+      }
+      const next: DialogueHistoryEntry = {
+        ...entry,
+        id: `${Date.now()}-${state.dialogueHistory.length}`,
+      };
+      return {
+        dialogueHistory: [...state.dialogueHistory.slice(-60), next],
+      };
+    }),
+
+  replyHrOnboarding: (replyText: string) => {
+    set((state) => {
+      if (state.storyFlags.hr_onboarding_replied) {
+        return state;
+      }
+      const playerMsg: ChatMessageState = {
+        id: 'msg_hr_player_reply',
+        threadId: 'hr_kataloka',
+        senderName: state.playerProfile.name,
+        senderRole: 'Product Manager',
+        text: replyText,
+        timestamp: state.time,
+        isRead: true,
+      };
+      const hrConfirmMsg: ChatMessageState = {
+        id: 'msg_hr_onboarding_confirm',
+        threadId: 'hr_kataloka',
+        senderName: 'HR Kataloka Digital',
+        senderRole: 'People Ops',
+        text: 'Terima kasih konfirmasinya! Jadwal hari Selasa pukul 09:00 di Lobi Kataloka Digital sudah kami sinkronkan ke tab Calendar Smartphonemu. Istirahat yang cukup malam ini ya!',
+        timestamp: state.time,
+        isRead: true,
+      };
+      const nextMessages = [...state.messages, playerMsg, hrConfirmMsg];
+      soundManager.playSfx('katachat_ping');
+      return {
+        storyFlags: {
+          ...state.storyFlags,
+          hr_onboarding_replied: true,
+        },
+        messages: nextMessages,
+        unreadCount: nextMessages.filter((m) => !m.isRead).length,
+      };
+    });
+    const savedAt = writeSnapshot(get());
+    if (savedAt) {
+      set({ lastSavedAt: savedAt });
+    }
+  },
+
+  completeLevelWithSummary: (
+    summary: LevelCompleteSummary,
+    completeFlag?: string
+  ) => {
+    soundManager.playSfx('level_up');
+    set((state) => {
+      const alreadyDone = completeFlag
+        ? Boolean(state.storyFlags[completeFlag])
+        : false;
+      const nextFlags = completeFlag
+        ? { ...state.storyFlags, [completeFlag]: true }
+        : state.storyFlags;
+      const nextAchievements =
+        summary.achievementTitle &&
+        !state.achievements.includes(summary.achievementTitle)
+          ? [...state.achievements, summary.achievementTitle]
+          : state.achievements;
+
+      const nextDay =
+        summary.levelCompleted === 1 && !alreadyDone
+          ? state.day + 1
+          : state.day;
+      const nextTime =
+        summary.levelCompleted === 1 && !alreadyDone ? START_TIME : state.time;
+
+      const synced = mergeUnlockedMessages(state.messages, {
+        day: nextDay,
+        location: state.location,
+        storyFlags: nextFlags,
+      });
+
+      return {
+        day: nextDay,
+        time: nextTime,
+        xp: state.xp + (alreadyDone ? 0 : summary.xpReward),
+        coins: state.coins + (alreadyDone ? 0 : summary.coinsReward),
+        currentLevel: Math.min(
+          10,
+          Math.max(state.currentLevel, summary.unlockedLevel)
+        ),
+        storyFlags: nextFlags,
+        achievements: nextAchievements,
+        levelCompleteModal: summary,
+        activeScriptId: null,
+        messages: synced.messages,
+        unreadCount: synced.unreadCount,
+      };
+    });
+    const savedAt = writeSnapshot(get());
+    if (savedAt) {
+      set({ lastSavedAt: savedAt });
+    }
+  },
+
+  dismissLevelComplete: () => set({ levelCompleteModal: null }),
+
+  setDay: (day: number) => set({ day }),
+
+  setTime: (time: string) => set({ time }),
+
+  advanceTime: (minutes: number) =>
+    set((state) => ({
+      time: computeNextTime(state.time, minutes),
+    })),
+
+  setLocation: (location: LocationId) =>
+    set((state) => {
+      const synced = mergeUnlockedMessages(state.messages, {
+        day: state.day,
+        location,
+        storyFlags: state.storyFlags,
+      });
+      return {
+        location,
+        currentLevel: evaluateChapter1Level(
+          state.currentLevel,
+          location,
+          state.storyFlags
+        ),
+        messages: synced.messages,
+        unreadCount: synced.unreadCount,
+      };
+    }),
+
+  travelToOffice: () =>
+    set((state) => {
+      const currentMinutes = parseTimeToMinutes(state.time);
+      const nextTime =
+        currentMinutes < OFFICE_ARRIVAL_MINUTES ? '09:00' : state.time;
+      const nextLocation: LocationId = 'business_district';
+      const synced = mergeUnlockedMessages(state.messages, {
+        day: state.day,
+        location: nextLocation,
+        storyFlags: state.storyFlags,
+      });
+      return {
+        location: nextLocation,
+        time: nextTime,
+        currentLevel: evaluateChapter1Level(
+          state.currentLevel,
+          nextLocation,
+          state.storyFlags
+        ),
+        messages: synced.messages,
+        unreadCount: synced.unreadCount,
+      };
+    }),
+
+  travelToApartment: () =>
+    set((state) => {
+      const currentMinutes = parseTimeToMinutes(state.time);
+      const nextTime =
+        currentMinutes < EVENING_RETURN_MINUTES ? '18:00' : state.time;
+      const nextLocation: LocationId = 'harmoni_residence';
+      const synced = mergeUnlockedMessages(state.messages, {
+        day: state.day,
+        location: nextLocation,
+        storyFlags: state.storyFlags,
+      });
+      return {
+        location: nextLocation,
+        time: nextTime,
+        messages: synced.messages,
+        unreadCount: synced.unreadCount,
+      };
+    }),
+
+  sleepAndStartNewDay: () => {
+    set((state) => {
+      const nextDay = state.day + 1;
+      const nextLocation: LocationId = 'harmoni_residence';
+      const synced = mergeUnlockedMessages(state.messages, {
+        day: nextDay,
+        location: nextLocation,
+        storyFlags: state.storyFlags,
+      });
+      return {
+        day: nextDay,
+        time: START_TIME,
+        location: nextLocation,
+        isSleepModalOpen: false,
+        messages: synced.messages,
+        unreadCount: synced.unreadCount,
+      };
+    });
+    const savedAt = writeSnapshot(get());
+    if (savedAt) {
+      set({ lastSavedAt: savedAt });
+    }
+  },
+
+  updateMetric: (key: PMMetricKey, delta: number) =>
+    set((state) => ({
+      metrics: {
+        ...state.metrics,
+        [key]: clamp100(state.metrics[key] + delta),
+      },
+    })),
+
+  setStoryFlag: (key: string, value: StoryFlagValue) =>
+    set((state) => {
+      const nextFlags = { ...state.storyFlags, [key]: value };
+      const synced = mergeUnlockedMessages(state.messages, {
+        day: state.day,
+        location: state.location,
+        storyFlags: nextFlags,
+      });
+      return {
+        storyFlags: nextFlags,
+        currentLevel: evaluateChapter1Level(
+          state.currentLevel,
+          state.location,
+          nextFlags
+        ),
+        messages: synced.messages,
+        unreadCount: synced.unreadCount,
+      };
+    }),
+
+  applyDialogueEffects: (effects?: DialogueEffect) => {
+    if (!effects) {
+      return;
+    }
+
+    set((state) => {
+      const nextMetrics = { ...state.metrics };
+
+      if (effects.metrics) {
+        for (const [rawKey, delta] of Object.entries(effects.metrics)) {
+          if (typeof delta === 'number') {
+            const key = rawKey as PMMetricKey;
+            nextMetrics[key] = clamp100(nextMetrics[key] + delta);
+          }
+        }
+      }
+
+      const nextFlags = effects.storyFlags
+        ? { ...state.storyFlags, ...effects.storyFlags }
+        : state.storyFlags;
+
+      const nextTime =
+        typeof effects.advanceTime === 'number' && effects.advanceTime > 0
+          ? computeNextTime(state.time, effects.advanceTime)
+          : state.time;
+
+      const nextRelationships = { ...state.relationships };
+      if (effects.relationship) {
+        const { npcId, friendship = 0, emotionalConnection = 0 } =
+          effects.relationship;
+        const curr = nextRelationships[npcId] ?? {
+          friendship: 5,
+          emotionalConnection: 0,
+          lastHangoutDay: null,
+          lastTalkDay: null,
+        };
+        const isOneOnOneTalk = state.activeDialogueNpcId === npcId;
+        const alreadyTalkedToday =
+          isOneOnOneTalk && curr.lastTalkDay === state.day;
+
+        if (!alreadyTalkedToday) {
+          nextRelationships[npcId] = {
+            ...curr,
+            friendship: clamp100(curr.friendship + friendship),
+            emotionalConnection: clamp100(
+              curr.emotionalConnection + emotionalConnection
+            ),
+            lastTalkDay: isOneOnOneTalk ? state.day : curr.lastTalkDay,
+          };
+        }
+      }
+
+      const synced = mergeUnlockedMessages(state.messages, {
+        day: state.day,
+        location: state.location,
+        storyFlags: nextFlags,
+      });
+
+      return {
+        metrics: nextMetrics,
+        storyFlags: nextFlags,
+        time: nextTime,
+        relationships: nextRelationships,
+        currentLevel: evaluateChapter1Level(
+          state.currentLevel,
+          state.location,
+          nextFlags
+        ),
+        messages: synced.messages,
+        unreadCount: synced.unreadCount,
+      };
+    });
+
+    const savedAt = writeSnapshot(get());
+    if (savedAt) {
+      set({ lastSavedAt: savedAt });
+    }
+  },
+
+  completeCareerCase: ({
+    result,
+    storyFlag,
+    timeCostMinutes,
+  }: CompleteCareerCasePayload) => {
+    set((state) => {
+      const alreadyCompleted = Boolean(state.completedTasks[result.caseId]);
+      const nextMetrics = { ...state.metrics };
+
+      for (const [rawKey, delta] of Object.entries(result.metricDeltas)) {
+        if (typeof delta === 'number') {
+          const key = rawKey as PMMetricKey;
+          nextMetrics[key] = clamp100(nextMetrics[key] + delta);
+        }
+      }
+
+      const nextFlags = {
+        ...state.storyFlags,
+        [storyFlag]: true,
+      };
+
+      const nextCompleted = {
+        ...state.completedTasks,
+        [result.caseId]: result,
+      };
+
+      const nextTime = computeNextTime(state.time, timeCostMinutes);
+
+      const xpGain = alreadyCompleted ? 0 : result.rewards.xp;
+      const coinsGain = alreadyCompleted ? 0 : result.rewards.coins;
+      const spGain = alreadyCompleted ? 0 : result.rewards.skillPoints;
+
+      const synced = mergeUnlockedMessages(state.messages, {
+        day: state.day,
+        location: state.location,
+        storyFlags: nextFlags,
+      });
+
+      return {
+        time: nextTime,
+        xp: state.xp + xpGain,
+        coins: state.coins + coinsGain,
+        skillPoints: state.skillPoints + spGain,
+        metrics: nextMetrics,
+        storyFlags: nextFlags,
+        completedTasks: nextCompleted,
+        currentLevel: evaluateChapter1Level(
+          state.currentLevel,
+          state.location,
+          nextFlags
+        ),
+        messages: synced.messages,
+        unreadCount: synced.unreadCount,
+      };
+    });
+
+    const savedAt = writeSnapshot(get());
+    if (savedAt) {
+      set({ lastSavedAt: savedAt });
+    }
+  },
+
+  hangoutWithNpc: (npcId: NpcId) => {
+    const state = get();
+    if (!isHangoutTimeAllowed(state.time)) {
+      return {
+        ok: false,
+        reason:
+          'Aktivitas ini tersedia saat makan siang (12:00–13:59) atau setelah jam kerja (18:00–21:00).',
+      };
+    }
+
+    const currentRel = state.relationships[npcId] ?? {
+      friendship: 5,
+      emotionalConnection: 0,
+      lastHangoutDay: null,
+      lastTalkDay: null,
+    };
+
+    if (currentRel.lastHangoutDay === state.day) {
+      return {
+        ok: false,
+        reason: 'Kamu sudah meluangkan waktu santai dengannya hari ini.',
+      };
+    }
+
+    set((prev) => ({
+      time: computeNextTime(prev.time, 60),
+      relationships: {
+        ...prev.relationships,
+        [npcId]: {
+          ...currentRel,
+          friendship: clamp100(currentRel.friendship + 12),
+          emotionalConnection: clamp100(currentRel.emotionalConnection + 8),
+          lastHangoutDay: prev.day,
+        },
+      },
+      metrics: {
+        ...prev.metrics,
+        teamTrust: clamp100(prev.metrics.teamTrust + 2),
+      },
+    }));
+
+    const savedAt = writeSnapshot(get());
+    if (savedAt) {
+      set({ lastSavedAt: savedAt });
+    }
+
+    return { ok: true };
+  },
+
+  markThreadAsRead: (threadId: ChatThreadId) =>
+    set((state) => {
+      const updated = state.messages.map((m) =>
+        m.threadId === threadId ? { ...m, isRead: true } : m
+      );
+      return {
+        messages: updated,
+        unreadCount: updated.filter((m) => !m.isRead).length,
+      };
+    }),
+
+  syncDynamicMessages: () =>
+    set((state) => {
+      const synced = mergeUnlockedMessages(state.messages, {
+        day: state.day,
+        location: state.location,
+        storyFlags: state.storyFlags,
+      });
+      return {
+        messages: synced.messages,
+        unreadCount: synced.unreadCount,
+      };
+    }),
+
+  setSmartphoneOpen: (open: boolean) => set({ isSmartphoneOpen: open }),
+
+  setSleepModalOpen: (open: boolean) => set({ isSleepModalOpen: open }),
+
+  setCareerDashboardOpen: (open: boolean) =>
+    set({ isCareerDashboardOpen: open }),
+
+  setSaveModalOpen: (open: boolean) => set({ isSaveModalOpen: open }),
+
+  setWardrobeOpen: (open: boolean) => set({ isWardrobeOpen: open }),
+
+  setGameMenuOpen: (open: boolean) => set({ isGameMenuOpen: open }),
+
+  saveToStorage: () => {
+    const savedAt = writeSnapshot(get());
+    if (!savedAt) {
+      return false;
+    }
+    set({ lastSavedAt: savedAt });
+    return true;
+  },
+
+  loadFromStorage: () => {
+    const snap = readSavedSnapshot();
+    if (!snap) {
+      return false;
+    }
+    set({
+      introPhase: 'playing',
+      hasStartedGame: true,
+      playerProfile: snap.playerProfile,
+      starterDecor: snap.starterDecor,
+      ownedDecor: snap.ownedDecor,
+      achievements: snap.achievements,
+      day: snap.day,
+      time: snap.time,
+      location: snap.location,
+      currentLevel: snap.currentLevel,
+      xp: snap.xp,
+      coins: snap.coins,
+      skillPoints: snap.skillPoints,
+      metrics: snap.metrics,
+      storyFlags: snap.storyFlags,
+      completedTasks: snap.completedTasks,
+      relationships: snap.relationships,
+      messages: snap.messages,
+      unreadCount: snap.unreadCount,
+      lastSavedAt: snap.savedAt,
+      activeScriptId: null,
+      activeDialogueNpcId: null,
+      levelCompleteModal: null,
+      isSmartphoneOpen: false,
+      isSleepModalOpen: false,
+      isCareerDashboardOpen: false,
+      isSaveModalOpen: false,
+      isWardrobeOpen: false,
+    });
+    return true;
+  },
+
+  resetGame: () => {
+    try {
+      window.localStorage.removeItem(SAVE_STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+
+    const resetMsgs = mergeUnlockedMessages([], {
+      day: START_DAY,
+      location: INITIAL_LOCATION,
+      storyFlags: {},
+    });
+
+    set({
+      introPhase: 'title',
+      hasStartedGame: false,
+      playerProfile: { ...DEFAULT_PLAYER_PROFILE },
+      starterDecor: null,
+      ownedDecor: [],
+      achievements: [],
+      day: START_DAY,
+      time: START_TIME,
+      location: INITIAL_LOCATION,
+      currentLevel: 1,
+      xp: 0,
+      coins: 0,
+      skillPoints: 0,
+      metrics: { ...INITIAL_PM_METRICS },
+      storyFlags: {},
+      completedTasks: {},
+      relationships: createInitialRelationships(),
+      messages: resetMsgs.messages,
+      unreadCount: resetMsgs.unreadCount,
+      lastSavedAt: null,
+      activeScriptId: null,
+      activeDialogueNpcId: null,
+      dialogueHistory: [],
+      levelCompleteModal: null,
+      isSmartphoneOpen: false,
+      isSleepModalOpen: false,
+      isCareerDashboardOpen: false,
+      isSaveModalOpen: false,
+      isWardrobeOpen: false,
+    });
+  },
+}));

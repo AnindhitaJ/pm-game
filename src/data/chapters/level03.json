@@ -1,0 +1,131 @@
+{
+  "id": "level03_meet_product",
+  "level": 3,
+  "title": "Level 03: Meet the Product — Kataloka Bisnis",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l3_walk_1",
+  "onCompleteFlag": "l3_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 3,
+    "title": "Level 03 Complete — Meet the Product",
+    "subtitle": "Kamu telah memahami fondasi Kataloka Bisnis dan menyelesaikan mini-case pertama PM Academy!",
+    "achievementTitle": "Problem Solver",
+    "achievementDesc": "Membedakan Problem Statement dari Solution pada sesi Product Walkthrough.",
+    "xpReward": 140,
+    "coinsReward": 180,
+    "unlockedLevel": 4,
+    "unlockedKnowledgeCard": "Problem Statement vs. Solution"
+  },
+  "lines": {
+    "l3_walk_1": {
+      "id": "l3_walk_1",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Mari kita bedah Kataloka Bisnis. Saat ini ada 3 modul utama, yaitu Kasir Harian, Pencatatan Stok, dan Ringkasan Keuangan. Fokus terbesar kita bulan ini adalah menurunkan keluhan di alur stok.",
+      "nextLineId": "l3_walk_2"
+    },
+    "l3_walk_2": {
+      "id": "l3_walk_2",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Dari observasi lapangan, banyak pemilik warung sering bilang, \"Tolong tambahkan tombol Export Excel dan 15 filter baru di menu stok!\" — padahal saat kami amati, mereka cuma bingung barang mana yang hampir habis saat toko ramai.",
+      "nextLineId": "l3_minicase"
+    },
+    "l3_minicase": {
+      "id": "l3_minicase",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen — PM Academy Mini-Case",
+      "speakerRole": "Problem Statement vs. Solution",
+      "text": "Latihan cepat sebelum kita masuk ke backlog. Dari tiga rumusan berikut, mana yang merupakan PROBLEM STATEMENT yang tepat dan tidak langsung melompat ke solusi?",
+      "choices": [
+        {
+          "id": "l3_mc_problem",
+          "label": "\"Pemilik warung kesulitan mengetahui barang yang hampir habis saat jam sibuk, sehingga sering terlambat restock.\"",
+          "effects": {
+            "metrics": { "productQuality": 6, "teamTrust": 5, "playerReputation": 5 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 12, "emotionalConnection": 6 },
+            "storyFlags": { "kc_problem_vs_solution": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l3_resp_correct"
+        },
+        {
+          "id": "l3_mc_solution_excel",
+          "label": "\"Kita harus membuat fitur Export Excel dan 15 filter stok baru minggu ini.\"",
+          "effects": {
+            "metrics": { "productQuality": -1, "deliveryProgress": 2 },
+            "storyFlags": { "kc_problem_vs_solution": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l3_resp_learn"
+        },
+        {
+          "id": "l3_mc_solution_ai",
+          "label": "\"Kita perlu membangun AI otomatis untuk memesan barang ke supplier.\"",
+          "effects": {
+            "metrics": { "productQuality": -1, "stakeholderTrust": 1 },
+            "storyFlags": { "kc_problem_vs_solution": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l3_resp_learn"
+        }
+      ]
+    },
+    "l3_resp_correct": {
+      "id": "l3_resp_correct",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Tepat sekali! Rumusan itu fokus pada pengguna, konteks, dan dampak masalahnya — memberi ruang bagi tim desain dan engineering untuk merancang solusi paling sederhana dan efektif.",
+      "nextLineId": "l3_outro"
+    },
+    "l3_resp_learn": {
+      "id": "l3_resp_learn",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "surprised", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Hati-hati—itu sudah melompat ke solusi! Problem Statement yang baik menggambarkan hambatan pengguna (\"kesulitan tahu stok menipis saat jam sibuk\"), bukan fitur spesifiknya. Catatan PM Academy sudah kubagikan ke Smartphonemu.",
+      "nextLineId": "l3_outro"
+    },
+    "l3_outro": {
+      "id": "l3_outro",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Knowledge Card pertamamu (Problem Statement vs. Solution) sudah terbuka! Setelah ini, kamu bisa langsung membuka Laptop di ruang kerja untuk menyaring 5 permintaan UMKM pertama (Case 1).",
+      "nextLineId": null
+    }
+  }
+}

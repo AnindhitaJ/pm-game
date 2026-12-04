@@ -1,0 +1,259 @@
+{
+  "chapter": 1,
+  "cases": [
+    {
+      "id": "case_1_user_requests",
+      "levelRange": "Lv. 4",
+      "title": "Case 1: Understanding Users & The First Request",
+      "subtitle": "Menyaring 5 permintaan mentah dari pemilik warung & UMKM",
+      "brief": "Nina mengumpulkan 5 permintaan fitur mentah dari pengguna UMKM Kataloka Bisnis. Kapasitas sprint tim terbatas (10 pts). Tentukan mana masalah inti yang harus langsung masuk Must Have, mana yang menyusul di Should Have, dan mana yang perlu riset/validasi di Later / Discovery.",
+      "sprintCapacity": 10,
+      "timeCostMinutes": 120,
+      "storyFlagOnComplete": "case_1_done",
+      "targetLevelOnComplete": 4,
+      "baseRewards": {
+        "xp": 120,
+        "coins": 150,
+        "skillPoints": 1
+      },
+      "items": [
+        {
+          "id": "c1_offline_stock_bug",
+          "title": "Perbaikan Bug Stok Hilang Saat Sinyal Putus",
+          "description": "Banyak warung di pinggiran Arunika kehilangan catatan stok saat koneksi internet tidak stabil.",
+          "source": "UMKM",
+          "type": "bugfix",
+          "effort": 4,
+          "businessImpact": "High",
+          "recommendedPriority": "must_have",
+          "rationale": "Masalah fondasi operasional yang langsung menyebabkan churn jika dibiarkan."
+        },
+        {
+          "id": "c1_bluetooth_receipt",
+          "title": "Cetak Struk Bluetooth Sederhana",
+          "description": "Pemilik toko kelontong butuh mencetak struk belanja dasar memakai printer thermal murah.",
+          "source": "UMKM",
+          "type": "feature",
+          "effort": 5,
+          "businessImpact": "High",
+          "recommendedPriority": "must_have",
+          "rationale": "Kebutuhan nyata yang sudah tervalidasi di banyak toko dan berdampak besar ke retensi."
+        },
+        {
+          "id": "c1_daily_profit_summary",
+          "title": "Ringkasan Laba-Rugi Harian Otomatis",
+          "description": "Tampilan ringkas omzet & modal harian di beranda aplikasi agar pemilik toko tidak menghitung manual.",
+          "source": "UMKM",
+          "type": "feature",
+          "effort": 4,
+          "businessImpact": "Medium",
+          "recommendedPriority": "should_have",
+          "rationale": "Bernilai tinggi untuk pengguna, namun sebaiknya masuk sprint berikutnya setelah fondasi stok stabil."
+        },
+        {
+          "id": "c1_ai_trend_forecast",
+          "title": "Prediksi Tren Menu Berbasis AI",
+          "description": "Satu pemilik kafe mengusulkan fitur AI yang memprediksi menu viral minggu depan.",
+          "source": "UMKM",
+          "type": "discovery",
+          "effort": 8,
+          "businessImpact": "Low",
+          "recommendedPriority": "later_discovery",
+          "rationale": "Effort sangat besar dan hanya berasal dari 1 permintaan spekulatif—wajib riset discovery dulu."
+        },
+        {
+          "id": "c1_wholesale_marketplace",
+          "title": "Marketplace Grosir Supplier Internal",
+          "description": "Ide membangun pasar grosir penuh di dalam aplikasi agar warung bisa belanja stok langsung.",
+          "source": "Stakeholder",
+          "type": "discovery",
+          "effort": 9,
+          "businessImpact": "Medium",
+          "recommendedPriority": "later_discovery",
+          "rationale": "Inisiatif strategis besar yang butuh validasi model bisnis & discovery mendalam sebelum dieksekusi."
+        }
+      ]
+    },
+    {
+      "id": "case_2_first_backlog",
+      "levelRange": "Lv. 8",
+      "title": "Case 2: The First Backlog & Prioritization",
+      "subtitle": "Menyeimbangkan kapasitas sprint bersama Kevin Park & Olivia Chen",
+      "brief": "Sprint pertama Kataloka Bisnis dimulai dengan kapasitas maksimal 12 pts. Kevin mengingatkan ada bug & tech debt kritis, sementara Daniel mendorong fitur growth dan Olivia menjaga kualitas UMKM. Susun kombinasi Must Have yang seimbang tanpa melebihi kapasitas tim!",
+      "sprintCapacity": 12,
+      "timeCostMinutes": 120,
+      "storyFlagOnComplete": "case_2_done",
+      "targetLevelOnComplete": 6,
+      "baseRewards": {
+        "xp": 180,
+        "coins": 220,
+        "skillPoints": 2
+      },
+      "items": [
+        {
+          "id": "c2_inventory_refactor",
+          "title": "Refactor Modul Inventaris & Perbaikan Crash",
+          "description": "Menutup kebocoran memori dan crash saat katalog produk UMKM melebihi 500 SKU.",
+          "source": "Tech",
+          "type": "bugfix",
+          "effort": 4,
+          "businessImpact": "High",
+          "recommendedPriority": "must_have",
+          "rationale": "Menjaga stabilitas inti sekaligus membangun kepercayaan tim engineering."
+        },
+        {
+          "id": "c2_quick_onboarding",
+          "title": "Template Katalog Cepat untuk Onboarding UMKM",
+          "description": "Memangkas waktu setup toko baru dari 30 menit menjadi 5 menit dengan preset kategori warung.",
+          "source": "Growth",
+          "type": "feature",
+          "effort": 4,
+          "businessImpact": "High",
+          "recommendedPriority": "must_have",
+          "rationale": "High Impact dengan Effort sedang—langsung menaikkan aktivasi pengguna baru."
+        },
+        {
+          "id": "c2_low_stock_alert",
+          "title": "Notifikasi Stok Menipis di Kasir",
+          "description": "Peringatan halus ketika barang laris tinggal kurang dari 5 unit saat transaksi.",
+          "source": "CS",
+          "type": "feature",
+          "effort": 3,
+          "businessImpact": "High",
+          "recommendedPriority": "must_have",
+          "rationale": "Quick win (3 pts) dengan dampak nyata terhadap operasional harian UMKM."
+        },
+        {
+          "id": "c2_whatsapp_invoice",
+          "title": "Kirim Nota Pembelian via WhatsApp",
+          "description": "Memudahkan toko mengirim bukti transaksi digital ke pelanggan tetap.",
+          "source": "UMKM",
+          "type": "feature",
+          "effort": 4,
+          "businessImpact": "Medium",
+          "recommendedPriority": "should_have",
+          "rationale": "Fitur bagus untuk iterasi berikutnya, namun tidak perlu memaksakan over-capacity sprint ini."
+        },
+        {
+          "id": "c2_referral_gamification",
+          "title": "Sistem Poin & Leaderboard Referral",
+          "description": "Program gamifikasi rujukan antar pemilik usaha untuk mendorong akuisisi viral.",
+          "source": "Growth",
+          "type": "discovery",
+          "effort": 6,
+          "businessImpact": "Medium",
+          "recommendedPriority": "later_discovery",
+          "rationale": "Butuh eksperimen validasi ringan dulu sebelum menghabiskan 6 pts engineering."
+        },
+        {
+          "id": "c2_custom_theme_editor",
+          "title": "Editor Tema Warna Struk & Aplikasi",
+          "description": "Kustomisasi palet warna antarmuka toko sesuai branding masing-masing pemilik.",
+          "source": "Stakeholder",
+          "type": "discovery",
+          "effort": 5,
+          "businessImpact": "Low",
+          "recommendedPriority": "later_discovery",
+          "rationale": "Low impact terhadap masalah inti UMKM; tunda agar kapasitas sprint tetap fokus."
+        }
+      ]
+    },
+    {
+      "id": "case_3_small_challenge",
+      "levelRange": "Lv. 9",
+      "title": "Case 3: A Small Challenge (Pre-Demo)",
+      "subtitle": "Menjaga fokus sprint saat permintaan mendadak muncul menjelang First Demo",
+      "brief": "Tinggal 1 hari menuju First Demo di depan Olivia Chen dan Sarah Williams! Kapasitas tersisa hanya 8 pts. Pilih item paling krusial agar demo berjalan mulus tanpa merusak stabilitas produk.",
+      "sprintCapacity": 8,
+      "timeCostMinutes": 120,
+      "storyFlagOnComplete": "case_3_done",
+      "targetLevelOnComplete": 10,
+      "baseRewards": {
+        "xp": 220,
+        "coins": 260,
+        "skillPoints": 2
+      },
+      "items": [
+        {
+          "id": "c3_demo_crash_fix",
+          "title": "Perbaikan Bug Cetak Struk Ganda di Demo Flow",
+          "description": "Saat tombol cetak ditekan dua kali cepat, nota tercatat ganda di laporan stok.",
+          "source": "CS",
+          "type": "bugfix",
+          "effort": 3,
+          "businessImpact": "High",
+          "recommendedPriority": "must_have",
+          "rationale": "Bug kritis di alur inti demo—wajib dibereskan sebelum presentasi."
+        },
+        {
+          "id": "c3_umkm_summary_card",
+          "title": "Kartu Ringkasan Stok Aman untuk Demo",
+          "description": "Menampilkan indikator visual sederhana barang aman vs menipis di layar utama kasir.",
+          "source": "UMKM",
+          "type": "feature",
+          "effort": 4,
+          "businessImpact": "High",
+          "recommendedPriority": "must_have",
+          "rationale": "Menunjukkan dampak nyata ke pengguna UMKM secara jelas saat First Demo."
+        },
+        {
+          "id": "c3_export_pdf_report",
+          "title": "Ekspor Laporan Bulanan ke PDF",
+          "description": "Fitur tambahan untuk mengunduh laporan transaksi bulanan dalam format PDF.",
+          "source": "Stakeholder",
+          "type": "feature",
+          "effort": 4,
+          "businessImpact": "Medium",
+          "recommendedPriority": "should_have",
+          "rationale": "Berguna, namun bisa masuk iterasi pasca-demo agar tidak memicu over-capacity."
+        },
+        {
+          "id": "c3_last_minute_dark_mode",
+          "title": "Permintaan Mendadak: Dark Mode Penuh",
+          "description": "Usulan mendadak menambahkan tema gelap di seluruh halaman aplikasi sebelum demo.",
+          "source": "Stakeholder",
+          "type": "discovery",
+          "effort": 6,
+          "businessImpact": "Low",
+          "recommendedPriority": "later_discovery",
+          "rationale": "Scope creep klasik menjelang demo—tunda agar fokus tim tidak pecah."
+        }
+      ]
+    }
+  ],
+  "academyCards": [
+    {
+      "id": "acad_discovery_vs_delivery",
+      "title": "Product Discovery vs. Delivery",
+      "category": "Product Discovery",
+      "summary": "Delivery memastikan produk dibangun dengan benar (build the thing right), sedangkan Discovery memastikan kita membangun produk yang tepat (build the right thing).",
+      "keyPrinciples": [
+        "Jangan langsung memasukkan permintaan mentah ke sprint tanpa memvalidasi akar masalahnya.",
+        "Permintaan dari satu pengguna atau ide besar yang mahal sebaiknya masuk jalur Discovery lebih dulu."
+      ],
+      "unlockFlags": ["case_1_done"]
+    },
+    {
+      "id": "acad_impact_vs_effort",
+      "title": "Impact vs. Effort Matrix",
+      "category": "Prioritization",
+      "summary": "Dengan kapasitas tim engineering yang terbatas, PM harus memaksimalkan nilai bisnis dan kualitas produk per poin effort yang dikeluarkan.",
+      "keyPrinciples": [
+        "Prioritaskan High Impact + Low/Medium Effort (Quick Wins) serta perbaikan bug fondasional.",
+        "Menjaga beban sprint sesuai kapasitas mencegah burnout, tech debt, dan penurunan kualitas rilis."
+      ],
+      "unlockFlags": ["case_2_done"]
+    },
+    {
+      "id": "acad_stakeholder_requests",
+      "title": "Handling Stakeholder Requests",
+      "category": "Stakeholder Management",
+      "summary": "Mengatakan 'belum sekarang' adalah bagian inti dari peran PM—kuncinya adalah menjelaskan trade-off berbasis data, kapasitas, dan kebutuhan pengguna.",
+      "keyPrinciples": [
+        "Tunjukkan secara transparan apa yang harus dikorbankan jika permintaan baru dipaksakan masuk sprint.",
+        "Arahkan ide strategis besar ke tahap Discovery agar stakeholder merasa didengar tanpa merusak fokus tim."
+      ],
+      "unlockFlags": ["case_1_done", "case_2_done"]
+    }
+  ]
+}

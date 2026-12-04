@@ -1,0 +1,76 @@
+{
+  "chapter": 1,
+  "chapterTitle": "First Day, New Life",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Welcome to Arunika",
+      "objective": "Bongkar kardus, cek pesan HR di Smartphone, lalu Get Some Rest di Harmoni Residence.",
+      "hint": "Gunakan tombol aksi di Harmoni Residence lalu klik Get Some Rest.",
+      "completionCondition": { "requiredFlags": ["l1_completed"] }
+    },
+    {
+      "level": 2,
+      "title": "First Day",
+      "objective": "Berangkat ke kantor dan mulai adegan penyambutan Level 02 bersama Sarah & seluruh tim.",
+      "hint": "Klik Go to Office lalu klik ★ Mulai Level 02: First Day.",
+      "completionCondition": { "requiredFlags": ["l2_completed"] }
+    },
+    {
+      "level": 3,
+      "title": "Meet the Product",
+      "objective": "Ikuti Product Walkthrough Kataloka Bisnis & mini-case PM Academy bersama Olivia & Maya.",
+      "hint": "Klik ★ Mulai Level 03: Meet the Product di ruang kerja atau Ruang Rapat.",
+      "completionCondition": { "requiredFlags": ["l3_completed"] }
+    },
+    {
+      "level": 4,
+      "title": "Understanding Users",
+      "objective": "Kunjungan lapangan & makan siang bersama Nina di Warung Arunika untuk menggali pain points UMKM.",
+      "hint": "Klik ★ Mulai Level 04: Understanding Users di kantor atau Warung Lunch.",
+      "completionCondition": { "requiredFlags": ["l4_completed"] }
+    },
+    {
+      "level": 5,
+      "title": "The First Request",
+      "objective": "Tanggapi permintaan mendesak Promo Flash Sale dari Daniel Carter di KataChat / kantor.",
+      "hint": "Cek pesan Daniel Carter di Smartphone (KataChat) atau klik ★ Mulai Level 05.",
+      "completionCondition": { "requiredFlags": ["l5_completed"] }
+    },
+    {
+      "level": 6,
+      "title": "Too Many Ideas",
+      "objective": "Selesaikan mini-game Affinity Grouping (6 kartu fitur) di Laptop / Career Dashboard.",
+      "hint": "Buka Laptop lalu pilih kartu Affinity Grouping (Lv. 6) dan kelompokkan 6 kartu.",
+      "completionCondition": { "requiredFlags": ["l6_completed"] }
+    },
+    {
+      "level": 7,
+      "title": "Meet the Team",
+      "objective": "Sinkronisasi desain & tech debt sore hari bersama Kevin & Maya, lalu hangout malam di Arunika Street.",
+      "hint": "Klik ★ Mulai Level 07: Meet the Team di kantor.",
+      "completionCondition": { "requiredFlags": ["l7_completed"] }
+    },
+    {
+      "level": 8,
+      "title": "The First Backlog",
+      "objective": "Susun Sprint 1 Backlog (Case 2) sesuai kapasitas tim Kevin di Laptop / Career Dashboard.",
+      "hint": "Buka Laptop → Product Backlog Board → selesaikan Case 2.",
+      "completionCondition": { "requiredFlags": ["case_2_done"] }
+    },
+    {
+      "level": 9,
+      "title": "A Small Challenge",
+      "objective": "Atasi krisis edge case stok inventaris menjelang demo bersama Kevin & Olivia.",
+      "hint": "Klik ★ Mulai Level 09: A Small Challenge di kantor.",
+      "completionCondition": { "requiredFlags": ["l9_completed"] }
+    },
+    {
+      "level": 10,
+      "title": "First Demo",
+      "objective": "Presentasikan First Demo Kataloka Bisnis di hadapan Sarah Williams (CEO) & seluruh tim!",
+      "hint": "Klik ★ Mulai Level 10: First Demo untuk menuntaskan Chapter 1!",
+      "completionCondition": { "requiredFlags": ["chapter1_demo_done"] }
+    }
+  ]
+}

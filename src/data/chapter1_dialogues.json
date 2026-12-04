@@ -1,0 +1,641 @@
+{
+  "chapter": 1,
+  "dialogues": {
+    "sarah_williams": {
+      "npcId": "sarah_williams",
+      "npcName": "Sarah Williams",
+      "npcRole": "CEO",
+      "portrait": {
+        "initials": "SW",
+        "bgColor": "#4B3C9E",
+        "accentColor": "#E5A9B8"
+      },
+      "startNodeId": "sarah_intro",
+      "nodes": {
+        "sarah_intro": {
+          "id": "sarah_intro",
+          "speakerName": "Sarah Williams",
+          "speakerRole": "CEO",
+          "text": "Halo! Akhirnya sempat menyapa langsung. Selamat datang di Kataloka Digital—aku Sarah. Tahun ini target kita ambisius, menjadikan Kataloka Bisnis aplikasi operasional nomor satu bagi UMKM di Arunika.",
+          "nextNodeId": "sarah_question"
+        },
+        "sarah_question": {
+          "id": "sarah_question",
+          "speakerName": "Sarah Williams",
+          "speakerRole": "CEO",
+          "text": "Investor sangat antusias melihat pertumbuhan kita, tapi aku juga tahu tim di lapangan punya tantangan nyata. Menurutmu, apa kunci agar produk kita menang di pasar UMKM?",
+          "choices": [
+            {
+              "id": "sarah_choice_value",
+              "label": "Menyelesaikan masalah operasional harian UMKM sampai tuntas agar retensi kuat sebelum ekspansi besar.",
+              "nextNodeId": "sarah_resp_value",
+              "effects": {
+                "metrics": {
+                  "stakeholderTrust": 5,
+                  "companyPerformance": 4,
+                  "productQuality": 3
+                },
+                "relationship": {
+                  "npcId": "sarah_williams",
+                  "friendship": 14,
+                  "emotionalConnection": 6
+                },
+                "storyFlags": {
+                  "sarah_intro_done": true
+                },
+                "advanceTime": 15
+              }
+            },
+            {
+              "id": "sarah_choice_speed",
+              "label": "Bergerak cepat merilis fitur-fitur pembeda agar kita selalu selangkah di depan kompetitor.",
+              "nextNodeId": "sarah_resp_speed",
+              "effects": {
+                "metrics": {
+                  "stakeholderTrust": 4,
+                  "deliveryProgress": 3
+                },
+                "relationship": {
+                  "npcId": "sarah_williams",
+                  "friendship": 12,
+                  "emotionalConnection": 4
+                },
+                "storyFlags": {
+                  "sarah_intro_done": true
+                },
+                "advanceTime": 15
+              }
+            }
+          ]
+        },
+        "sarah_resp_value": {
+          "id": "sarah_resp_value",
+          "speakerName": "Sarah Williams",
+          "speakerRole": "CEO",
+          "text": "Aku suka perspektifmu—pertumbuhan yang sehat memang lahir dari produk yang benar-benar dipakai setiap hari. Kalau ada waktu di luar jam rapat, kabari aku ya, aku selalu senang bertukar pikiran.",
+          "nextNodeId": null
+        },
+        "sarah_resp_speed": {
+          "id": "sarah_resp_speed",
+          "speakerName": "Sarah Williams",
+          "speakerRole": "CEO",
+          "text": "Semangat yang bagus! Pastikan saja kecepatan kita tetap selaras dengan kualitas di lapangan. Pintu ruanganku selalu terbuka kalau kamu butuh konteks bisnis.",
+          "nextNodeId": null
+        }
+      }
+    },
+    "olivia_chen": {
+      "npcId": "olivia_chen",
+      "npcName": "Olivia Chen",
+      "npcRole": "Head of Product",
+      "portrait": {
+        "initials": "OC",
+        "bgColor": "#6D5BD0",
+        "accentColor": "#E5A9B8"
+      },
+      "startNodeId": "olivia_intro",
+      "nodes": {
+        "olivia_intro": {
+          "id": "olivia_intro",
+          "speakerName": "Olivia Chen",
+          "speakerRole": "Head of Product",
+          "text": "Selamat datang di Kataloka Digital! Hari pertama yang padat—Kataloka Bisnis sedang tumbuh cepat, dan sekarang ada puluhan permintaan fitur dari pelaku UMKM yang menumpuk di inbox kita.",
+          "nextNodeId": "olivia_question"
+        },
+        "olivia_question": {
+          "id": "olivia_question",
+          "speakerName": "Olivia Chen",
+          "speakerRole": "Head of Product",
+          "text": "Sarah dan tim Sales mendorong kita agar segera merilis fitur kasir multi-cabang minggu ini, tapi Nina melaporkan banyak UMKM masih kesulitan di alur pencatatan stok dasar. Sebagai PM baru, langkah pertamamu apa?",
+          "choices": [
+            {
+              "id": "olivia_choice_discovery",
+              "label": "Ajak Nina & Maya melakukan discovery cepat dulu untuk memvalidasi akar masalah UMKM.",
+              "nextNodeId": "olivia_resp_discovery",
+              "effects": {
+                "metrics": {
+                  "productQuality": 6,
+                  "teamTrust": 5,
+                  "stakeholderTrust": 3,
+                  "playerReputation": 4
+                },
+                "relationship": {
+                  "npcId": "olivia_chen",
+                  "friendship": 16,
+                  "emotionalConnection": 8
+                },
+                "storyFlags": {
+                  "olivia_briefing_done": true,
+                  "ch1_first_approach": "discovery_first"
+                },
+                "advanceTime": 30
+              }
+            },
+            {
+              "id": "olivia_choice_ship_fast",
+              "label": "Langsung masukkan fitur kasir multi-cabang ke sprint agar ekspektasi stakeholder cepat terpenuhi.",
+              "nextNodeId": "olivia_resp_ship_fast",
+              "effects": {
+                "metrics": {
+                  "deliveryProgress": 6,
+                  "stakeholderTrust": 4,
+                  "productQuality": -3,
+                  "teamTrust": -2
+                },
+                "relationship": {
+                  "npcId": "olivia_chen",
+                  "friendship": 8,
+                  "emotionalConnection": 2
+                },
+                "storyFlags": {
+                  "olivia_briefing_done": true,
+                  "ch1_first_approach": "ship_fast"
+                },
+                "advanceTime": 30
+              }
+            },
+            {
+              "id": "olivia_choice_triage",
+              "label": "Susun matriks prioritas sementara berdasarkan dampak bisnis & keluhan teratas, lalu review bersama tim.",
+              "nextNodeId": "olivia_resp_triage",
+              "effects": {
+                "metrics": {
+                  "productQuality": 4,
+                  "deliveryProgress": 4,
+                  "stakeholderTrust": 4,
+                  "companyPerformance": 3
+                },
+                "relationship": {
+                  "npcId": "olivia_chen",
+                  "friendship": 14,
+                  "emotionalConnection": 6
+                },
+                "storyFlags": {
+                  "olivia_briefing_done": true,
+                  "ch1_first_approach": "structured_triage"
+                },
+                "advanceTime": 30
+              }
+            }
+          ]
+        },
+        "olivia_resp_discovery": {
+          "id": "olivia_resp_discovery",
+          "speakerName": "Olivia Chen",
+          "speakerRole": "Head of Product",
+          "text": "Pilihan yang matang. Tanpa memahami masalah inti pengguna, fitur besar justru bisa menambah kebingungan. Nanti kabari aku hasil temuannya—dan jangan lupa kenalan dengan Kevin di area engineering.",
+          "nextNodeId": null
+        },
+        "olivia_resp_ship_fast": {
+          "id": "olivia_resp_ship_fast",
+          "speakerName": "Olivia Chen",
+          "speakerRole": "Head of Product",
+          "text": "Kecepatan memang penting di startup, tapi hati-hati—kalau fondasi stoknya masih bermasalah, tim CS dan engineering bisa kewalahan. Coba cek kondisi teknis dulu dengan Kevin sebelum mengunci scope.",
+          "nextNodeId": null
+        },
+        "olivia_resp_triage": {
+          "id": "olivia_resp_triage",
+          "speakerName": "Olivia Chen",
+          "speakerRole": "Head of Product",
+          "text": "Pendekatan yang terstruktur dan seimbang. Transparansi prioritas akan memudahkan diskusi dengan Sarah maupun tim produk. Setelah ini, coba ngobrol dengan Kevin untuk menyelaraskan kapasitas teknis.",
+          "nextNodeId": null
+        }
+      }
+    },
+    "kevin_park": {
+      "npcId": "kevin_park",
+      "npcName": "Kevin Park",
+      "npcRole": "Tech Lead",
+      "portrait": {
+        "initials": "KP",
+        "bgColor": "#3B5998",
+        "accentColor": "#93B8E8"
+      },
+      "startNodeId": "kevin_intro",
+      "nodes": {
+        "kevin_intro": {
+          "id": "kevin_intro",
+          "speakerName": "Kevin Park",
+          "speakerRole": "Tech Lead",
+          "text": "Hei, kamu PM baru yang Olivia ceritakan ya? Aku Kevin. Senang akhirnya ada yang bantu merapikan backlog—beberapa minggu terakhir tim engineer kami cukup kewalahan dengan permintaan dadakan.",
+          "nextNodeId": "kevin_question"
+        },
+        "kevin_question": {
+          "id": "kevin_question",
+          "speakerName": "Kevin Park",
+          "speakerRole": "Tech Lead",
+          "text": "Jujur saja, codebase Kataloka Bisnis masih punya beberapa tech debt di modul inventaris, dan kapasitas tim developer minggu ini sudah 85% terisi. Bagaimana rencanamu bekerja sama dengan tim engineering?",
+          "choices": [
+            {
+              "id": "kevin_choice_buffer",
+              "label": "Kita alokasikan 20% kapasitas sprint untuk merapikan tech debt dan libatkan engineer sejak tahap discovery.",
+              "nextNodeId": "kevin_resp_buffer",
+              "effects": {
+                "metrics": {
+                  "teamTrust": 7,
+                  "productQuality": 5,
+                  "playerReputation": 3
+                },
+                "relationship": {
+                  "npcId": "kevin_park",
+                  "friendship": 18,
+                  "emotionalConnection": 8
+                },
+                "storyFlags": {
+                  "kevin_intro_done": true,
+                  "engineering_alignment": "collaborative"
+                },
+                "advanceTime": 20
+              }
+            },
+            {
+              "id": "kevin_choice_scope_cut",
+              "label": "Fokus ke MVP yang super ramping dulu; kita potong fitur non-esensial agar tim tetap sehat dan target tercapai.",
+              "nextNodeId": "kevin_resp_scope_cut",
+              "effects": {
+                "metrics": {
+                  "deliveryProgress": 6,
+                  "teamTrust": 4,
+                  "companyPerformance": 3
+                },
+                "relationship": {
+                  "npcId": "kevin_park",
+                  "friendship": 14,
+                  "emotionalConnection": 6
+                },
+                "storyFlags": {
+                  "kevin_intro_done": true,
+                  "engineering_alignment": "lean_mvp"
+                },
+                "advanceTime": 20
+              }
+            },
+            {
+              "id": "kevin_choice_push_deadline",
+              "label": "Target bisnis minggu ini cukup ketat—bisakah tim lembur sebentar supaya semua fitur masuk tepat waktu?",
+              "nextNodeId": "kevin_resp_push",
+              "effects": {
+                "metrics": {
+                  "deliveryProgress": 4,
+                  "stakeholderTrust": 2,
+                  "teamTrust": -6,
+                  "productQuality": -3
+                },
+                "relationship": {
+                  "npcId": "kevin_park",
+                  "friendship": 4,
+                  "emotionalConnection": 0
+                },
+                "storyFlags": {
+                  "kevin_intro_done": true,
+                  "engineering_alignment": "crunch_warning"
+                },
+                "advanceTime": 20
+              }
+            }
+          ]
+        },
+        "kevin_resp_buffer": {
+          "id": "kevin_resp_buffer",
+          "speakerName": "Kevin Park",
+          "speakerRole": "Tech Lead",
+          "text": "Serius? Kalau kita bisa dilibatkan dari awal dan punya ruang bereskan modul inventaris, stabilitas aplikasi bakal jauh lebih solid. Rasanya kita bakal cocok kerja bareng.",
+          "nextNodeId": null
+        },
+        "kevin_resp_scope_cut": {
+          "id": "kevin_resp_scope_cut",
+          "speakerName": "Kevin Park",
+          "speakerRole": "Tech Lead",
+          "text": "Mantap, itu musik di telinga engineer. Scope yang jelas dan ramping jauh lebih mudah dieksekusi tanpa mengorbankan kualitas kode.",
+          "nextNodeId": null
+        },
+        "kevin_resp_push": {
+          "id": "kevin_resp_push",
+          "speakerName": "Kevin Park",
+          "speakerRole": "Tech Lead",
+          "text": "Hmm... kami bisa coba dorong sekali ini, tapi jujur risiko bug di modul inventaris cukup tinggi. Semoga ke depannya kita bisa estimasi bareng sebelum janji deadline ke stakeholder.",
+          "nextNodeId": null
+        }
+      }
+    },
+    "maya_putri": {
+      "npcId": "maya_putri",
+      "npcName": "Maya Putri",
+      "npcRole": "Product Designer",
+      "portrait": {
+        "initials": "MP",
+        "bgColor": "#D97A96",
+        "accentColor": "#FAF3E7"
+      },
+      "startNodeId": "maya_intro",
+      "nodes": {
+        "maya_intro": {
+          "id": "maya_intro",
+          "speakerName": "Maya Putri",
+          "speakerRole": "Product Designer",
+          "text": "Hai!! Aku Maya, Product Designer di sini! Meja kerjaku penuh sticky notes dari kunjungan ke pasar minggu lalu. Banyak pemilik warung kesulitan membaca tombol kecil saat toko lagi ramai.",
+          "nextNodeId": "maya_question"
+        },
+        "maya_question": {
+          "id": "maya_question",
+          "speakerName": "Maya Putri",
+          "speakerRole": "Product Designer",
+          "text": "Aku lagi bikin dua sketsa alur pencatatan stok yang jauh lebih simpel. Mau ikut sesi usability testing bareng aku dan beberapa pemilik warung minggu ini?",
+          "choices": [
+            {
+              "id": "maya_choice_join",
+              "label": "Pasti ikut! Melihat langsung cara mereka memakai aplikasi bakal sangat membantu keputusan backlog.",
+              "nextNodeId": "maya_resp_join",
+              "effects": {
+                "metrics": {
+                  "productQuality": 5,
+                  "teamTrust": 4
+                },
+                "relationship": {
+                  "npcId": "maya_putri",
+                  "friendship": 16,
+                  "emotionalConnection": 9
+                },
+                "storyFlags": {
+                  "maya_intro_done": true
+                },
+                "advanceTime": 15
+              }
+            },
+            {
+              "id": "maya_choice_summary",
+              "label": "Boleh kirim ringkasan temuannya dulu? Aku bantu sinkronkan ke prioritas sprint.",
+              "nextNodeId": "maya_resp_summary",
+              "effects": {
+                "metrics": {
+                  "deliveryProgress": 3,
+                  "productQuality": 2
+                },
+                "relationship": {
+                  "npcId": "maya_putri",
+                  "friendship": 11,
+                  "emotionalConnection": 4
+                },
+                "storyFlags": {
+                  "maya_intro_done": true
+                },
+                "advanceTime": 15
+              }
+            }
+          ]
+        },
+        "maya_resp_join": {
+          "id": "maya_resp_join",
+          "speakerName": "Maya Putri",
+          "speakerRole": "Product Designer",
+          "text": "Yeay! Jarang banget ada PM yang antusias turun lapangan sejak minggu pertama. Habis testing nanti aku traktir gelato deket sini deh!",
+          "nextNodeId": null
+        },
+        "maya_resp_summary": {
+          "id": "maya_resp_summary",
+          "speakerName": "Maya Putri",
+          "speakerRole": "Product Designer",
+          "text": "Siap, nanti aku rapikan insight-nya di Figma. Kalau sempat mampir ke meja desain, kasih tahu ya—aku senang banget diskusi ide bareng!",
+          "nextNodeId": null
+        }
+      }
+    },
+    "daniel_carter": {
+      "npcId": "daniel_carter",
+      "npcName": "Daniel Carter",
+      "npcRole": "Growth Lead",
+      "portrait": {
+        "initials": "DC",
+        "bgColor": "#2D8A8A",
+        "accentColor": "#93B8E8"
+      },
+      "startNodeId": "daniel_intro",
+      "nodes": {
+        "daniel_intro": {
+          "id": "daniel_intro",
+          "speakerName": "Daniel Carter",
+          "speakerRole": "Growth Lead",
+          "text": "Hey, selamat bergabung! Aku Daniel, pegang Growth di Kataloka. Dashboard akuisisi kita lagi naik 18% bulan ini, tapi drop-off di hari ketiga masih lumayan terasa.",
+          "nextNodeId": "daniel_question"
+        },
+        "daniel_question": {
+          "id": "daniel_question",
+          "speakerName": "Daniel Carter",
+          "speakerRole": "Growth Lead",
+          "text": "Kalau kita gabungkan eksperimen onboarding cepat dengan fitur produk yang solid, angka retensi bisa melesat. Kamu tipe PM yang suka eksperimen cepat atau analisis mendalam dulu?",
+          "choices": [
+            {
+              "id": "daniel_choice_experiment",
+              "label": "Eksperimen terukur! Kita uji hipotesis kecil cepat sambil tetap menjaga kualitas pengalaman inti.",
+              "nextNodeId": "daniel_resp_experiment",
+              "effects": {
+                "metrics": {
+                  "companyPerformance": 5,
+                  "stakeholderTrust": 3
+                },
+                "relationship": {
+                  "npcId": "daniel_carter",
+                  "friendship": 16,
+                  "emotionalConnection": 7
+                },
+                "storyFlags": {
+                  "daniel_intro_done": true
+                },
+                "advanceTime": 15
+              }
+            },
+            {
+              "id": "daniel_choice_deep",
+              "label": "Pahami dulu kenapa mereka drop-off di hari ketiga sebelum meluncurkan kampanye growth baru.",
+              "nextNodeId": "daniel_resp_deep",
+              "effects": {
+                "metrics": {
+                  "productQuality": 4,
+                  "companyPerformance": 3
+                },
+                "relationship": {
+                  "npcId": "daniel_carter",
+                  "friendship": 13,
+                  "emotionalConnection": 5
+                },
+                "storyFlags": {
+                  "daniel_intro_done": true
+                },
+                "advanceTime": 15
+              }
+            }
+          ]
+        },
+        "daniel_resp_experiment": {
+          "id": "daniel_resp_experiment",
+          "speakerName": "Daniel Carter",
+          "speakerRole": "Growth Lead",
+          "text": "Nah, itu bahasa yang aku suka! Nanti kita bedah funnel onboarding bareng—siapa tahu bisa jadi quick win terbaik sprint ini.",
+          "nextNodeId": null
+        },
+        "daniel_resp_deep": {
+          "id": "daniel_resp_deep",
+          "speakerName": "Daniel Carter",
+          "speakerRole": "Growth Lead",
+          "text": "Fair point. Tidak ada gunanya mengisi ember yang bocor. Aku kirim akses data cohort hari ketiga ya supaya kita bisa cari penyebabnya bareng.",
+          "nextNodeId": null
+        }
+      }
+    },
+    "nina": {
+      "npcId": "nina",
+      "npcName": "Nina",
+      "npcRole": "Customer Success Lead",
+      "portrait": {
+        "initials": "NN",
+        "bgColor": "#7B68EE",
+        "accentColor": "#E5A9B8"
+      },
+      "startNodeId": "nina_intro",
+      "nodes": {
+        "nina_intro": {
+          "id": "nina_intro",
+          "speakerName": "Nina",
+          "speakerRole": "Customer Success Lead",
+          "text": "Halo, selamat datang di Kataloka! Aku Nina dari tim Customer Success. Senang banget akhirnya ada PM yang bisa jadi jembatan langsung antara suara pemilik warung dan tim produk.",
+          "nextNodeId": "nina_question"
+        },
+        "nina_question": {
+          "id": "nina_question",
+          "speakerName": "Nina",
+          "speakerRole": "Customer Success Lead",
+          "text": "Setiap pagi aku terima banyak chat dari ibu-ibu pemilik toko kelontong—ada yang minta cetak struk simpel, ada juga yang panik karena stok hilang saat sinyal drop. Gimana enaknya kita berbagi insight pelanggan?",
+          "choices": [
+            {
+              "id": "nina_choice_weekly",
+              "label": "Kita bikin sesi rutin mingguan untuk mengulas keluhan teratas dan mendengarkan rekaman cerita UMKM bareng.",
+              "nextNodeId": "nina_resp_weekly",
+              "effects": {
+                "metrics": {
+                  "productQuality": 5,
+                  "teamTrust": 5,
+                  "playerReputation": 3
+                },
+                "relationship": {
+                  "npcId": "nina",
+                  "friendship": 18,
+                  "emotionalConnection": 9
+                },
+                "storyFlags": {
+                  "nina_intro_done": true
+                },
+                "advanceTime": 15
+              }
+            },
+            {
+              "id": "nina_choice_sheet",
+              "label": "Boleh kumpulkan di spreadsheet terstruktur berdasarkan frekuensi keluhan supaya mudah aku prioritaskan?",
+              "nextNodeId": "nina_resp_sheet",
+              "effects": {
+                "metrics": {
+                  "deliveryProgress": 4,
+                  "productQuality": 3
+                },
+                "relationship": {
+                  "npcId": "nina",
+                  "friendship": 12,
+                  "emotionalConnection": 4
+                },
+                "storyFlags": {
+                  "nina_intro_done": true
+                },
+                "advanceTime": 15
+              }
+            }
+          ]
+        },
+        "nina_resp_weekly": {
+          "id": "nina_resp_weekly",
+          "speakerName": "Nina",
+          "speakerRole": "Customer Success Lead",
+          "text": "Wah, makasih banyak! Tim CS pasti lega banget tahu suara pengguna benar-benar didengar. Kalau lagi butuh kopi susu buat recharge, bilang aku ya!",
+          "nextNodeId": null
+        },
+        "nina_resp_sheet": {
+          "id": "nina_resp_sheet",
+          "speakerName": "Nina",
+          "speakerRole": "Customer Success Lead",
+          "text": "Bisa banget! Sudah mulai aku kelompokkan dari pagi tadi. Kapan-kapan kalau sempat ngobrol santai, aku juga banyak cerita seru dari para pengguna kita.",
+          "nextNodeId": null
+        }
+      }
+    },
+    "first_demo": {
+      "npcId": "first_demo",
+      "npcName": "Olivia Chen & Sarah Williams",
+      "npcRole": "First Demo Review",
+      "portrait": {
+        "initials": "FD",
+        "bgColor": "#6D5BD0",
+        "accentColor": "#E5A9B8"
+      },
+      "startNodeId": "demo_intro",
+      "nodes": {
+        "demo_intro": {
+          "id": "demo_intro",
+          "speakerName": "Olivia Chen",
+          "speakerRole": "Head of Product",
+          "text": "Semuanya sudah berkumpul di ruang meeting utama! Hari ini adalah First Demo pertamamu untuk Kataloka Bisnis bersama Sarah Williams dan seluruh lead tim.",
+          "nextNodeId": "demo_sarah_prompt"
+        },
+        "demo_sarah_prompt": {
+          "id": "demo_sarah_prompt",
+          "speakerName": "Sarah Williams",
+          "speakerRole": "CEO",
+          "text": "Kami sudah melihat perbaikan alur stok, struk sederhana, dan prioritas backlog yang rapi. Bagaimana caramu menutup presentasi First Demo ini di depan seluruh tim Kataloka Digital?",
+          "choices": [
+            {
+              "id": "demo_choice_user_impact",
+              "label": "Soroti dampak nyata bagi pemilik warung UMKM, apresiasi kolaborasi lintas tim, dan paparkan metrik yang akan kita ukur minggu depan.",
+              "nextNodeId": "demo_closing",
+              "effects": {
+                "metrics": {
+                  "productQuality": 8,
+                  "teamTrust": 8,
+                  "stakeholderTrust": 8,
+                  "deliveryProgress": 10,
+                  "companyPerformance": 8,
+                  "playerReputation": 10
+                },
+                "storyFlags": {
+                  "chapter1_demo_done": true
+                },
+                "advanceTime": 60
+              }
+            },
+            {
+              "id": "demo_choice_roadmap",
+              "label": "Tunjukkan kecepatan delivery sprint pertama dan langsung ajukan rencana ekspansi fitur kuartal depan berdasarkan feedback UMKM.",
+              "nextNodeId": "demo_closing",
+              "effects": {
+                "metrics": {
+                  "stakeholderTrust": 9,
+                  "deliveryProgress": 10,
+                  "companyPerformance": 9,
+                  "playerReputation": 8,
+                  "teamTrust": 5
+                },
+                "storyFlags": {
+                  "chapter1_demo_done": true
+                },
+                "advanceTime": 60
+              }
+            }
+          ]
+        },
+        "demo_closing": {
+          "id": "demo_closing",
+          "speakerName": "Sarah Williams",
+          "speakerRole": "CEO",
+          "text": "Presentasi yang luar biasa! Selamat—kamu resmi menyelesaikan Chapter 1, First Day, New Life. Kataloka Digital beruntung punya Product Manager sepertimu!",
+          "nextNodeId": null
+        }
+      }
+    }
+  }
+}

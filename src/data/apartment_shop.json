@@ -1,0 +1,49 @@
+{
+  "shopName": "Arunika Central Shop",
+  "items": [
+    {
+      "id": "monstera_plant",
+      "name": "Monstera Plant",
+      "price": 80,
+      "category": "Greenery",
+      "description": "Tanaman indoor tropis dalam pot keramik krem untuk suasana apartment yang segar.",
+      "tileCol": 7,
+      "tileRow": 2,
+      "primaryColor": "#4CAF7D",
+      "accentColor": "#D99B66"
+    },
+    {
+      "id": "coffee_corner",
+      "name": "Coffee Corner",
+      "price": 140,
+      "category": "Lifestyle",
+      "description": "Sudut seduh kopi pour-over & mesin espresso mini untuk energi pagi hari.",
+      "tileCol": 3,
+      "tileRow": 10,
+      "primaryColor": "#6D5BD0",
+      "accentColor": "#E5A9B8"
+    },
+    {
+      "id": "bookshelf",
+      "name": "Bookshelf",
+      "price": 180,
+      "category": "Study",
+      "description": "Rak buku kayu berisi buku Product Management, riset UX, dan catatan karir.",
+      "tileCol": 14,
+      "tileRow": 2,
+      "primaryColor": "#8C6249",
+      "accentColor": "#93B8E8"
+    },
+    {
+      "id": "work_setup",
+      "name": "Gaming/Work Setup",
+      "price": 260,
+      "category": "Tech",
+      "description": "Monitor ultrawide & pencahayaan ungu lembut di meja kerja Harmoni Residence.",
+      "tileCol": 17,
+      "tileRow": 3,
+      "primaryColor": "#93B8E8",
+      "accentColor": "#6D5BD0"
+    }
+  ]
+}
