@@ -5,8 +5,6 @@ import {
   getCharacterBustAsset,
   getProtagonistBustAsset,
   resolveBackgroundForState,
-  SHOP_DECOR_MANIFEST,
-  STARTER_DECOR_MANIFEST,
 } from '../../data/assetManifest';
 import { soundManager, type BgmMood } from '../../game/audio/soundManager';
 import { isHangoutTimeAllowed, useGameStore } from '../../store/useGameStore';
@@ -26,8 +24,6 @@ export function VNStage() {
   const storyFlags = useGameStore((s) => s.storyFlags);
   const relationships = useGameStore((s) => s.relationships);
   const playerProfile = useGameStore((s) => s.playerProfile);
-  const starterDecor = useGameStore((s) => s.starterDecor);
-  const ownedDecor = useGameStore((s) => s.ownedDecor);
   const unreadCount = useGameStore((s) => s.unreadCount);
   const activeScriptId = useGameStore((s) => s.activeScriptId);
   const activeDialogueNpcId = useGameStore((s) => s.activeDialogueNpcId);
@@ -157,11 +153,6 @@ export function VNStage() {
     img.src = bgDescriptor.src;
   }, [bgDescriptor.src]);
 
-  const showApartmentDecor =
-    hasStartedGame &&
-    location === 'harmoni_residence' &&
-    !backgroundOverride;
-
   const isFirstDemoReady =
     currentLevel >= 10 && !storyFlags.chapter1_demo_done;
   const currentHour = Number(time.split(':')[0] ?? '9');
@@ -212,55 +203,6 @@ export function VNStage() {
           {/* Vignette halus untuk keterbacaan UI */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#241E30]/60 via-transparent to-[#241E30]/25" />
         </div>
-
-        {/* LAYER 1.5: Dekorasi Apartment PNG Transparan (menyatu natural tanpa kotak/stiker) */}
-        {showApartmentDecor && (
-          <div className="pointer-events-none absolute inset-0 z-10">
-            {starterDecor && (() => {
-              const item = STARTER_DECOR_MANIFEST[starterDecor];
-              const isNightBg = activeBackgroundId === 'apartment/main-night.png';
-              return (
-                <div
-                  className={`animate-vn-bust absolute ${item.positionClass}`}
-                >
-                  <PixelImage
-                    src={item.src}
-                    alt={item.label}
-                    fallbackLabel={item.label}
-                    fallbackAccent={item.accentColor}
-                    variant="item"
-                    className={`${item.sizeClass} h-auto object-contain drop-shadow-[0_4px_4px_rgba(36,30,48,0.35)] ${
-                      isNightBg ? 'brightness-85 saturate-90' : ''
-                    }`}
-                  />
-                </div>
-              );
-            })()}
-
-            {ownedDecor.map((decorId) => {
-              const item = SHOP_DECOR_MANIFEST[decorId];
-              if (!item) return null;
-              const isNightBg = activeBackgroundId === 'apartment/main-night.png';
-              return (
-                <div
-                  key={decorId}
-                  className={`animate-vn-bust absolute ${item.positionClass}`}
-                >
-                  <PixelImage
-                    src={item.src}
-                    alt={item.label}
-                    fallbackLabel={item.label}
-                    fallbackAccent={item.accentColor}
-                    variant="item"
-                    className={`${item.sizeClass} h-auto object-contain drop-shadow-[0_5px_5px_rgba(36,30,48,0.38)] ${
-                      isNightBg ? 'brightness-85 saturate-90' : ''
-                    }`}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        )}
 
         {/* LAYER 2: Character Busts (768x1024) dengan Dimming Karakter Diam */}
         {actors.length > 0 && (
@@ -517,13 +459,6 @@ export function VNStage() {
                       className="pixel-btn cursor-pointer bg-[#E8DDF3] px-3 py-1.5 text-xs font-extrabold text-[#55505D] hover:bg-[#A88BCB] hover:text-[#FFF5E8]"
                     >
                       👀 Look Around
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => playVNScript('l1_unpack_box')}
-                      className="pixel-btn cursor-pointer bg-[#E8B8C6]/65 px-3 py-1.5 text-xs font-extrabold text-[#55505D] hover:bg-[#E8B8C6]"
-                    >
-                      📦 {starterDecor ? 'Ganti Starter Decor' : 'Unpack Moving Box'}
                     </button>
                     <button
                       type="button"

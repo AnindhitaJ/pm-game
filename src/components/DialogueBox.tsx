@@ -28,7 +28,6 @@ export function DialogueBox() {
   const closeDialogue = useGameStore((s) => s.closeDialogue);
   const closeVNScript = useGameStore((s) => s.closeVNScript);
   const finishOpeningCinematic = useGameStore((s) => s.finishOpeningCinematic);
-  const setStarterDecor = useGameStore((s) => s.setStarterDecor);
   const setStoryFlag = useGameStore((s) => s.setStoryFlag);
   const completeLevelWithSummary = useGameStore(
     (s) => s.completeLevelWithSummary
@@ -84,10 +83,8 @@ export function DialogueBox() {
   // Sync VNStage background & character busts reactively
   useEffect(() => {
     if (scriptLine && activeScript) {
-      // Untuk Look Around & Unpack Box di apartment, biarkan mengikuti waktu siang/malam saat ini
-      const keepCurrentRoomTimeBg =
-        activeScript.id === 'l1_look_around' ||
-        activeScript.id === 'l1_unpack_box';
+      // Untuk Look Around di apartment, biarkan mengikuti waktu siang/malam saat ini
+      const keepCurrentRoomTimeBg = activeScript.id === 'l1_look_around';
 
       setStageVisual({
         backgroundOverride: keepCurrentRoomTimeBg
@@ -348,9 +345,6 @@ export function DialogueBox() {
   };
 
   const handleScriptChoice = (choice: VNScriptChoice) => {
-    if (choice.starterDecor) {
-      setStarterDecor(choice.starterDecor);
-    }
     if (choice.effects) {
       applyDialogueEffects(choice.effects);
       pushMetricToasts(choice.effects.metrics);

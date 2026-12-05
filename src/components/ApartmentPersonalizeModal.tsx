@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { getRandomCharacterName } from '../data/characterNames';
 import { useGameStore } from '../store/useGameStore';
-import type { PlayerGender } from '../types/player';
 import { PlayerAvatarPreview } from './PlayerAvatarPreview';
 
 export function ApartmentPersonalizeModal() {
@@ -41,7 +40,7 @@ export function ApartmentPersonalizeModal() {
               Cermin & Profil — Harmoni Residence
             </h2>
             <p className="text-xs text-[#55505D]/70">
-              Ubah nama atau ganti protagonis kapan saja.
+              Ubah nama karaktermu kapan saja.
             </p>
           </div>
           <button
@@ -55,31 +54,20 @@ export function ApartmentPersonalizeModal() {
         </div>
 
         <div className="mt-4 flex flex-col gap-4">
-          <div className="grid grid-cols-2 gap-3">
-            {(['Female', 'Male'] as PlayerGender[]).map((g) => {
-              const isSelected = playerProfile.gender === g;
-              return (
-                <button
-                  key={g}
-                  type="button"
-                  onClick={() => updatePlayerProfile({ gender: g })}
-                  className={`flex cursor-pointer flex-col items-center border-2 p-3 transition-all ${
-                    isSelected
-                      ? 'border-[#7252A5] bg-[#E8DDF3]/55 shadow-[3px_3px_0_#7252A5]'
-                      : 'border-[#55505D]/25 bg-white/80 opacity-80 hover:border-[#7252A5]/60 hover:opacity-100'
-                  }`}
-                >
-                  <PlayerAvatarPreview
-                    profile={{ ...playerProfile, gender: g }}
-                    expression="smile"
-                    size="md"
-                  />
-                  <span className="mt-2 text-xs font-black text-[#55505D]">
-                    {g === 'Female' ? 'Female PM' : 'Male PM'}
-                  </span>
-                </button>
-              );
-            })}
+          <div className="pixel-card flex items-center gap-4 bg-white/80 p-3">
+            <PlayerAvatarPreview
+              profile={playerProfile}
+              expression="smile"
+              size="md"
+            />
+            <div>
+              <div className="text-sm font-black text-[#55505D]">
+                {playerProfile.name || 'Alex'}
+              </div>
+              <div className="text-xs font-bold text-[#7252A5]">
+                Product Manager · {playerProfile.gender}
+              </div>
+            </div>
           </div>
 
           <div>

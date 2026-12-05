@@ -5,7 +5,6 @@ import { LOCATION_LABELS, PM_METRIC_LABELS } from '../../data/constants';
 import { soundManager } from '../../game/audio/soundManager';
 import { readSavedSnapshot, useGameStore } from '../../store/useGameStore';
 import type { PMMetricKey } from '../../types/game';
-import type { PlayerGender } from '../../types/player';
 import {
   getRelationshipStage,
   type CharactersData,
@@ -17,7 +16,6 @@ const charactersData = rawCharactersData as CharactersData;
 
 type MenuTab =
   | 'profile'
-  | 'wardrobe'
   | 'career'
   | 'relationships'
   | 'achievements'
@@ -63,7 +61,6 @@ export function GameMenuModal() {
   const isOpen = useGameStore((s) => s.isGameMenuOpen);
   const setGameMenuOpen = useGameStore((s) => s.setGameMenuOpen);
   const playerProfile = useGameStore((s) => s.playerProfile);
-  const updatePlayerProfile = useGameStore((s) => s.updatePlayerProfile);
   const day = useGameStore((s) => s.day);
   const time = useGameStore((s) => s.time);
   const location = useGameStore((s) => s.location);
@@ -143,7 +140,6 @@ export function GameMenuModal() {
           {(
             [
               { id: 'profile', label: '👤 Profile' },
-              { id: 'wardrobe', label: '👔 Wardrobe' },
               { id: 'career', label: '💼 Career' },
               { id: 'relationships', label: '💜 Relationships' },
               { id: 'achievements', label: '🏆 Achievements' },
@@ -235,57 +231,6 @@ export function GameMenuModal() {
                 </div>
                 <div className="border-2 border-[#A8C5D5] bg-[#A8C5D5]/20 p-3 text-xs font-bold text-[#55505D]">
                   Lokasi saat ini: {LOCATION_LABELS[location]}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* WARDROBE */}
-          {activeTab === 'wardrobe' && (
-            <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-start">
-              <PlayerAvatarPreview
-                profile={playerProfile}
-                expression="neutral"
-                size="lg"
-              />
-              <div className="flex w-full flex-1 flex-col gap-3.5">
-                <div>
-                  <label className="text-xs font-extrabold text-[#7252A5]">
-                    Nama Karakter
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={20}
-                    value={playerProfile.name}
-                    onChange={(e) =>
-                      updatePlayerProfile({ name: e.target.value })
-                    }
-                    className="mt-1 w-full border-2 border-[#7252A5]/45 bg-white px-3 py-2 text-sm font-bold text-[#55505D]"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-extrabold text-[#7252A5]">
-                    Pilih Protagonis
-                  </label>
-                  <div className="mt-1.5 grid grid-cols-2 gap-2">
-                    {(['Female', 'Male'] as PlayerGender[]).map((g) => (
-                      <button
-                        key={g}
-                        type="button"
-                        onClick={() => {
-                          soundManager.playSfx('click');
-                          updatePlayerProfile({ gender: g });
-                        }}
-                        className={`pixel-btn cursor-pointer py-2 text-xs font-extrabold ${
-                          playerProfile.gender === g
-                            ? 'bg-[#7252A5] text-[#FFF5E8]'
-                            : 'bg-white text-[#55505D]'
-                        }`}
-                      >
-                        {g} PM
-                      </button>
-                    ))}
-                  </div>
                 </div>
               </div>
             </div>

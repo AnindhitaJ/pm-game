@@ -1,15 +1,10 @@
 import { useEffect, useState } from 'react';
-import rawShopData from '../data/apartment_shop.json';
-import {
-  getCharacterBustAsset,
-  SHOP_DECOR_MANIFEST,
-} from '../data/assetManifest';
+import { getCharacterBustAsset } from '../data/assetManifest';
 import rawMessagesData from '../data/chapter1_messages.json';
 import rawCharactersData from '../data/characters.json';
 import { isHangoutTimeAllowed, useGameStore } from '../store/useGameStore';
 import { useVNStageStore } from '../store/useVNStageStore';
 import type { NpcId } from '../types/dialogue';
-import type { ApartmentShopData, DecorItemId } from '../types/player';
 import {
   getRelationshipStage,
   type CharactersData,
@@ -24,7 +19,6 @@ import { PixelImage } from './common/PixelImage';
 
 const chapter1Messages = rawMessagesData as ChapterMessagesData;
 const charactersData = rawCharactersData as CharactersData;
-const shopData = rawShopData as ApartmentShopData;
 
 const HR_REPLY_OPTIONS = [
   'Sudah terima! Terima kasih banyak, sampai jumpa besok pagi di Lobi Kataloka Digital.',
@@ -48,9 +42,6 @@ export function SmartphoneModal() {
   const day = useGameStore((s) => s.day);
   const time = useGameStore((s) => s.time);
   const currentLevel = useGameStore((s) => s.currentLevel);
-  const coins = useGameStore((s) => s.coins);
-  const ownedDecor = useGameStore((s) => s.ownedDecor);
-  const buyApartmentDecor = useGameStore((s) => s.buyApartmentDecor);
   const storyFlags = useGameStore((s) => s.storyFlags);
   const relationships = useGameStore((s) => s.relationships);
   const hangoutWithNpc = useGameStore((s) => s.hangoutWithNpc);
@@ -70,7 +61,6 @@ export function SmartphoneModal() {
     null
   );
   const [socialFeedback, setSocialFeedback] = useState<string | null>(null);
-  const [shopFeedback, setShopFeedback] = useState<string | null>(null);
 
   useEffect(() => {
     if (isOpen && requestedSmartphoneTab) {
@@ -82,7 +72,6 @@ export function SmartphoneModal() {
   useEffect(() => {
     if (!isOpen) {
       setSocialFeedback(null);
-      setShopFeedback(null);
       return;
     }
 
@@ -125,17 +114,6 @@ export function SmartphoneModal() {
     }
     setSocialFeedback(
       `Kamu meluangkan waktu santai bersama ${npcName} di ${spot} (+60 menit). Hubungan terasa semakin dekat!`
-    );
-  };
-
-  const handleBuyDecor = (itemId: DecorItemId, itemName: string) => {
-    const res = buyApartmentDecor(itemId);
-    if (!res.ok) {
-      setShopFeedback(res.reason ?? 'Pembelian gagal.');
-      return;
-    }
-    setShopFeedback(
-      `${itemName} berhasil dibeli dan langsung dipasang di Harmoni Residence!`
     );
   };
 
@@ -209,7 +187,6 @@ export function SmartphoneModal() {
                 <h3 className="text-base font-black text-[#55505D]">
                   {activeTab === 'katachat' && 'KataChat'}
                   {activeTab === 'contacts' && 'Contacts & Connections'}
-                  {activeTab === 'shop' && shopData.shopName}
                   {activeTab === 'calendar' && 'Calendar & Milestones'}
                   {activeTab === 'notes' && 'PM Notes'}
                 </h3>
@@ -218,10 +195,8 @@ export function SmartphoneModal() {
                     'Pesan HR, tim Kataloka Digital & arahan tugas'}
                   {activeTab === 'contacts' &&
                     '6 rekan inti Kataloka Digital — bangun relasi perlahan'}
-                  {activeTab === 'shop' &&
-                    `Dekorasi Harmoni Residence · Saldo: ${coins} Coins`}
                   {activeTab === 'calendar' &&
-                    `Jadwal harian & progres Chapter 1 (Lv. ${currentLevel})`}
+                    `Jadwal harian & progres Chapter ${Math.ceil(currentLevel / 10)} (Lv. ${currentLevel})`}
                   {activeTab === 'notes' &&
                     'Knowledge Cards Product Management'}
                 </p>
@@ -480,87 +455,7 @@ export function SmartphoneModal() {
             </div>
           )}
 
-          {/* TAB 3: Arunika Central Shop */}
-          {activeTab === 'shop' && (
-            <div className="flex flex-col gap-2.5">
-              <div className="flex items-center justify-between border-2 border-[#7252A5]/40 bg-white px-3 py-2 text-xs">
-                <span className="font-bold text-[#55505D]">
-                  Saldo Coins Kamu
-                </span>
-                <span className="font-mono text-sm font-black text-[#7252A5]">
-                  {coins} Coins
-                </span>
-              </div>
-
-              {shopFeedback && (
-                <div className="border-2 border-[#7252A5] bg-[#A8C5D5]/30 px-3 py-2 text-xs font-bold text-[#55505D]">
-                  {shopFeedback}
-                </div>
-              )}
-
-              {shopData.items.map((item) => {
-                const isOwned = ownedDecor.includes(item.id);
-                const canAfford = coins >= item.price;
-
-                return (
-                  <div key={item.id} className="pixel-card bg-white p-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-[#7252A5]/40 bg-[#FFF5E8] p-1">
-                          <PixelImage
-                            src={SHOP_DECOR_MANIFEST[item.id].src}
-                            alt={item.name}
-                            fallbackLabel={item.name}
-                            fallbackAccent={item.primaryColor}
-                            variant="item"
-                            className="h-full w-full object-contain"
-                          />
-                        </div>
-                        <div>
-                          <h4 className="text-xs font-black text-[#55505D]">
-                            {item.name}
-                          </h4>
-                          <span className="text-[10px] font-bold text-[#7252A5]">
-                            {item.category}
-                          </span>
-                        </div>
-                      </div>
-                      <span className="border border-[#7252A5]/40 bg-[#FFF5E8] px-2 py-0.5 font-mono text-[11px] font-extrabold text-[#7252A5]">
-                        {item.price} Coins
-                      </span>
-                    </div>
-
-                    <p className="mt-1.5 text-[11px] leading-relaxed text-[#55505D]/80">
-                      {item.description}
-                    </p>
-
-                    <div className="mt-2.5 flex justify-end">
-                      <button
-                        type="button"
-                        disabled={isOwned || !canAfford}
-                        onClick={() => handleBuyDecor(item.id, item.name)}
-                        className={`pixel-btn px-3 py-1 text-[11px] font-extrabold ${
-                          isOwned
-                            ? 'cursor-default bg-[#A8C5D5]/40 text-[#55505D]'
-                            : canAfford
-                              ? 'cursor-pointer bg-[#7252A5] text-[#FFF5E8] hover:bg-[#5D4189]'
-                              : 'cursor-not-allowed bg-[#55505D]/10 text-[#55505D]/40'
-                        }`}
-                      >
-                        {isOwned
-                          ? 'Terpasang di Apartment'
-                          : canAfford
-                            ? 'Beli & Pasang'
-                            : 'Coins Kurang'}
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-
-          {/* TAB 4: Calendar */}
+          {/* TAB 3: Calendar */}
           {activeTab === 'calendar' && (
             <div className="flex flex-col gap-4">
               {Boolean(storyFlags.hr_onboarding_replied) && (
@@ -713,13 +608,12 @@ export function SmartphoneModal() {
           )}
         </div>
 
-        {/* Bottom Navigation Bar (5 Tab) */}
-        <div className="grid grid-cols-5 border-t-2 border-[#7252A5] bg-white p-1.5">
+        {/* Bottom Navigation Bar (4 Tab) */}
+        <div className="grid grid-cols-4 border-t-2 border-[#7252A5] bg-white p-1.5">
           {(
             [
               { id: 'katachat', label: 'Chat', badge: unreadCount },
               { id: 'contacts', label: 'Team', badge: 0 },
-              { id: 'shop', label: 'Shop', badge: 0 },
               { id: 'calendar', label: 'Cal', badge: 0 },
               { id: 'notes', label: 'Notes', badge: 0 },
             ] as const
