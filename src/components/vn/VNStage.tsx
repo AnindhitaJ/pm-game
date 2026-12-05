@@ -49,7 +49,7 @@ export function VNStage() {
   const [showTravelMenu, setShowTravelMenu] = useState(false);
   const [gateNotice, setGateNotice] = useState<{
     message: string;
-    actionType: 'smartphone' | 'laptop';
+    actionType: 'smartphone' | 'laptop' | 'apartment';
   } | null>(null);
 
   const isConversationActive = Boolean(activeScriptId || activeDialogueNpcId);
@@ -66,6 +66,10 @@ export function VNStage() {
       setGateNotice(null);
     }
   }, [unreadCount, gateNotice]);
+
+  useEffect(() => {
+    setGateNotice(null);
+  }, [location, day]);
 
   const guardUnreadChat = (
     action: () => void,
@@ -109,6 +113,27 @@ export function VNStage() {
       return;
     }
     guardUnreadChat(action);
+  };
+
+  const guardDaytimeScene = (
+    cutoffHour: number,
+    activityLabel: string,
+    action: () => void
+  ): void => {
+    const currentHour = Number(time.split(':')[0]);
+    if (currentHour >= cutoffHour) {
+      soundManager.playSfx('katachat_ping');
+      const reason =
+        cutoffHour <= 16
+          ? `waktu untuk ${activityLabel} hari ini sudah lewat`
+          : `jam kerja (09:00–17:00) untuk ${activityLabel} sudah selesai`;
+      setGateNotice({
+        message: `Sudah pukul ${time} — ${reason}. Istirahat dulu di apartemen lalu lanjutkan besok pagi!`,
+        actionType: 'apartment',
+      });
+      return;
+    }
+    action();
   };
   const activeBackgroundId =
     backgroundOverride ?? resolveBackgroundForState(location, time);
@@ -269,7 +294,11 @@ export function VNStage() {
               {gateNotice && (
                 <div className="pixel-panel animate-vn-bust pointer-events-auto flex flex-wrap items-center justify-center gap-3 border-[#7252A5] bg-[#E8B8C6] px-4 py-2 text-xs font-extrabold text-[#55505D]">
                   <span>
-                    {gateNotice.actionType === 'laptop' ? '💻' : '📩'}{' '}
+                    {gateNotice.actionType === 'laptop'
+                      ? '💻'
+                      : gateNotice.actionType === 'apartment'
+                        ? '🌙'
+                        : '📩'}{' '}
                     {gateNotice.message}
                   </span>
                   <button
@@ -280,6 +309,8 @@ export function VNStage() {
                       setGateNotice(null);
                       if (target === 'laptop') {
                         setCareerDashboardOpen(true);
+                      } else if (target === 'apartment') {
+                        travelToApartment();
                       } else {
                         setSmartphoneOpen(true);
                       }
@@ -288,7 +319,9 @@ export function VNStage() {
                   >
                     {gateNotice.actionType === 'laptop'
                       ? '💻 Buka Laptop'
-                      : '📱 Buka KataChat'}
+                      : gateNotice.actionType === 'apartment'
+                        ? '🏠 Pulang ke Apartment'
+                        : '📱 Buka KataChat'}
                   </button>
                 </div>
               )}
@@ -437,7 +470,13 @@ export function VNStage() {
                   <>
                     <button
                       type="button"
-                      onClick={() => playVNScript('l1_look_around')}
+                      onClick={() =>
+                        playVNScript(
+                          Number(time.split(':')[0]) >= 17
+                            ? 'l1_look_around_night'
+                            : 'l1_look_around'
+                        )
+                      }
                       className="pixel-btn cursor-pointer bg-[#E8DDF3] px-3 py-1.5 text-xs font-extrabold text-[#55505D] hover:bg-[#A88BCB] hover:text-[#FFF5E8]"
                     >
                       👀 Look Around
@@ -532,25 +571,37 @@ export function VNStage() {
                     primaryAction = {
                       label: '▶ Lanjut: Level 02 — First Day',
                       onClick: () =>
-                        guardUnreadChat(() => playVNScript('level02_first_day')),
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'hari pertama di kantor', () =>
+                            playVNScript('level02_first_day')
+                          )
+                        ),
                     };
                   } else if (!storyFlags.l3_completed) {
                     primaryAction = {
                       label: '▶ Lanjut: Level 03 — Meet the Product',
                       onClick: () =>
-                        guardUnreadChat(() => {
-                          setLocation('meeting_room');
-                          playVNScript('level03_meet_product');
-                        }),
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'Product Walkthrough', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level03_meet_product');
+                          })
+                        ),
                     };
                   } else if (!storyFlags.l4_completed) {
                     primaryAction = {
                       label: '▶ Lanjut: Level 04 — Understanding Users',
                       onClick: () =>
-                        guardUnreadChat(() => {
-                          setLocation('warung_lunch');
-                          playVNScript('level04_understanding_users');
-                        }),
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(
+                            16,
+                            'makan siang & kunjungan Warung Arunika',
+                            () => {
+                              setLocation('warung_lunch');
+                              playVNScript('level04_understanding_users');
+                            }
+                          )
+                        ),
                     };
                   } else if (!storyFlags.case_1_done) {
                     primaryAction = {
@@ -568,7 +619,12 @@ export function VNStage() {
                         guardWorkspaceTask(
                           'case_1_done',
                           'Case 1 (Understanding Users)',
-                          () => playVNScript('level05_first_request')
+                          () =>
+                            guardDaytimeScene(
+                              17,
+                              'diskusi permintaan Daniel',
+                              () => playVNScript('level05_first_request')
+                            )
                         ),
                     };
                   } else if (!storyFlags.l6_completed) {
@@ -585,7 +641,11 @@ export function VNStage() {
                           label: '▶ Lanjut: Level 06 — Too Many Ideas',
                           onClick: () =>
                             guardUnreadChat(() =>
-                              playVNScript('level06_too_many_ideas')
+                              guardDaytimeScene(
+                                17,
+                                'sesi brainstorming tim',
+                                () => playVNScript('level06_too_many_ideas')
+                              )
                             ),
                         };
                   } else if (!storyFlags.l7_completed) {
@@ -611,10 +671,12 @@ export function VNStage() {
                       : {
                           label: '▶ Lanjut: Level 08 — The First Backlog',
                           onClick: () =>
-                            guardUnreadChat(() => {
-                              setLocation('meeting_room');
-                              playVNScript('level08_first_backlog');
-                            }),
+                            guardUnreadChat(() =>
+                              guardDaytimeScene(17, 'rapat Sprint Planning', () => {
+                                setLocation('meeting_room');
+                                playVNScript('level08_first_backlog');
+                              })
+                            ),
                         };
                   } else if (!storyFlags.l9_completed) {
                     primaryAction = {
@@ -623,7 +685,12 @@ export function VNStage() {
                         guardWorkspaceTask(
                           'case_2_done',
                           'Case 2 (Sprint 1 Backlog)',
-                          () => playVNScript('level09_small_challenge')
+                          () =>
+                            guardDaytimeScene(
+                              17,
+                              'rapat penanganan krisis',
+                              () => playVNScript('level09_small_challenge')
+                            )
                         ),
                     };
                   } else if (!storyFlags.case_3_done) {
@@ -642,10 +709,11 @@ export function VNStage() {
                         guardWorkspaceTask(
                           'case_3_done',
                           'Case 3 (Pre-Demo Challenge)',
-                          () => {
-                            setLocation('meeting_room');
-                            playVNScript('level10_first_demo');
-                          }
+                          () =>
+                            guardDaytimeScene(17, 'presentasi First Demo', () => {
+                              setLocation('meeting_room');
+                              playVNScript('level10_first_demo');
+                            })
                         ),
                     };
                   }
@@ -714,10 +782,16 @@ export function VNStage() {
                     {location === 'meeting_room' && !storyFlags.l3_completed && (
                       <button
                         type="button"
-                        onClick={() => playVNScript('level03_meet_product')}
+                        onClick={() =>
+                          guardUnreadChat(() =>
+                            guardDaytimeScene(17, 'Product Walkthrough', () =>
+                              playVNScript('level03_meet_product')
+                            )
+                          )
+                        }
                         className="pixel-btn cursor-pointer bg-[#E8B8C6] px-3.5 py-1.5 text-xs font-extrabold text-[#55505D] hover:bg-[#7252A5] hover:text-[#FFF5E8]"
                       >
-                        ★ Mulai Level 03: Product Walkthrough
+                        ▶ Lanjut: Level 03 — Product Walkthrough
                       </button>
                     )}
                     <button

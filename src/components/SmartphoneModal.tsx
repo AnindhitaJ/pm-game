@@ -379,7 +379,7 @@ export function SmartphoneModal() {
                   </span>{' '}
                   atau{' '}
                   <span className="font-mono font-extrabold text-[#7252A5]">
-                    18:00–21:00
+                    17:00–21:00
                   </span>
                   .
                 </div>

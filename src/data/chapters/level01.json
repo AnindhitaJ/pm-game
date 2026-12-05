@@ -86,6 +86,32 @@
       }
     }
   },
+  "lookAroundNight": {
+    "id": "l1_look_around_night",
+    "level": 1,
+    "title": "Harmoni Residence (Malam)",
+    "defaultBackgroundId": "apartment/main-night.png",
+    "startLineId": "look_night_1",
+    "onCompleteFlag": "l1_looked_around",
+    "lines": {
+      "look_night_1": {
+        "id": "look_night_1",
+        "backgroundId": "apartment/main-night.png",
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Lampu kota Arunika berkelip lembut di balik jendela besar Harmoni Residence. Cahaya hangat lampu kamar membuat ruang studiomu terasa tenang setelah seharian beraktivitas.",
+        "nextLineId": "look_night_2"
+      },
+      "look_night_2": {
+        "id": "look_night_2",
+        "backgroundId": "apartment/main-night.png",
+        "activeSpeakerId": "protagonist",
+        "speakerName": "Pikiranmu",
+        "text": "Suasana malam di sini pas buat rehat sejenak, merapikan pikiran, lalu bersiap menghadapi tantangan kerja besok.",
+        "nextLineId": null
+      }
+    }
+  },
   "unpackBox": {
     "id": "l1_unpack_box",
     "level": 1,

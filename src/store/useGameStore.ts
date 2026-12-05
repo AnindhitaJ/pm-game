@@ -65,7 +65,6 @@ const formatMinutesToTime = (totalMinutes: number): string => {
 
 const MAX_MINUTES = parseTimeToMinutes(END_TIME);
 const OFFICE_ARRIVAL_MINUTES = parseTimeToMinutes('09:00');
-const EVENING_RETURN_MINUTES = parseTimeToMinutes('18:00');
 
 const computeNextTime = (currentTime: string, addMinutes: number): string => {
   const next = Math.min(
@@ -289,7 +288,7 @@ export function isHangoutTimeAllowed(timeStr: string): boolean {
   const isLunch =
     mins >= parseTimeToMinutes('12:00') && mins < parseTimeToMinutes('14:00');
   const isEvening =
-    mins >= parseTimeToMinutes('18:00') && mins <= parseTimeToMinutes('21:00');
+    mins >= parseTimeToMinutes('17:00') && mins <= parseTimeToMinutes('21:00');
   return isLunch || isEvening;
 }
 
@@ -665,7 +664,9 @@ export const useGameStore = create<GameState>((set, get) => ({
     set((state) => {
       const currentMinutes = parseTimeToMinutes(state.time);
       const nextTime =
-        currentMinutes < OFFICE_ARRIVAL_MINUTES ? '09:00' : state.time;
+        currentMinutes < OFFICE_ARRIVAL_MINUTES
+          ? '09:00'
+          : computeNextTime(state.time, 15);
       const nextLocation: LocationId = 'business_district';
       const synced = mergeUnlockedMessages(state.messages, {
         day: state.day,
@@ -687,9 +688,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   travelToApartment: () =>
     set((state) => {
-      const currentMinutes = parseTimeToMinutes(state.time);
-      const nextTime =
-        currentMinutes < EVENING_RETURN_MINUTES ? '18:00' : state.time;
+      const nextTime = computeNextTime(state.time, 15);
       const nextLocation: LocationId = 'harmoni_residence';
       const synced = mergeUnlockedMessages(state.messages, {
         day: state.day,
@@ -851,9 +850,14 @@ export const useGameStore = create<GameState>((set, get) => ({
         }
       }
 
-      const nextFlags = {
+      const tierSuffix =
+        result.score >= 75 ? 'high' : result.score >= 55 ? 'mid' : 'low';
+      const tierFlag = `${storyFlag}_${tierSuffix}`;
+
+      const nextFlags: Record<string, StoryFlagValue> = {
         ...state.storyFlags,
         [storyFlag]: true,
+        ...(!alreadyCompleted ? { [tierFlag]: true } : {}),
       };
 
       const nextCompleted = {
@@ -903,7 +907,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       return {
         ok: false,
         reason:
-          'Aktivitas ini tersedia saat makan siang (12:00–13:59) atau setelah jam kerja (18:00–21:00).',
+          'Aktivitas ini tersedia saat makan siang (12:00–13:59) atau setelah jam kerja (17:00–21:00).',
       };
     }
 

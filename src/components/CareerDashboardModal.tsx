@@ -464,35 +464,47 @@ export function CareerDashboardModal() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                soundManager.playSfx('click');
-                setActiveTab('backlog');
-              }}
-              className={`cursor-pointer rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors ${
-                activeTab === 'backlog'
-                  ? 'bg-[#FAF3E7] text-[#4B3C9E]'
-                  : 'bg-[#6D5BD0]/60 text-[#FAF3E7] hover:bg-[#6D5BD0]'
-              }`}
+          <div className="flex items-center gap-2.5">
+            <div
+              role="tablist"
+              aria-label="Navigasi Workspace"
+              className="flex items-center gap-1 rounded-xl border border-white/25 bg-[#241E30]/55 p-1 shadow-inner"
             >
-              Workspace Board
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                soundManager.playSfx('click');
-                setActiveTab('academy');
-              }}
-              className={`cursor-pointer rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors ${
-                activeTab === 'academy'
-                  ? 'bg-[#FAF3E7] text-[#4B3C9E]'
-                  : 'bg-[#6D5BD0]/60 text-[#FAF3E7] hover:bg-[#6D5BD0]'
-              }`}
-            >
-              PM Academy
-            </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'backlog'}
+                onClick={() => {
+                  soundManager.playSfx('click');
+                  setActiveTab('backlog');
+                }}
+                className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-extrabold transition-all ${
+                  activeTab === 'backlog'
+                    ? 'bg-[#FAF3E7] text-[#4B3C9E] shadow-sm'
+                    : 'text-[#FAF3E7]/85 hover:bg-white/15 hover:text-white'
+                }`}
+              >
+                <span>📋</span>
+                <span>Workspace Board</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'academy'}
+                onClick={() => {
+                  soundManager.playSfx('click');
+                  setActiveTab('academy');
+                }}
+                className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-extrabold transition-all ${
+                  activeTab === 'academy'
+                    ? 'bg-[#FAF3E7] text-[#4B3C9E] shadow-sm'
+                    : 'text-[#FAF3E7]/85 hover:bg-white/15 hover:text-white'
+                }`}
+              >
+                <span>🎓</span>
+                <span>PM Academy</span>
+              </button>
+            </div>
             <button
               type="button"
               onClick={() => setCareerDashboardOpen(false)}

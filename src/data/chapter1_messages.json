@@ -112,14 +112,36 @@
       }
     },
     {
-      "id": "msg_olivia_after_case1",
+      "id": "msg_olivia_after_case1_high",
       "threadId": "olivia_chen",
       "senderName": "Olivia Chen",
       "senderRole": "Head of Product",
-      "text": "Keren! Hasil penyaringan permintaan UMKM kamu di Kataloka Workspace sudah masuk. Sekarang coba buka Case 2 di laptop untuk menyusun Sprint Backlog pertama bersama Kevin.",
+      "text": "Keren banget! Penyaringan permintaan UMKM kamu di Case 1 tajam dan kapasitas sprint tetap sehat. Cek pesan tim lainnya untuk tantangan berikutnya ya!",
       "timestamp": "11:30",
       "unlockCondition": {
-        "requiredFlags": ["case_1_done"]
+        "requiredFlags": ["case_1_done_high"]
+      }
+    },
+    {
+      "id": "msg_olivia_after_case1_mid",
+      "threadId": "olivia_chen",
+      "senderName": "Olivia Chen",
+      "senderRole": "Head of Product",
+      "text": "Hasil penyaringan permintaan UMKM kamu di Case 1 sudah masuk dan cukup solid! Masih ada beberapa prioritas yang bisa lebih tajam lagi, tapi ini awal yang bagus. Yuk lanjut ke tahap berikutnya!",
+      "timestamp": "11:30",
+      "unlockCondition": {
+        "requiredFlags": ["case_1_done_mid"]
+      }
+    },
+    {
+      "id": "msg_olivia_after_case1_low",
+      "threadId": "olivia_chen",
+      "senderName": "Olivia Chen",
+      "senderRole": "Head of Product",
+      "text": "Hasil Case 1 kamu sudah aku baca. Sepertinya beberapa prioritasnya masih meleset atau kapasitasnya kepenuhan—tidak apa-apa, namanya juga hari pertama! Perhatikan catatan trade-off tadi supaya di sprint berikutnya makin rapi ya.",
+      "timestamp": "11:30",
+      "unlockCondition": {
+        "requiredFlags": ["case_1_done_low"]
       }
     },
     {
@@ -134,14 +156,69 @@
       }
     },
     {
-      "id": "msg_team_after_case2",
+      "id": "msg_team_after_case2_high",
       "threadId": "kataloka_team",
       "senderName": "Sarah Williams",
       "senderRole": "CEO",
-      "text": "Sprint Plan pertama Kataloka Bisnis sudah terkunci! Terima kasih buat kolaborasi rapi antara Product, Engineering, dan CS. Mari kita eksekusi dengan fokus!",
+      "text": "Sprint Plan pertama Kataloka Bisnis luar biasa rapi! Kapasitas tim terjaga dan prioritas UMKM-nya tepat sasaran. Mari kita eksekusi dengan fokus!",
       "timestamp": "14:00",
       "unlockCondition": {
-        "requiredFlags": ["case_2_done"]
+        "requiredFlags": ["case_2_done_high"]
+      }
+    },
+    {
+      "id": "msg_team_after_case2_mid",
+      "threadId": "kataloka_team",
+      "senderName": "Sarah Williams",
+      "senderRole": "CEO",
+      "text": "Sprint Plan pertama sudah terkunci! Ada beberapa trade-off yang masih perlu kita pantau bareng Kevin, tapi fondasinya sudah siap jalan.",
+      "timestamp": "14:00",
+      "unlockCondition": {
+        "requiredFlags": ["case_2_done_mid"]
+      }
+    },
+    {
+      "id": "msg_team_after_case2_low",
+      "threadId": "kataloka_team",
+      "senderName": "Sarah Williams",
+      "senderRole": "CEO",
+      "text": "Sprint Plan sudah masuk, tapi beban tim terlihat cukup berat dan beberapa prioritas krusial belum masuk Must Have. Nanti kita evaluasi bareng Olivia dan Kevin biar eksekusinya tetap aman ya.",
+      "timestamp": "14:00",
+      "unlockCondition": {
+        "requiredFlags": ["case_2_done_low"]
+      }
+    },
+    {
+      "id": "msg_olivia_after_case3_high",
+      "threadId": "olivia_chen",
+      "senderName": "Olivia Chen",
+      "senderRole": "Head of Product",
+      "text": "Keputusan yang mantap menjelang demo! Scope tetap terkendali dan tim engineering percaya diri. Yuk siapkan presentasi First Demo!",
+      "timestamp": "15:30",
+      "unlockCondition": {
+        "requiredFlags": ["case_3_done_high"]
+      }
+    },
+    {
+      "id": "msg_olivia_after_case3_mid",
+      "threadId": "olivia_chen",
+      "senderName": "Olivia Chen",
+      "senderRole": "Head of Product",
+      "text": "Rencana pre-demo sudah masuk dan cukup aman untuk jalan. Pastikan saat First Demo nanti kita sampaikan trade-off-nya dengan jelas ke Sarah ya.",
+      "timestamp": "15:30",
+      "unlockCondition": {
+        "requiredFlags": ["case_3_done_mid"]
+      }
+    },
+    {
+      "id": "msg_olivia_after_case3_low",
+      "threadId": "olivia_chen",
+      "senderName": "Olivia Chen",
+      "senderRole": "Head of Product",
+      "text": "Rencana pre-demo kamu lumayan berisiko nih—kapasitas mepet banget jelang presentasi. Siapkan penjelasan yang jujur dan terstruktur saat First Demo nanti ya!",
+      "timestamp": "15:30",
+      "unlockCondition": {
+        "requiredFlags": ["case_3_done_low"]
       }
     }
   ],
@@ -182,8 +259,8 @@
     },
     {
       "id": "sched_evening_rest",
-      "time": "18:00",
-      "title": "Pulang ke Apartment & Istirahat",
+      "time": "17:00",
+      "title": "Pulang Kerja ke Apartment & Istirahat",
       "locationLabel": "Harmoni Residence"
     }
   ],
