@@ -93,6 +93,7 @@ export interface GameState {
   startOpeningCinematic: () => void;
   finishOpeningCinematic: (mindset: string) => void;
   startNewGame: (profile: PlayerProfile) => void;
+  finishTeaserTrailer: () => void;
   continueSavedGame: () => boolean;
   updatePlayerProfile: (partial: Partial<PlayerProfile>) => void;
   setStarterDecor: (decorId: StarterDecorId) => void;

@@ -18,7 +18,11 @@ export function CharacterCreationModal() {
     ...DEFAULT_PLAYER_PROFILE,
   });
 
-  if (introPhase === 'playing' || introPhase === 'opening_cinematic') {
+  if (
+    introPhase === 'playing' ||
+    introPhase === 'opening_cinematic' ||
+    introPhase === 'teaser_trailer'
+  ) {
     return null;
   }
 

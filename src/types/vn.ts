@@ -28,6 +28,7 @@ export type IntroPhase =
   | 'title'
   | 'opening_cinematic'
   | 'character_creation'
+  | 'teaser_trailer'
   | 'playing';
 
 export interface StageActor {

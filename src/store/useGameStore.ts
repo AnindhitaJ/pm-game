@@ -411,8 +411,8 @@ export const useGameStore = create<GameState>((set, get) => ({
     });
 
     set({
-      introPhase: 'playing',
-      hasStartedGame: true,
+      introPhase: 'teaser_trailer',
+      hasStartedGame: false,
       playerProfile: cleanProfile,
       starterDecor: null,
       ownedDecor: [],
@@ -445,6 +445,12 @@ export const useGameStore = create<GameState>((set, get) => ({
       set({ lastSavedAt: savedAt });
     }
   },
+
+  finishTeaserTrailer: () =>
+    set({
+      introPhase: 'playing',
+      hasStartedGame: true,
+    }),
 
   continueSavedGame: () => {
     const snap = readSavedSnapshot();

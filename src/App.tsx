@@ -5,6 +5,7 @@ import { CharacterCreationModal } from './components/CharacterCreationModal';
 import { DialogueBox } from './components/DialogueBox';
 import { HudOverlay } from './components/HudOverlay';
 import { LevelCompleteModal } from './components/LevelCompleteModal';
+import { MysticIntroTrailer } from './components/MysticIntroTrailer';
 import { GameMenuModal } from './components/menus/GameMenuModal';
 import { EndingModal } from './components/menus/EndingModal';
 import { SaveLoadModal } from './components/SaveLoadModal';
@@ -31,6 +32,7 @@ export function App() {
       <GameMenuModal />
       <LevelCompleteModal />
       <EndingModal />
+      <MysticIntroTrailer />
       <CharacterCreationModal />
     </main>
   );
