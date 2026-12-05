@@ -165,7 +165,7 @@ export function VNStage() {
     currentLevel >= 10 && !storyFlags.chapter1_demo_done;
   const currentHour = Number(time.split(':')[0] ?? '9');
   const isLateNight = currentHour >= 21;
-  const isChapter1Complete = Boolean(storyFlags.chapter1_demo_done);
+  const isChapter1Complete = Boolean(storyFlags.chapter2_retro_done);
   const canHangoutNow =
     Boolean(storyFlags.l2_completed) && isHangoutTimeAllowed(time);
   const isLunchHangout = currentHour >= 12 && currentHour < 14;
@@ -751,7 +751,7 @@ export function VNStage() {
                     };
                   } else if (!storyFlags.chapter1_demo_done) {
                     primaryAction = {
-                      label: '▶ Lanjut: Level 10 — First Demo (Finale!)',
+                      label: '▶ Lanjut: Level 10 — First Demo (Finale Ch. 1)',
                       onClick: () =>
                         guardWorkspaceTask(
                           'case_3_done',
@@ -761,6 +761,120 @@ export function VNStage() {
                               setLocation('meeting_room');
                               playVNScript('level10_first_demo');
                             })
+                        ),
+                    };
+                  } else if (!storyFlags.l11_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 11 — Sprint Kickoff (Ch. 2)',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'Sprint Kickoff Chapter 2', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level11_sprint_kickoff');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l12_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 12 — Scope Creep',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'diskusi bersama Sarah', () =>
+                            playVNScript('level12_scope_creep')
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.l13_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 13 — Design vs Tech',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'mediasi Design vs Tech', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level13_design_vs_tech');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l14_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 14 — The Silent Bug',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'investigasi bug offline', () =>
+                            playVNScript('level14_silent_bug')
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.l15_completed) {
+                    primaryAction = {
+                      label: "▶ Lanjut: Level 15 — Data Doesn't Lie",
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'evaluasi metrik produk', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level15_data_doesnt_lie');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l16_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 16 — After Hours',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          playVNScript(
+                            playerProfile.gender === 'Male'
+                              ? 'level16_after_hours_male'
+                              : 'level16_after_hours_female'
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.l17_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 17 — User Testing Day',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(16, 'sesi User Testing di warung', () => {
+                            setLocation('warung_lunch');
+                            playVNScript('level17_user_testing');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l18_completed) {
+                    primaryAction = storyFlags.l18_intro_seen
+                      ? {
+                          label: '▶ Tugas Laptop: Go / No-Go Checklist (Lv. 18)',
+                          onClick: () => {
+                            soundManager.playSfx('click');
+                            setCareerDashboardOpen(true);
+                          },
+                          isLaptop: true,
+                        }
+                      : {
+                          label: '▶ Lanjut: Level 18 — Launch Jitters',
+                          onClick: () =>
+                            guardUnreadChat(() =>
+                              playVNScript('level18_launch_jitters')
+                            ),
+                        };
+                  } else if (!storyFlags.l19_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 19 — Release Day',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'peluncuran Kataloka Bisnis v1.1', () =>
+                            playVNScript('level19_release_day')
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.chapter2_retro_done) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 20 — Retrospective (Finale Ch. 2!)',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'Retrospective akhir bulan', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level20_retrospective');
+                          })
                         ),
                     };
                   }

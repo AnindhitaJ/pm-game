@@ -3,6 +3,7 @@ import rawTasksData from '../data/chapter1_tasks.json';
 import { PM_METRIC_LABELS } from '../data/constants';
 import { soundManager } from '../game/audio/soundManager';
 import { useGameStore } from '../store/useGameStore';
+import { GoNoGoChecklistPanel } from './career/GoNoGoChecklistPanel';
 import type {
   BacklogPriority,
   CareerCaseDefinition,
@@ -16,6 +17,7 @@ const chapter1Tasks = rawTasksData as ChapterTasksData;
 type WorkspaceTab = 'backlog' | 'academy';
 
 const AFFINITY_CASE_ID = 'case_affinity_lv6';
+const GONOGO_CASE_ID = 'case_gonogo_lv18';
 
 type AffinityCategory = 'bug_usability' | 'growth_experiment' | 'core_umkm';
 
@@ -102,6 +104,7 @@ const CASE_REQUIRED_LEVEL: Record<string, number> = {
   [AFFINITY_CASE_ID]: 6,
   case_2_first_backlog: 8,
   case_3_small_challenge: 9,
+  [GONOGO_CASE_ID]: 18,
 };
 
 const AFFINITY_REQUIRED_LEVEL = 6;
@@ -307,6 +310,8 @@ export function CareerDashboardModal() {
       setSelectedCaseId('case_2_first_backlog');
     } else if (currentLevel >= 9 && !storyFlags.case_3_done) {
       setSelectedCaseId('case_3_small_challenge');
+    } else if (currentLevel >= 18 && !storyFlags.l18_completed) {
+      setSelectedCaseId(GONOGO_CASE_ID);
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -325,6 +330,7 @@ export function CareerDashboardModal() {
     storyFlags.l6_completed,
     storyFlags.case_2_done,
     storyFlags.case_3_done,
+    storyFlags.l18_completed,
     setCareerDashboardOpen,
   ]);
 
@@ -358,6 +364,12 @@ export function CareerDashboardModal() {
         title: c3.title,
         subtitle: c3.subtitle,
       },
+      {
+        id: GONOGO_CASE_ID,
+        levelRange: 'Lv. 18',
+        title: 'Go / No-Go Release Checklist',
+        subtitle: 'Tinjau QA, API & CS sebelum meluncurkan v1.1',
+      },
     ];
   }, []);
 
@@ -376,6 +388,7 @@ export function CareerDashboardModal() {
   };
 
   const isAffinitySelected = selectedCaseId === AFFINITY_CASE_ID;
+  const isGoNoGoSelected = selectedCaseId === GONOGO_CASE_ID;
   const selectedCaseRequiredLevel =
     CASE_REQUIRED_LEVEL[selectedCaseId] ?? 1;
   const isSelectedCaseLocked = currentLevel < selectedCaseRequiredLevel;
@@ -520,12 +533,15 @@ export function CareerDashboardModal() {
         <div className="flex-1 overflow-y-auto p-4 sm:p-5">
           {activeTab === 'backlog' && (
             <div className="flex flex-col gap-4">
-              {/* Case Selector (4 Kasus Kronologis: Lv. 4 -> Lv. 6 -> Lv. 8 -> Lv. 9) */}
-              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              {/* Case Selector (5 Kasus Kronologis: Lv. 4 -> Lv. 6 -> Lv. 8 -> Lv. 9 -> Lv. 18) */}
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
                 {unifiedCases.map((c) => {
                   const isAffinityCard = c.id === AFFINITY_CASE_ID;
+                  const isGoNoGoCard = c.id === GONOGO_CASE_ID;
                   const done = completedTasks[c.id];
-                  const isAffinityDone = isAffinityCard && Boolean(storyFlags.l6_completed);
+                  const isSpecialDone =
+                    (isAffinityCard && Boolean(storyFlags.l6_completed)) ||
+                    (isGoNoGoCard && Boolean(storyFlags.l18_completed));
                   const isSelected = c.id === selectedCaseId;
                   const reqLvl = CASE_REQUIRED_LEVEL[c.id] ?? 1;
                   const isLocked = currentLevel < reqLvl;
@@ -555,7 +571,7 @@ export function CareerDashboardModal() {
                           <span className="rounded-full bg-[#2D2640]/15 px-2 py-0.5 text-[10px] font-bold text-[#2D2640]/75">
                             🔒 Lv. {reqLvl}
                           </span>
-                        ) : isAffinityDone ? (
+                        ) : isSpecialDone ? (
                           <span className="rounded-full bg-[#6D5BD0] px-2 py-0.5 text-[10px] font-bold text-[#FAF3E7]">
                             Selesai ✓
                           </span>
@@ -593,6 +609,8 @@ export function CareerDashboardModal() {
                     Ikuti alur objektif di HUD terlebih dahulu untuk membuka kasus ini.
                   </p>
                 </div>
+              ) : isGoNoGoSelected ? (
+                <GoNoGoChecklistPanel />
               ) : isAffinitySelected ? (
                 <div className="flex flex-col gap-4">
                   <div className="rounded-2xl border border-[#93B8E8]/60 bg-white/85 p-4">

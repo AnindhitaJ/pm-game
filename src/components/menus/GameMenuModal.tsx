@@ -125,7 +125,8 @@ export function GameMenuModal() {
               Game Menu — Product Days
             </h2>
             <p className="text-[11px] text-[#FFF5E8]/80">
-              {playerProfile.name} · Day {day} · {time} · Lv. {currentLevel}/10
+              {playerProfile.name} · Day {day} · {time} · Chapter{' '}
+              {Math.ceil(currentLevel / 10)} · Level {currentLevel}/50
             </p>
           </div>
           <button
@@ -188,7 +189,7 @@ export function GameMenuModal() {
                   <div className="flex justify-between">
                     <span>Level</span>
                     <span className="font-mono font-black text-[#7252A5]">
-                      {currentLevel}/10
+                      {currentLevel}/50
                     </span>
                   </div>
                   <div className="flex justify-between">

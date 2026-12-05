@@ -172,6 +172,16 @@ const evaluateChapter1Level = (
   if (storyFlags.case_2_done || storyFlags.l8_completed)
     highestLevel = Math.max(highestLevel, 9);
   if (storyFlags.l9_completed) highestLevel = Math.max(highestLevel, 10);
+  if (storyFlags.chapter1_demo_done) highestLevel = Math.max(highestLevel, 11);
+  if (storyFlags.l11_completed) highestLevel = Math.max(highestLevel, 12);
+  if (storyFlags.l12_completed) highestLevel = Math.max(highestLevel, 13);
+  if (storyFlags.l13_completed) highestLevel = Math.max(highestLevel, 14);
+  if (storyFlags.l14_completed) highestLevel = Math.max(highestLevel, 15);
+  if (storyFlags.l15_completed) highestLevel = Math.max(highestLevel, 16);
+  if (storyFlags.l16_completed) highestLevel = Math.max(highestLevel, 17);
+  if (storyFlags.l17_completed) highestLevel = Math.max(highestLevel, 18);
+  if (storyFlags.l18_completed) highestLevel = Math.max(highestLevel, 19);
+  if (storyFlags.l19_completed) highestLevel = Math.max(highestLevel, 20);
 
   for (const lvl of chapter1Levels.levels) {
     if (lvl.level > highestLevel) {
@@ -183,12 +193,12 @@ const evaluateChapter1Level = (
       !cond.requiredFlags ||
       cond.requiredFlags.every((flag) => Boolean(storyFlags[flag]));
 
-    if (locationMet && flagsMet && lvl.level < 10) {
+    if (locationMet && flagsMet && lvl.level < 20) {
       highestLevel = Math.max(highestLevel, lvl.level + 1);
     }
   }
 
-  return Math.min(10, highestLevel);
+  return Math.min(20, highestLevel);
 };
 
 export function readSavedSnapshot(): SavedGameSnapshot | null {
@@ -230,7 +240,11 @@ export function readSavedSnapshot(): SavedGameSnapshot | null {
       day: parsed.day,
       time: parsed.time,
       location: parsed.location,
-      currentLevel: parsed.currentLevel ?? 1,
+      currentLevel: evaluateChapter1Level(
+        parsed.currentLevel ?? 1,
+        parsed.location,
+        parsed.storyFlags ?? {}
+      ),
       xp: parsed.xp ?? 0,
       coins: parsed.coins ?? 0,
       skillPoints: parsed.skillPoints ?? 0,
@@ -613,7 +627,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         xp: state.xp + (alreadyDone ? 0 : summary.xpReward),
         coins: state.coins + (alreadyDone ? 0 : summary.coinsReward),
         currentLevel: Math.min(
-          10,
+          20,
           Math.max(state.currentLevel, summary.unlockedLevel)
         ),
         storyFlags: nextFlags,

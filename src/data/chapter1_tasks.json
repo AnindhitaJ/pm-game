@@ -254,6 +254,39 @@
         "Arahkan ide strategis besar ke tahap Discovery agar stakeholder merasa didengar tanpa merusak fokus tim."
       ],
       "unlockFlags": ["case_1_done", "case_2_done"]
+    },
+    {
+      "id": "acad_scope_creep",
+      "title": "Handling Scope Creep",
+      "category": "Chapter 2 · Sprint Execution",
+      "summary": "Scope Creep terjadi saat fitur baru disisipkan ke sprint aktif tanpa menyesuaikan waktu atau memotong ruang lingkup lama.",
+      "keyPrinciples": [
+        "Gunakan prinsip 'Ya, di Sprint Berikutnya' atau tawarkan trade-off eksplisit saat muncul ide mendadak.",
+        "Menjaga komitmen sprint melindungi kualitas rilis dan mencegah tim engineering burnout."
+      ],
+      "unlockFlags": ["kc_scope_creep"]
+    },
+    {
+      "id": "acad_vanity_vs_actionable",
+      "title": "Vanity vs Actionable Metrics",
+      "category": "Chapter 2 · Product Analytics",
+      "summary": "Vanity Metrics (seperti total unduhan) terlihat besar di permukaan, tetapi Actionable Metrics (seperti Day-7 Retention) mengungkap kesehatan produk yang sesungguhnya.",
+      "keyPrinciples": [
+        "Ukur keberhasilan fitur dari retensi dan kebiasaan transaksi aktif, bukan sekadar angka install.",
+        "Perbaiki kebocoran funnel aktivasi sebelum memperbesar anggaran akuisisi."
+      ],
+      "unlockFlags": ["kc_vanity_vs_actionable"]
+    },
+    {
+      "id": "acad_effective_retro",
+      "title": "Running Effective Retrospectives",
+      "category": "Chapter 2 · Team Culture",
+      "summary": "Retrospective yang efektif membangun budaya belajar berkelanjutan di mana tim bebas mengevaluasi proses tanpa saling menyalahkan.",
+      "keyPrinciples": [
+        "Terapkan blameless retrospective: fokus perbaiki sistem dan alur kerja, bukan mencari siapa yang salah.",
+        "Akhiri sesi dengan 1–2 action item konkret beserta penanggung jawabnya untuk sprint berikutnya."
+      ],
+      "unlockFlags": ["kc_effective_retro"]
     }
   ]
 }
