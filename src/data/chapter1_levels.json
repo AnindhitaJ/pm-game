@@ -71,6 +71,76 @@
       "objective": "Presentasikan First Demo Kataloka Bisnis di hadapan Sarah Williams dan seluruh tim.",
       "hint": "Klik ▶ Lanjut di kantor untuk memulai First Demo!",
       "completionCondition": { "requiredFlags": ["chapter1_demo_done"] }
+    },
+    {
+      "level": 11,
+      "title": "Sprint Kickoff",
+      "objective": "Pimpin Sprint Planning penuh pertama bersama Olivia, Kevin, dan Maya untuk rilis v1.1.",
+      "hint": "Klik ▶ Lanjut di kantor untuk memulai Chapter 2.",
+      "completionCondition": { "requiredFlags": ["l11_completed"] }
+    },
+    {
+      "level": 12,
+      "title": "Scope Creep",
+      "objective": "Tanggapi ide fitur AI mendadak dari CEO Sarah Williams di tengah sprint aktif.",
+      "hint": "Klik ▶ Lanjut di kantor untuk berdiskusi dengan Sarah & Kevin.",
+      "completionCondition": { "requiredFlags": ["l12_completed"] }
+    },
+    {
+      "level": 13,
+      "title": "Design vs Tech",
+      "objective": "Tengahi perbedaan pendapat Maya (animasi UI) dan Kevin (performa HP UMKM).",
+      "hint": "Klik ▶ Lanjut di kantor untuk sesi mediasi di Ruang Rapat.",
+      "completionCondition": { "requiredFlags": ["l13_completed"] }
+    },
+    {
+      "level": 14,
+      "title": "The Silent Bug",
+      "objective": "Tentukan prioritas hotfix untuk bug sinkronisasi offline yang dilaporkan Nina.",
+      "hint": "Klik ▶ Lanjut di kantor untuk menangani laporan bug dari Nina.",
+      "completionCondition": { "requiredFlags": ["l14_completed"] }
+    },
+    {
+      "level": 15,
+      "title": "Data Doesn't Lie",
+      "objective": "Evaluasi data pertumbuhan bersama Daniel & Olivia (Vanity Metrics vs Retention).",
+      "hint": "Klik ▶ Lanjut di kantor untuk sesi evaluasi metrik.",
+      "completionCondition": { "requiredFlags": ["l15_completed"] }
+    },
+    {
+      "level": 16,
+      "title": "After Hours",
+      "objective": "Luangkan waktu santai malam hari sepulang kerja di Arunika Street bersama rekan pilihanmu.",
+      "hint": "Klik ▶ Lanjut di kantor untuk adegan After Hours.",
+      "completionCondition": { "requiredFlags": ["l16_completed"] }
+    },
+    {
+      "level": 17,
+      "title": "User Testing Day",
+      "objective": "Uji prototype Kataloka Bisnis v1.1 langsung bersama Ibu Sari & Pak Budi di Warung Arunika.",
+      "hint": "Klik ▶ Lanjut di kantor sebelum pukul 16:00.",
+      "completionCondition": { "requiredFlags": ["l17_completed"] }
+    },
+    {
+      "level": 18,
+      "title": "Launch Jitters",
+      "objective": "Tinjau kesiapan rilis v1.1 di Go / No-Go Release Checklist (Laptop) dan ambil keputusan rilis.",
+      "hint": "Klik ▶ Lanjut di kantor, lalu buka Laptop → Go / No-Go Release Checklist (Lv. 18).",
+      "completionCondition": { "requiredFlags": ["l18_completed"] }
+    },
+    {
+      "level": 19,
+      "title": "Release Day",
+      "objective": "Pantau peluncuran Kataloka Bisnis v1.1 secara langsung bersama Kevin, Nina, dan Daniel.",
+      "hint": "Klik ▶ Lanjut di kantor untuk hari peluncuran!",
+      "completionCondition": { "requiredFlags": ["l19_completed"] }
+    },
+    {
+      "level": 20,
+      "title": "Retrospective",
+      "objective": "Pimpin evaluasi Retrospective akhir bulan pertama bersama seluruh tim Kataloka Digital!",
+      "hint": "Klik ▶ Lanjut di kantor untuk menuntaskan Chapter 2!",
+      "completionCondition": { "requiredFlags": ["chapter2_retro_done"] }
     }
   ]
 }

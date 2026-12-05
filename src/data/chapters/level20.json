@@ -1,0 +1,87 @@
+{
+  "id": "level20_retrospective",
+  "level": 20,
+  "title": "Level 20: Retrospective — Penutup Chapter 2",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l20_start",
+  "onCompleteFlag": "chapter2_retro_done",
+  "levelCompleteReward": {
+    "levelCompleted": 20,
+    "title": "Chapter 2 Complete — Building & Shipping",
+    "subtitle": "Luar biasa! Kamu telah memimpin siklus penuh dari Sprint Kickoff hingga rilis Kataloka Bisnis v1.1 dan menutup bulan pertama dengan Retrospective yang bermakna.",
+    "achievementTitle": "Product Shipper",
+    "achievementDesc": "Menuntaskan seluruh 10 level Chapter 2 (Levels 11–20) dan berhasil meluncurkan Kataloka Bisnis v1.1 ke tangan ribuan UMKM.",
+    "xpReward": 500,
+    "coinsReward": 800,
+    "unlockedLevel": 20,
+    "isChapterComplete": true,
+    "nextChapterTeaser": {
+      "title": "Chapter 3: Scaling & Impact (Coming Soon)",
+      "description": "Kataloka Bisnis mulai ekspansi ke kota-kota besar lain! Tantangan baru menanti mulai dari eksperimen monetisasi, koordinasi lintas squad, hingga babak lanjutan hubunganmu di Kota Arunika."
+    }
+  },
+  "lines": {
+    "l20_start": {
+      "id": "l20_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Selamat datang di Retrospective akhir bulan pertama! Papan tulis sudah terbagi menjadi tiga kolom—Apa yang Berjalan Baik, Apa yang Perlu Diperbaiki, dan Aksi Nyata untuk Sprint Berikutnya.",
+      "nextLineId": "l20_sarah"
+    },
+    "l20_sarah": {
+      "id": "l20_sarah",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Rilis v1.1 adalah pencapaian besar bagi Kataloka Digital. Sebagai PM yang memimpin siklus penuh pertamamu, budaya kerja apa yang paling ingin kamu perkuat di tim untuk bulan depan?",
+      "choices": [
+        {
+          "id": "l20_c_blameless",
+          "label": "\"Kita jaga budaya blameless retrospective—saat ada bug atau keterlambatan, fokus kita memperbaiki sistem dan proses, bukan menyalahkan individu.\"",
+          "effects": {
+            "metrics": { "productQuality": 8, "teamTrust": 12, "stakeholderTrust": 9, "deliveryProgress": 10, "companyPerformance": 9, "playerReputation": 10 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 14, "emotionalConnection": 7 },
+            "storyFlags": { "kc_effective_retro": true },
+            "advanceTime": 60
+          },
+          "nextLineId": "l20_finale"
+        },
+        {
+          "id": "l20_c_customer_loop",
+          "label": "\"Kita jadikan user testing lapangan dan evaluasi metrik retensi sebagai rutinitas wajib setiap sprint supaya produk kita selalu dekat dengan UMKM.\"",
+          "effects": {
+            "metrics": { "productQuality": 10, "teamTrust": 9, "stakeholderTrust": 10, "deliveryProgress": 9, "companyPerformance": 10, "playerReputation": 10 },
+            "relationship": { "npcId": "sarah_williams", "friendship": 14, "emotionalConnection": 7 },
+            "storyFlags": { "kc_effective_retro": true },
+            "advanceTime": 60
+          },
+          "nextLineId": "l20_finale"
+        }
+      ]
+    },
+    "l20_finale": {
+      "id": "l20_finale",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Selamat! Kamu tidak hanya mengirim fitur, kamu membangun kepercayaan tim dan pengguna. Kartu materi Running Effective Retrospectives kini terbuka di PM Academy, dan kamu resmi menyandang gelar Product Shipper!",
+      "nextLineId": null
+    }
+  }
+}

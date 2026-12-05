@@ -220,6 +220,28 @@
       "unlockCondition": {
         "requiredFlags": ["case_3_done_low"]
       }
+    },
+    {
+      "id": "msg_olivia_ch2_welcome",
+      "threadId": "olivia_chen",
+      "senderName": "Olivia Chen",
+      "senderRole": "Head of Product",
+      "text": "Selamat memasuki Chapter 2! Setelah First Demo yang mantap, sekarang waktunya kita benar-benar membangun dan meluncurkan Kataloka Bisnis v1.1. Yuk mulai Sprint Kickoff di kantor!",
+      "timestamp": "08:45",
+      "unlockCondition": {
+        "requiredFlags": ["chapter1_demo_done"]
+      }
+    },
+    {
+      "id": "msg_team_ch2_v11_shipped",
+      "threadId": "kataloka_team",
+      "senderName": "Sarah Williams",
+      "senderRole": "CEO",
+      "text": "Kataloka Bisnis v1.1 resmi mengudara! Selamat untuk seluruh tim atas rilis yang solid. Sampai ketemu di sesi Retrospective untuk merayakan bulan pertama kita!",
+      "timestamp": "11:30",
+      "unlockCondition": {
+        "requiredFlags": ["l19_completed"]
+      }
     }
   ],
   "dailySchedule": [
@@ -337,6 +359,39 @@
         "Hindari mengunci deadline sepihak tanpa estimasi kapasitas tim."
       ],
       "unlockFlag": "kevin_intro_done"
+    },
+    {
+      "id": "kc_scope_creep",
+      "title": "Handling Scope Creep",
+      "category": "PM Academy · Chapter 2",
+      "summary": "Scope Creep terjadi saat fitur baru terus disisipkan ke sprint yang sedang berjalan tanpa penyesuaian waktu atau pemotongan ruang lingkup lama.",
+      "takeaways": [
+        "Gunakan pendekatan 'Ya, di Sprint Berikutnya' atau tawarkan trade-off eksplisit jika stakeholder meminta fitur mendadak.",
+        "Lindungi komitmen sprint agar tim engineering tidak burnout dan kualitas rilis tetap terjaga."
+      ],
+      "unlockFlag": "kc_scope_creep"
+    },
+    {
+      "id": "kc_vanity_vs_actionable",
+      "title": "Vanity vs Actionable Metrics",
+      "category": "PM Academy · Chapter 2",
+      "summary": "Vanity Metrics (seperti total unduhan) terlihat mengesankan di presentasi, tetapi tidak menjelaskan apakah produk benar-benar memecahkan masalah pengguna.",
+      "takeaways": [
+        "Fokus pada Actionable Metrics seperti Day-7 Retention, aktivasi transaksi pertama, dan tingkat retensi mingguan.",
+        "Perbaiki kebocoran funnel aktivasi sebelum memperbesar anggaran akuisisi iklan."
+      ],
+      "unlockFlag": "kc_vanity_vs_actionable"
+    },
+    {
+      "id": "kc_effective_retro",
+      "title": "Running Effective Retrospectives",
+      "category": "PM Academy · Chapter 2",
+      "summary": "Retrospective bukan sekadar curhat akhir sprint, melainkan forum terstruktur untuk meningkatkan kualitas kerja tim di siklus berikutnya.",
+      "takeaways": [
+        "Terapkan budaya blameless: evaluasi proses dan sistem, bukan menyalahkan individu.",
+        "Tutup setiap retrospective dengan 1–2 action item konkret yang jelas pemilik dan target waktunya."
+      ],
+      "unlockFlag": "kc_effective_retro"
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "id": "level18_launch_jitters",
+  "level": 18,
+  "title": "Level 18: Launch Jitters",
+  "defaultBackgroundId": "office/main-evening.png",
+  "startLineId": "l18_start",
+  "onCompleteFlag": "l18_intro_seen",
+  "lines": {
+    "l18_start": {
+      "id": "l18_start",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "surprised", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "H-1 peluncuran Kataloka Bisnis v1.1! Aku baru selesai menjalankan pengujian beban terakhir di server staging, dan ada satu temuan yang wajib kamu tinjau sebelum kita menekan tombol rilis.",
+      "nextLineId": "l18_olivia"
+    },
+    "l18_olivia": {
+      "id": "l18_olivia",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Keputusan Go atau No-Go ada di tanganmu sebagai PM. Buka Laptop sekarang, lalu tinjau panel Go / No-Go Release Checklist (Lv. 18) untuk memeriksa status QA, keamanan API, dan kesiapan tim CS sebelum mengambil keputusan!",
+      "nextLineId": null
+    }
+  }
+}

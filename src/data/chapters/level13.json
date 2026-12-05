@@ -1,0 +1,104 @@
+{
+  "id": "level13_design_vs_tech",
+  "level": 13,
+  "title": "Level 13: Design vs Tech",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l13_start",
+  "onCompleteFlag": "l13_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 13,
+    "title": "Level 13 Complete — Design vs Tech",
+    "subtitle": "Kamu berhasil menjembatani visi pengalaman pengguna Maya dengan kendala performa perangkat UMKM dari Kevin!",
+    "xpReward": 190,
+    "coinsReward": 190,
+    "unlockedLevel": 14
+  },
+  "lines": {
+    "l13_start": {
+      "id": "l13_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "thinking", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Aku merancang transisi animasi halus saat kasir menambahkan barang ke keranjang supaya pemilik warung langsung sadar itemnya sudah masuk. Tapi Kevin bilang animasinya bikin berat.",
+      "nextLineId": "l13_kevin"
+    },
+    "l13_kevin": {
+      "id": "l13_kevin",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "neutral", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Bukan aku tidak suka desain bagus, tapi 60 persen user warung kita pakai HP Android RAM 2 GB. Animasi partikel dan blur itu bikin frame drop saat antrean ramai. Menurutmu jalan tengahnya gimana?",
+      "choices": [
+        {
+          "id": "l13_c_micro_feedback",
+          "label": "\"Kita ganti animasi berat dengan micro-feedback ringan seperti highlight warna dan getaran halus. UX tetap jelas, performa HP 2 GB tetap ngebut!\"",
+          "effects": {
+            "metrics": { "productQuality": 9, "teamTrust": 9, "deliveryProgress": 6, "playerReputation": 7 },
+            "relationship": { "npcId": "maya_putri", "friendship": 12, "emotionalConnection": 6 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l13_end_bridge"
+        },
+        {
+          "id": "l13_c_perf_first",
+          "label": "\"Performa kasir saat antrean adalah prioritas utama. Kita pakai tampilan polos dulu di v1.1 dan uji respons user di lapangan.\"",
+          "effects": {
+            "metrics": { "productQuality": 5, "teamTrust": 5, "deliveryProgress": 8, "playerReputation": 4 },
+            "relationship": { "npcId": "kevin_park", "friendship": 12, "emotionalConnection": 5 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l13_end_perf"
+        }
+      ]
+    },
+    "l13_end_bridge": {
+      "id": "l13_end_bridge",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "smile", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Highlight warna plus haptic ringan itu cerdas banget! Masalah kejelasan feedback tetap terjawab tanpa mengorbankan kecepatan aplikasi. Setuju, Kevin?",
+      "nextLineId": "l13_end_kevin_nod"
+    },
+    "l13_end_kevin_nod": {
+      "id": "l13_end_kevin_nod",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "smile", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Setuju penuh. Ringan di memori, gampang diimplementasi hari ini juga. Senang punya PM yang bisa menyatukan dua sudut pandang!",
+      "nextLineId": null
+    },
+    "l13_end_perf": {
+      "id": "l13_end_perf",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "neutral", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Oke, itu bikin implementasi jauh lebih cepat. Nanti setelah v1.1 rilis, aku bantu Maya cari efek visual ringan yang tetap aman di HP spesifikasi rendah.",
+      "nextLineId": null
+    }
+  }
+}

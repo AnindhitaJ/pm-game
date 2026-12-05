@@ -9,7 +9,7 @@ import {
   STARTER_DECOR_MANIFEST,
 } from '../../data/assetManifest';
 import { soundManager, type BgmMood } from '../../game/audio/soundManager';
-import { useGameStore } from '../../store/useGameStore';
+import { isHangoutTimeAllowed, useGameStore } from '../../store/useGameStore';
 import { useVNStageStore } from '../../store/useVNStageStore';
 import type { CharactersData } from '../../types/relationship';
 import { PixelImage } from '../common/PixelImage';
@@ -45,6 +45,16 @@ export function VNStage() {
   const backgroundOverride = useVNStageStore((s) => s.backgroundOverride);
   const actors = useVNStageStore((s) => s.actors);
   const activeSpeakerId = useVNStageStore((s) => s.activeSpeakerId);
+  const requestSmartphoneTab = useVNStageStore((s) => s.requestSmartphoneTab);
+
+  const openHangoutMenu = () => {
+    soundManager.playSfx('click');
+    setShowTalkMenu(false);
+    setShowTravelMenu(false);
+    setGateNotice(null);
+    requestSmartphoneTab('contacts');
+    setSmartphoneOpen(true);
+  };
   const [showTalkMenu, setShowTalkMenu] = useState(false);
   const [showTravelMenu, setShowTravelMenu] = useState(false);
   const [gateNotice, setGateNotice] = useState<{
@@ -156,6 +166,9 @@ export function VNStage() {
   const currentHour = Number(time.split(':')[0] ?? '9');
   const isLateNight = currentHour >= 21;
   const isChapter1Complete = Boolean(storyFlags.chapter1_demo_done);
+  const canHangoutNow =
+    Boolean(storyFlags.l2_completed) && isHangoutTimeAllowed(time);
+  const isLunchHangout = currentHour >= 12 && currentHour < 14;
 
   // Sinkronisasi BGM suasana otomatis
   useEffect(() => {
@@ -337,6 +350,15 @@ export function VNStage() {
                         ? '🏠 Pulang ke Apartment'
                         : '📱 Buka KataChat'}
                   </button>
+                  {gateNotice.actionType === 'apartment' && canHangoutNow && (
+                    <button
+                      type="button"
+                      onClick={openHangoutMenu}
+                      className="pixel-btn cursor-pointer bg-[#FFF5E8] px-2.5 py-1 text-[11px] font-extrabold text-[#7252A5] hover:bg-[#E8DDF3]"
+                    >
+                      ☕ Ajak Hangout Dulu
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -549,6 +571,17 @@ export function VNStage() {
                             ? ` (Tujuan Lv. ${String(currentLevel).padStart(2, '0')})`
                             : ''}
                         </button>
+                        {canHangoutNow && (
+                          <button
+                            type="button"
+                            onClick={openHangoutMenu}
+                            className="pixel-btn cursor-pointer bg-[#E8B8C6]/80 px-3 py-1.5 text-xs font-extrabold text-[#55505D] hover:bg-[#E8B8C6]"
+                          >
+                            {isLunchHangout
+                              ? '🍜 Ajak Makan Siang'
+                              : '☕ Ajak Hangout'}
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={() => setSleepModalOpen(true)}
@@ -758,6 +791,17 @@ export function VNStage() {
                       >
                         💬 Talk
                       </button>
+                      {canHangoutNow && (
+                        <button
+                          type="button"
+                          onClick={openHangoutMenu}
+                          className="pixel-btn cursor-pointer bg-[#E8B8C6]/80 px-3 py-1.5 text-xs font-extrabold text-[#55505D] hover:bg-[#E8B8C6]"
+                        >
+                          {isLunchHangout
+                            ? '🍜 Ajak Makan Siang'
+                            : '☕ Ajak Hangout'}
+                        </button>
+                      )}
                       {!primaryAction?.isLaptop && (
                         <button
                           type="button"

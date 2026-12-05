@@ -1,0 +1,93 @@
+{
+  "id": "level15_data_doesnt_lie",
+  "level": 15,
+  "title": "Level 15: Data Doesn't Lie",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l15_start",
+  "onCompleteFlag": "l15_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 15,
+    "title": "Level 15 Complete — Data Doesn't Lie",
+    "subtitle": "Kamu berhasil membedakan Vanity Metrics dari Actionable Retention Metrics bersama Daniel & Olivia!",
+    "xpReward": 200,
+    "coinsReward": 200,
+    "unlockedLevel": 16
+  },
+  "lines": {
+    "l15_start": {
+      "id": "l15_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "daniel_carter",
+      "speakerName": "Daniel Carter",
+      "speakerRole": "Growth Lead",
+      "text": "Lihat grafik ini! Kampanye iklan media sosial kita minggu ini tembus 5.000 unduhan baru Kataloka Bisnis! Keren banget kan angka pertumbuhannya?",
+      "nextLineId": "l15_olivia"
+    },
+    "l15_olivia": {
+      "id": "l15_olivia",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "neutral", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Tunggu dulu, coba geser ke tab kedua dashboard. Dari 5.000 unduhan itu, hanya 18 persen yang masih mencatat transaksi di hari ketujuh. Menurutmu apa kesimpulan paling akurat dari data ini?",
+      "choices": [
+        {
+          "id": "l15_c_actionable",
+          "label": "\"Total unduhan itu Vanity Metric. Angka Day-7 Retention 18 persen menunjukkan masalah aktivasi awal—kita perlu memperbaiki onboarding dan edukasi stok dulu sebelum memperbesar budget iklan.\"",
+          "effects": {
+            "metrics": { "productQuality": 8, "stakeholderTrust": 8, "companyPerformance": 8, "playerReputation": 8 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 14, "emotionalConnection": 6 },
+            "storyFlags": { "kc_vanity_vs_actionable": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l15_end_sharp"
+        },
+        {
+          "id": "l15_c_collab_daniel",
+          "label": "\"Iklan Daniel berhasil menarik minat awal, sekarang ayo kita gabungkan data funnel untuk cari tahu di langkah mana 82 persen user berhenti setelah install.\"",
+          "effects": {
+            "metrics": { "productQuality": 7, "teamTrust": 9, "companyPerformance": 7, "playerReputation": 7 },
+            "relationship": { "npcId": "daniel_carter", "friendship": 14, "emotionalConnection": 7 },
+            "storyFlags": { "kc_vanity_vs_actionable": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l15_end_collab"
+        }
+      ]
+    },
+    "l15_end_sharp": {
+      "id": "l15_end_sharp",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "thinking", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Tepat sekali! Mengisi ember yang bocor hanya akan membakar biaya akuisisi. Kartu materi Vanity vs Actionable Metrics baru saja terbuka di PM Academy!",
+      "nextLineId": null
+    },
+    "l15_end_collab": {
+      "id": "l15_end_collab",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "daniel_carter",
+      "speakerName": "Daniel Carter",
+      "speakerRole": "Growth Lead",
+      "text": "Nah, ini baru kolaborasi! Kalau kita tahu persis titik drop-off di onboarding, aku juga bisa mempertajam pesan iklan biar yang datang benar-benar target UMKM yang tepat.",
+      "nextLineId": null
+    }
+  }
+}

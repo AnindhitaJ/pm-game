@@ -1,0 +1,117 @@
+{
+  "id": "level12_scope_creep",
+  "level": 12,
+  "title": "Level 12: Scope Creep",
+  "defaultBackgroundId": "office/main-day.png",
+  "startLineId": "l12_start",
+  "onCompleteFlag": "l12_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 12,
+    "title": "Level 12 Complete — Scope Creep",
+    "subtitle": "Kamu berhasil menavigasi permintaan fitur mendadak dari CEO sambil menjaga fokus tim & membuka kartu materi Handling Scope Creep!",
+    "xpReward": 190,
+    "coinsReward": 190,
+    "unlockedLevel": 13
+  },
+  "lines": {
+    "l12_start": {
+      "id": "l12_start",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "surprised", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Halo! Aku baru selesai makan siang dengan investor. Mereka terkesan dengan tren AI, jadi bagaimana kalau kita sisipkan fitur Asisten Prediksi Stok berbasis AI ke rilis v1.1 minggu depan?",
+      "nextLineId": "l12_kevin_whisper"
+    },
+    "l12_kevin_whisper": {
+      "id": "l12_kevin_whisper",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "neutral", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Sprint kita sudah jalan setengahnya. Kalau fitur AI dimasukkan sekarang, rilis v1.1 pasti molor atau sinkronisasi offline yang jadi korban. Kamu yang pegang keputusan produk, bagaimana responmu ke Sarah?",
+      "choices": [
+        {
+          "id": "l12_c_tradeoff",
+          "label": "\"Ide AI itu menarik untuk roadmap kuartal depan, Sarah. Untuk v1.1, mari kita fokus selesaikan sinkronisasi offline dulu agar rilis tepat waktu, sambil kita mulai riset MVP AI di sprint berikutnya.\"",
+          "effects": {
+            "metrics": { "productQuality": 7, "teamTrust": 9, "stakeholderTrust": 7, "companyPerformance": 6, "playerReputation": 8 },
+            "relationship": { "npcId": "sarah_williams", "friendship": 10, "emotionalConnection": 5 },
+            "storyFlags": { "kc_scope_creep": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l12_end_good"
+        },
+        {
+          "id": "l12_c_swap",
+          "label": "\"Bisa saja kita uji prototipe sederhana di v1.1, tapi kita harus menunda fitur Notifikasi Stok Menipis ke sprint depan. Bagaimana menurutmu, Sarah?\"",
+          "effects": {
+            "metrics": { "productQuality": 3, "teamTrust": 4, "stakeholderTrust": 8, "deliveryProgress": 4, "playerReputation": 5 },
+            "relationship": { "npcId": "sarah_williams", "friendship": 12, "emotionalConnection": 4 },
+            "storyFlags": { "kc_scope_creep": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l12_end_swap"
+        },
+        {
+          "id": "l12_c_yes_all",
+          "label": "\"Siap Sarah, kita masukkan semua sekalian ke v1.1 minggu depan tanpa menunda fitur lain!\"",
+          "effects": {
+            "metrics": { "productQuality": -6, "teamTrust": -8, "stakeholderTrust": 4, "deliveryProgress": -4 },
+            "relationship": { "npcId": "kevin_park", "friendship": -4, "emotionalConnection": 0 },
+            "storyFlags": { "kc_scope_creep": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l12_end_overcommit"
+        }
+      ]
+    },
+    "l12_end_good": {
+      "id": "l12_end_good",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Aku suka ketegasanmu menjaga fokus rilis. Tolong masukkan riset AI ke backlog Sprint 3 supaya aku punya bahan cerita yang konkret untuk investor nanti!",
+      "nextLineId": null
+    },
+    "l12_end_swap": {
+      "id": "l12_end_swap",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "thinking", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Kalau harus mengorbankan Notifikasi Stok Menipis yang paling ditunggu UMKM, sebaiknya kita simpan ide AI untuk Sprint 3 saja. Terima kasih sudah transparan soal trade-off-nya!",
+      "nextLineId": null
+    },
+    "l12_end_overcommit": {
+      "id": "l12_end_overcommit",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "neutral", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Huff... aku akan coba semampunya, tapi jujur saja ini bakal bikin risiko bug meningkat drastis menjelang rilis. Lain kali tolong ajak diskusi kapasitas dulu ya.",
+      "nextLineId": null
+    }
+  }
+}

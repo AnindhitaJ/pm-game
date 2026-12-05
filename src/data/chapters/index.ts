@@ -8,6 +8,16 @@ import rawLevel07 from './level07.json';
 import rawLevel08 from './level08.json';
 import rawLevel09 from './level09.json';
 import rawLevel10 from './level10.json';
+import rawLevel11 from './level11.json';
+import rawLevel12 from './level12.json';
+import rawLevel13 from './level13.json';
+import rawLevel14 from './level14.json';
+import rawLevel15 from './level15.json';
+import rawLevel16 from './level16.json';
+import rawLevel17 from './level17.json';
+import rawLevel18 from './level18.json';
+import rawLevel19 from './level19.json';
+import rawLevel20 from './level20.json';
 import type { VNScriptScene } from '../../types/vn';
 
 interface Level01Bundle {
@@ -18,7 +28,13 @@ interface Level01Bundle {
   getSomeRest: VNScriptScene;
 }
 
+interface Level16Bundle {
+  femaleRoute: VNScriptScene;
+  maleRoute: VNScriptScene;
+}
+
 const level01 = rawLevel01 as Level01Bundle;
+const level16 = rawLevel16 as Level16Bundle;
 
 export const VN_SCRIPTS: Record<string, VNScriptScene> = {
   opening_cinematic: level01.openingCinematic,
@@ -35,4 +51,15 @@ export const VN_SCRIPTS: Record<string, VNScriptScene> = {
   level08_first_backlog: rawLevel08 as VNScriptScene,
   level09_small_challenge: rawLevel09 as VNScriptScene,
   level10_first_demo: rawLevel10 as VNScriptScene,
+  level11_sprint_kickoff: rawLevel11 as VNScriptScene,
+  level12_scope_creep: rawLevel12 as VNScriptScene,
+  level13_design_vs_tech: rawLevel13 as VNScriptScene,
+  level14_silent_bug: rawLevel14 as VNScriptScene,
+  level15_data_doesnt_lie: rawLevel15 as VNScriptScene,
+  level16_after_hours_female: level16.femaleRoute,
+  level16_after_hours_male: level16.maleRoute,
+  level17_user_testing: rawLevel17 as VNScriptScene,
+  level18_launch_jitters: rawLevel18 as VNScriptScene,
+  level19_release_day: rawLevel19 as VNScriptScene,
+  level20_retrospective: rawLevel20 as VNScriptScene,
 };

@@ -1,0 +1,228 @@
+{
+  "femaleRoute": {
+    "id": "level16_after_hours_female",
+    "level": 16,
+    "title": "Level 16: After Hours",
+    "defaultBackgroundId": "office/main-evening.png",
+    "startLineId": "l16f_start",
+    "onCompleteFlag": "l16_completed",
+    "levelCompleteReward": {
+      "levelCompleted": 16,
+      "title": "Level 16 Complete — After Hours",
+      "subtitle": "Obrolan malam yang hangat di Arunika Street membuka tahap kedekatan baru (Closer Connection) di luar rutinitas kantor.",
+      "xpReward": 200,
+      "coinsReward": 200,
+      "unlockedLevel": 17
+    },
+    "lines": {
+      "l16f_start": {
+        "id": "l16f_start",
+        "backgroundId": "office/main-evening.png",
+        "actors": [
+          { "characterId": "kevin_park", "expression": "neutral", "slot": "left" },
+          { "characterId": "daniel_carter", "expression": "smile", "slot": "right" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Matahari sudah tenggelam di balik gedung-gedung Arunika. Sebagian besar tim sudah pulang, menyisakan Kevin yang merapikan headphone dan Daniel yang baru menutup laptopnya.",
+        "nextLineId": "l16f_choice"
+      },
+      "l16f_choice": {
+        "id": "l16f_choice",
+        "backgroundId": "office/main-evening.png",
+        "actors": [
+          { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
+          { "characterId": "daniel_carter", "expression": "smile", "slot": "right" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Keduanya menawari jalan bareng keluar kantor mencari angin malam di Arunika Street. Siapa yang ingin kamu temani malam ini?",
+        "choices": [
+          {
+            "id": "l16f_c_kevin",
+            "label": "Jalan malam & minum kopi tenang bersama Kevin Park",
+            "effects": {
+              "metrics": { "teamTrust": 6 },
+              "relationship": { "npcId": "kevin_park", "friendship": 22, "emotionalConnection": 35 },
+              "storyFlags": { "closer_connection_partner": "kevin_park" },
+              "advanceTime": 60
+            },
+            "nextLineId": "l16f_kevin_1"
+          },
+          {
+            "id": "l16f_c_daniel",
+            "label": "Mencoba jajanan malam & ngobrol santai bersama Daniel Carter",
+            "effects": {
+              "metrics": { "teamTrust": 6 },
+              "relationship": { "npcId": "daniel_carter", "friendship": 22, "emotionalConnection": 35 },
+              "storyFlags": { "closer_connection_partner": "daniel_carter" },
+              "advanceTime": 60
+            },
+            "nextLineId": "l16f_daniel_1"
+          }
+        ]
+      },
+      "l16f_kevin_1": {
+        "id": "l16f_kevin_1",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "kevin_park", "expression": "smile", "slot": "center" }
+        ],
+        "activeSpeakerId": "kevin_park",
+        "speakerName": "Kevin Park",
+        "speakerRole": "Tech Lead",
+        "text": "Jujur, biasanya aku paling malas ngobrol lama sepulang kerja. Tapi bersamamu, suasananya entah kenapa terasa tenang. Terima kasih ya sudah selalu mendengarkan sisi tim engineering.",
+        "nextLineId": "l16f_kevin_2"
+      },
+      "l16f_kevin_2": {
+        "id": "l16f_kevin_2",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "kevin_park", "expression": "smile", "slot": "center" }
+        ],
+        "activeSpeakerId": "kevin_park",
+        "speakerName": "Kevin Park",
+        "speakerRole": "Tech Lead",
+        "text": "Nanti setelah rilis v1.1 beres, boleh kan aku traktir kopi favoritku lagi di sudut Arunika? Jangan lupa istirahat malam ini.",
+        "nextLineId": null
+      },
+      "l16f_daniel_1": {
+        "id": "l16f_daniel_1",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "daniel_carter", "expression": "smile", "slot": "center" }
+        ],
+        "activeSpeakerId": "daniel_carter",
+        "speakerName": "Daniel Carter",
+        "speakerRole": "Growth Lead",
+        "text": "Di kantor aku mungkin kelihatan selalu ngegas soal target growth, tapi sebenarnya aku kagum banget sama caramu tetap tenang di tengah tekanan. Rasanya menyenangkan punya partner diskusi seimbang sepertimu.",
+        "nextLineId": "l16f_daniel_2"
+      },
+      "l16f_daniel_2": {
+        "id": "l16f_daniel_2",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "daniel_carter", "expression": "smile", "slot": "center" }
+        ],
+        "activeSpeakerId": "daniel_carter",
+        "speakerName": "Daniel Carter",
+        "speakerRole": "Growth Lead",
+        "text": "Akhir pekan nanti kalau kamu senggang, aku tahu kedai ramen tersembunyi yang enak banget di Arunika. Kabari aku ya!",
+        "nextLineId": null
+      }
+    }
+  },
+  "maleRoute": {
+    "id": "level16_after_hours_male",
+    "level": 16,
+    "title": "Level 16: After Hours",
+    "defaultBackgroundId": "office/main-evening.png",
+    "startLineId": "l16m_start",
+    "onCompleteFlag": "l16_completed",
+    "levelCompleteReward": {
+      "levelCompleted": 16,
+      "title": "Level 16 Complete — After Hours",
+      "subtitle": "Obrolan malam yang hangat di Arunika Street membuka tahap kedekatan baru (Closer Connection) di luar rutinitas kantor.",
+      "xpReward": 200,
+      "coinsReward": 200,
+      "unlockedLevel": 17
+    },
+    "lines": {
+      "l16m_start": {
+        "id": "l16m_start",
+        "backgroundId": "office/main-evening.png",
+        "actors": [
+          { "characterId": "olivia_chen", "expression": "smile", "slot": "left" },
+          { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Lampu kantor mulai diredupkan saat hari beranjak malam. Olivia baru selesai mencatat evaluasi sprint, sementara Maya merapikan tablet gambarnya.",
+        "nextLineId": "l16m_choice"
+      },
+      "l16m_choice": {
+        "id": "l16m_choice",
+        "backgroundId": "office/main-evening.png",
+        "actors": [
+          { "characterId": "olivia_chen", "expression": "smile", "slot": "left" },
+          { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Keduanya mengajak jalan santai sebentar di Arunika Street sebelum pulang. Siapa yang ingin kamu temani malam ini?",
+        "choices": [
+          {
+            "id": "l16m_c_olivia",
+            "label": "Jalan malam & ngobrol hangat bersama Olivia Chen",
+            "effects": {
+              "metrics": { "teamTrust": 6 },
+              "relationship": { "npcId": "olivia_chen", "friendship": 22, "emotionalConnection": 35 },
+              "storyFlags": { "closer_connection_partner": "olivia_chen" },
+              "advanceTime": 60
+            },
+            "nextLineId": "l16m_olivia_1"
+          },
+          {
+            "id": "l16m_c_maya",
+            "label": "Singgah di kafe kecil & bertukar cerita bersama Maya Putri",
+            "effects": {
+              "metrics": { "teamTrust": 6 },
+              "relationship": { "npcId": "maya_putri", "friendship": 22, "emotionalConnection": 35 },
+              "storyFlags": { "closer_connection_partner": "maya_putri" },
+              "advanceTime": 60
+            },
+            "nextLineId": "l16m_maya_1"
+          }
+        ]
+      },
+      "l16m_olivia_1": {
+        "id": "l16m_olivia_1",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "olivia_chen", "expression": "smile", "slot": "center" }
+        ],
+        "activeSpeakerId": "olivia_chen",
+        "speakerName": "Olivia Chen",
+        "speakerRole": "Head of Product",
+        "text": "Di luar kantor, aku senang akhirnya bisa ngobrol santai tanpa slide presentasi atau spreadsheet. Jujur, aku sangat menghargai cara berpikirmu yang tenang dan penuh empati.",
+        "nextLineId": "l16m_olivia_2"
+      },
+      "l16m_olivia_2": {
+        "id": "l16m_olivia_2",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "olivia_chen", "expression": "smile", "slot": "center" }
+        ],
+        "activeSpeakerId": "olivia_chen",
+        "speakerName": "Olivia Chen",
+        "speakerRole": "Head of Product",
+        "text": "Begitu v1.1 resmi meluncur nanti, kita rayakan berdua dengan makan malam yang layak ya. Sampai ketemu besok pagi!",
+        "nextLineId": null
+      },
+      "l16m_maya_1": {
+        "id": "l16m_maya_1",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "maya_putri", "expression": "smile", "slot": "center" }
+        ],
+        "activeSpeakerId": "maya_putri",
+        "speakerName": "Maya Putri",
+        "speakerRole": "Product Designer",
+        "text": "Seru banget jalan malam kayak gini! Aku jarang ketemu PM yang benar-benar peduli sama detail kecil pengalaman pengguna sekaligus mau mendengarkan cerita di luar kerjaan.",
+        "nextLineId": "l16m_maya_2"
+      },
+      "l16m_maya_2": {
+        "id": "l16m_maya_2",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "maya_putri", "expression": "smile", "slot": "center" }
+        ],
+        "activeSpeakerId": "maya_putri",
+        "speakerName": "Maya Putri",
+        "speakerRole": "Product Designer",
+        "text": "Lain kali aku ajak kamu lihat pameran ilustrasi indie di pusat kota Arunika ya. Janji ikut!",
+        "nextLineId": null
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "level11_sprint_kickoff",
+  "level": 11,
+  "title": "Level 11: Sprint Kickoff — Chapter 2",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l11_start",
+  "onCompleteFlag": "l11_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 11,
+    "title": "Level 11 Complete — Sprint Kickoff",
+    "subtitle": "Sprint 2 resmi berjalan! Kamu berhasil menyelaraskan ekspektasi produk, engineering, dan desain sejak hari pertama Chapter 2.",
+    "xpReward": 180,
+    "coinsReward": 180,
+    "unlockedLevel": 12
+  },
+  "lines": {
+    "l11_start": {
+      "id": "l11_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Selamat datang di Chapter baru perjalananmu di Kataloka Digital! Setelah First Demo yang sukses, sekarang saatnya kamu memimpin Sprint Planning penuh untuk rilis Kataloka Bisnis v1.1.",
+      "nextLineId": "l11_kevin"
+    },
+    "l11_kevin": {
+      "id": "l11_kevin",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Kapasitas sprint dua minggu ini sekitar 16 poin. Kita punya target fitur Sinkronisasi Stok Offline, Notifikasi Stok Menipis, dan penyempurnaan layar kasir. Gimana gaya koordinasi sprint yang mau kamu pakai?",
+      "choices": [
+        {
+          "id": "l11_c_buffer",
+          "label": "\"Kita kunci 14 poin fitur inti dan sisakan 2 poin buffer untuk bug tak terduga agar jadwal rilis tetap aman.\"",
+          "effects": {
+            "metrics": { "productQuality": 6, "teamTrust": 8, "deliveryProgress": 6, "playerReputation": 5 },
+            "relationship": { "npcId": "kevin_park", "friendship": 12, "emotionalConnection": 6 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l11_end_buffer"
+        },
+        {
+          "id": "l11_c_design_sync",
+          "label": "\"Kita mulai dengan Design & Tech Handoff bareng Maya dan Kevin hari ini supaya tidak ada revisi mendadak di tengah sprint.\"",
+          "effects": {
+            "metrics": { "productQuality": 7, "teamTrust": 7, "stakeholderTrust": 4, "deliveryProgress": 5 },
+            "relationship": { "npcId": "maya_putri", "friendship": 12, "emotionalConnection": 6 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l11_end_design"
+        }
+      ]
+    },
+    "l11_end_buffer": {
+      "id": "l11_end_buffer",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Akhirnya ada PM yang paham pentingnya buffer! Dengan ruang napas 2 poin, tim engineering bisa menjaga kualitas kode tanpa lembur panik.",
+      "nextLineId": null
+    },
+    "l11_end_design": {
+      "id": "l11_end_design",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Suka banget! Kalau spesifikasi desain dan batasan teknis sinkron dari hari pertama, hasil akhirnya pasti rapi banget buat pemilik warung.",
+      "nextLineId": null
+    }
+  }
+}

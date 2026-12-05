@@ -1,0 +1,90 @@
+{
+  "id": "level19_release_day",
+  "level": 19,
+  "title": "Level 19: Release Day",
+  "defaultBackgroundId": "office/main-day.png",
+  "startLineId": "l19_start",
+  "onCompleteFlag": "l19_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 19,
+    "title": "Level 19 Complete — Release Day",
+    "subtitle": "Kataloka Bisnis v1.1 resmi mengudara! Ribuan pemilik warung kini menikmati pencatatan stok offline yang stabil dan cepat.",
+    "xpReward": 240,
+    "coinsReward": 240,
+    "unlockedLevel": 20
+  },
+  "lines": {
+    "l19_start": {
+      "id": "l19_start",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
+        { "characterId": "nina", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Deploy Kataloka Bisnis v1.1 ke produksi selesai 100 persen! Grafik error rate stabil di bawah 0,1 persen dan respons server mulus di jam sibuk pagi ini!",
+      "nextLineId": "l19_nina"
+    },
+    "l19_nina": {
+      "id": "l19_nina",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "nina", "expression": "smile", "slot": "left" },
+        { "characterId": "daniel_carter", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "nina",
+      "speakerName": "Nina",
+      "speakerRole": "Customer Success Lead",
+      "text": "Pesan masuk di kanal support mulai ramai—dan hampir semuanya ucapan terima kasih! Ibu Sari baru kirim foto warungnya, katanya stok minyak dan gula sekarang tidak pernah hilang lagi meski WiFi mati.",
+      "nextLineId": "l19_daniel"
+    },
+    "l19_daniel": {
+      "id": "l19_daniel",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "nina", "expression": "smile", "slot": "left" },
+        { "characterId": "daniel_carter", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "daniel_carter",
+      "speakerName": "Daniel Carter",
+      "speakerRole": "Growth Lead",
+      "text": "Angka retensi harian langsung melonjak 14 persen dalam 6 jam pertama! Bagaimana kita merayakan sekaligus mengawal hari peluncuran ini?",
+      "choices": [
+        {
+          "id": "l19_c_monitor_share",
+          "label": "\"Ayo kirim ringkasan metrik rilis ke seluruh perusahaan sambil tetap jaga monitoring 24 jam pertama agar kalau ada keluhan langsung tertangani.\"",
+          "effects": {
+            "metrics": { "productQuality": 8, "teamTrust": 8, "stakeholderTrust": 9, "deliveryProgress": 10, "companyPerformance": 9, "playerReputation": 9 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 10, "emotionalConnection": 5 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l19_end"
+        },
+        {
+          "id": "l19_c_credit_team",
+          "label": "\"Sorot kerja keras Kevin, Maya, Nina, dan Daniel di grup kantor dulu—rilis mulus ini hasil kolaborasi semua tim!\"",
+          "effects": {
+            "metrics": { "productQuality": 6, "teamTrust": 12, "stakeholderTrust": 7, "deliveryProgress": 10, "companyPerformance": 8, "playerReputation": 9 },
+            "relationship": { "npcId": "kevin_park", "friendship": 10, "emotionalConnection": 5 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l19_end"
+        }
+      ]
+    },
+    "l19_end": {
+      "id": "l19_end",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
+        { "characterId": "nina", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Ruang kerja Kataloka Digital dipenuhi senyum lega dan tepuk tangan hangat. Satu langkah lagi menuntaskan bulan pertamamu—sesi Retrospective bersama seluruh tim!",
+      "nextLineId": null
+    }
+  }
+}

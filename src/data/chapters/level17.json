@@ -1,0 +1,91 @@
+{
+  "id": "level17_user_testing",
+  "level": 17,
+  "title": "Level 17: User Testing Day",
+  "defaultBackgroundId": "restaurant/warung-lunch.png",
+  "startLineId": "l17_start",
+  "onCompleteFlag": "l17_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 17,
+    "title": "Level 17 Complete — User Testing Day",
+    "subtitle": "Sesi uji coba langsung bersama pemilik UMKM membuktikan alur baru Kataloka Bisnis v1.1 jauh lebih cepat dan mudah dipahami!",
+    "xpReward": 210,
+    "coinsReward": 210,
+    "unlockedLevel": 18
+  },
+  "lines": {
+    "l17_start": {
+      "id": "l17_start",
+      "backgroundId": "restaurant/warung-lunch.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "smile", "slot": "left" },
+        { "characterId": "nina", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "nina",
+      "speakerName": "Nina",
+      "speakerRole": "Customer Success Lead",
+      "text": "Kita kembali ke Warung Arunika! Ibu Sari dan Pak Budi sudah siap mencoba prototype Kataloka Bisnis v1.1 langsung di HP mereka sambil melayani pembeli siang ini.",
+      "nextLineId": "l17_maya"
+    },
+    "l17_maya": {
+      "id": "l17_maya",
+      "backgroundId": "restaurant/warung-lunch.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "thinking", "slot": "left" },
+        { "characterId": "nina", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Lihat, Ibu Sari sempat terdiam tiga detik waktu mencari tombol simpan stok offline. Bagaimana cara terbaik kita mengamati sesi usability testing ini?",
+      "choices": [
+        {
+          "id": "l17_c_observe",
+          "label": "\"Jangan langsung dibantu klik—biarkan Ibu Sari mencoba sendiri dulu sambil kita catat di titik mana beliau ragu, lalu tanyakan apa yang beliau harapkan muncul di layar.\"",
+          "effects": {
+            "metrics": { "productQuality": 9, "teamTrust": 7, "deliveryProgress": 6, "playerReputation": 8 },
+            "relationship": { "npcId": "maya_putri", "friendship": 12, "emotionalConnection": 6 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l17_end_great"
+        },
+        {
+          "id": "l17_c_guide",
+          "label": "\"Kita tunjukkan pelan-pelan alur tombolnya supaya Ibu Sari cepat paham, lalu tanyakan apakah fiturnya sudah memuaskan.\"",
+          "effects": {
+            "metrics": { "productQuality": 4, "teamTrust": 4, "deliveryProgress": 5, "playerReputation": 4 },
+            "relationship": { "npcId": "nina", "friendship": 10, "emotionalConnection": 4 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l17_end_ok"
+        }
+      ]
+    },
+    "l17_end_great": {
+      "id": "l17_end_great",
+      "backgroundId": "restaurant/warung-lunch.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "smile", "slot": "left" },
+        { "characterId": "nina", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Hasil observasinya emas banget! Ternyata label tombolnya cukup diganti jadi Simpan Otomatis dengan ikon awan centang. Setelah diubah, waktu transaksi Ibu Sari langsung turun setengahnya!",
+      "nextLineId": null
+    },
+    "l17_end_ok": {
+      "id": "l17_end_ok",
+      "backgroundId": "restaurant/warung-lunch.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "thinking", "slot": "left" },
+        { "characterId": "nina", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Ibu Sari senang dengan fiturnya, tapi lain kali kita tahan dulu ya biar tidak memengaruhi perilaku alami user saat testing. Yang penting besok kita sudah siap evaluasi rilis!",
+      "nextLineId": null
+    }
+  }
+}

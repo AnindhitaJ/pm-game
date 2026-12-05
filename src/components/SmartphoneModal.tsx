@@ -7,6 +7,7 @@ import {
 import rawMessagesData from '../data/chapter1_messages.json';
 import rawCharactersData from '../data/characters.json';
 import { isHangoutTimeAllowed, useGameStore } from '../store/useGameStore';
+import { useVNStageStore } from '../store/useVNStageStore';
 import type { NpcId } from '../types/dialogue';
 import type { ApartmentShopData, DecorItemId } from '../types/player';
 import {
@@ -57,6 +58,10 @@ export function SmartphoneModal() {
   const replyHrOnboarding = useGameStore((s) => s.replyHrOnboarding);
   const playVNScript = useGameStore((s) => s.playVNScript);
   const setCareerDashboardOpen = useGameStore((s) => s.setCareerDashboardOpen);
+  const requestedSmartphoneTab = useVNStageStore(
+    (s) => s.requestedSmartphoneTab
+  );
+  const requestSmartphoneTab = useVNStageStore((s) => s.requestSmartphoneTab);
 
   const [activeTab, setActiveTab] = useState<SmartphoneTab>('katachat');
   const [selectedThreadId, setSelectedThreadId] = useState<ChatThreadId | null>(
@@ -64,6 +69,13 @@ export function SmartphoneModal() {
   );
   const [socialFeedback, setSocialFeedback] = useState<string | null>(null);
   const [shopFeedback, setShopFeedback] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isOpen && requestedSmartphoneTab) {
+      setActiveTab(requestedSmartphoneTab);
+      requestSmartphoneTab(null);
+    }
+  }, [isOpen, requestedSmartphoneTab, requestSmartphoneTab]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -371,9 +383,16 @@ export function SmartphoneModal() {
                 </div>
               )}
 
-              {!canHangoutNow && (
+              {canHangoutNow ? (
+                <div className="border-2 border-[#7252A5]/40 bg-[#E8DDF3]/55 px-3 py-2 text-[11px] font-semibold text-[#55505D]">
+                  ✨ Waktunya santai! Ajak rekan kerjamu hangout (1×/hari per
+                  orang) untuk meningkatkan <strong>Friendship</strong> &amp;{' '}
+                  <strong>kedekatan</strong>.
+                </div>
+              ) : (
                 <div className="border-2 border-[#A8C5D5] bg-[#A8C5D5]/20 px-3 py-2 text-[11px] text-[#55505D]">
-                  Ajakan <strong>Makan Siang / Ngopi</strong> terbuka pada jam{' '}
+                  Ajak rekan kerjamu <strong>Makan Siang / Hangout</strong>{' '}
+                  untuk menaikkan hubungan pada jam{' '}
                   <span className="font-mono font-extrabold text-[#7252A5]">
                     12:00–13:59
                   </span>{' '}

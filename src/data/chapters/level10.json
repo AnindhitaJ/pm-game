@@ -13,11 +13,11 @@
     "achievementDesc": "Menuntaskan seluruh 10 level Chapter 1 dan mempresentasikan First Demo Kataloka Bisnis di hadapan CEO.",
     "xpReward": 300,
     "coinsReward": 500,
-    "unlockedLevel": 10,
+    "unlockedLevel": 11,
     "isChapterComplete": true,
     "nextChapterTeaser": {
-      "title": "Chapter 2: Growing Pains",
-      "description": "Kataloka Bisnis mulai dipakai ribuan UMKM di luar Arunika! Tantangan baru menanti: scaling tim, A/B testing eksperimen growth bersama Daniel, serta kelanjutan cerita pertemanan & slow-burn romance."
+      "title": "Chapter 2: Building & Shipping (Terbuka!)",
+      "description": "Kataloka Bisnis bersiap meluncurkan v1.1! Pimpin Sprint Kickoff pertamamu, hadapi Scope Creep, jembatan Design vs Tech, keputusan Go/No-Go Release, hingga Retrospective akhir bulan pertama."
     }
   },
   "lines": {
