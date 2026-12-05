@@ -332,10 +332,10 @@ export function VNStage() {
                   <div className="mb-2 flex items-center justify-between border-b-2 border-[#E8DDF3] pb-1.5">
                     <div>
                       <span className="text-xs font-black text-[#7252A5] uppercase">
-                        💬 1-on-1 Check-in Tim (1× per orang / hari)
+                        💬 Ngobrol dengan Tim
                       </span>
                       <p className="text-[10px] font-semibold text-[#55505D]/70">
-                        Bangun kedekatan & gali perspektif rekan kerjamu di luar rapat.
+                        Sapa rekan kerjamu di sela waktu kerja (1× per orang tiap hari).
                       </p>
                     </div>
                     <button
