@@ -1,0 +1,88 @@
+{
+  "id": "level33_burnout_warning",
+  "level": 33,
+  "title": "Level 33: Burnout Warning",
+  "defaultBackgroundId": "office/main-evening.png",
+  "startLineId": "l33_start",
+  "onCompleteFlag": "l33_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 33,
+    "title": "Level 33 Complete — Burnout Warning",
+    "subtitle": "Kepedulianmu menyelamatkan Kevin dari burnout parah! Kartu materi Preventing Team Burnout kini terbuka di PM Academy.",
+    "xpReward": 290,
+    "coinsReward": 300,
+    "unlockedLevel": 34
+  },
+  "lines": {
+    "l33_start": {
+      "id": "l33_start",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "center" }
+      ],
+      "activeSpeakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Sudah hampir pukul sembilan malam. Ruang kerja sudah gelap kecuali satu monitor di sudut engineering—Kevin masih duduk sendirian dengan dua gelas kopi dingin di mejanya.",
+      "nextLineId": "l33_kevin"
+    },
+    "l33_kevin": {
+      "id": "l33_kevin",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "center" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Eh, kamu belum pulang? Aku cuma mau menyelesaikan integrasi mitra grosir malam ini sekalian review kode dua engineer baru. Kalau nggak selesai besok, aku takut semua jadi keteteran...",
+      "choices": [
+        {
+          "id": "l33_c_protect",
+          "label": "\"Tutup laptopmu sekarang, Kevin. Besok pagi kita bagi ulang beban code review ke dua engineer lain dan geser jadwal non-kritis—kesehatanmu jauh lebih penting dari satu malam lembur.\"",
+          "effects": {
+            "metrics": { "productQuality": 8, "teamTrust": 14, "playerReputation": 10 },
+            "relationship": { "npcId": "kevin_park", "friendship": 16, "emotionalConnection": 10 },
+            "storyFlags": { "kc_team_burnout": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l33_end_care"
+        },
+        {
+          "id": "l33_c_push",
+          "label": "\"Semangat sedikit lagi, Kevin! Kalau malam ini beres, minggu depan kita bisa agak santai.\"",
+          "effects": {
+            "metrics": { "productQuality": -5, "teamTrust": -10, "deliveryProgress": 4 },
+            "relationship": { "npcId": "kevin_park", "friendship": -6, "emotionalConnection": -4 },
+            "storyFlags": { "kc_team_burnout": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l33_end_push"
+        }
+      ]
+    },
+    "l33_end_care": {
+      "id": "l33_end_care",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "smile", "slot": "center" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Jujur, mataku memang sudah buram dari tadi. Terima kasih ya sudah mengingatkan aku buat berhenti... rasanya lega banget punya pemimpin squad yang benar-benar menjaga timnya.",
+      "nextLineId": null
+    },
+    "l33_end_push": {
+      "id": "l33_end_push",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "center" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Iya... aku selesaikan satu modul lagi lalu pulang.",
+      "nextLineId": null
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "level39_mentors_secret",
+  "level": 39,
+  "title": "Level 39: Mentor's Secret",
+  "defaultBackgroundId": "restaurant/cafe-day.png",
+  "startLineId": "l39_start",
+  "onCompleteFlag": "l39_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 39,
+    "title": "Level 39 Complete — Mentor's Secret",
+    "subtitle": "Percakapan personal di kafe bersama Olivia Chen membuka jalan menuju tanggung jawab terbesar dalam karirmu.",
+    "xpReward": 340,
+    "coinsReward": 360,
+    "unlockedLevel": 40
+  },
+  "lines": {
+    "l39_start": {
+      "id": "l39_start",
+      "backgroundId": "restaurant/cafe-day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "center" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Terima kasih sudah mau ketemu di kafe siang ini. Ada satu hal pribadi yang belum pernah kuceritakan ke siapa pun selain Sarah—tiga bulan lagi aku akan pindah ke Singapura untuk memimpin ekspansi regional.",
+      "nextLineId": "l39_reveal"
+    },
+    "l39_reveal": {
+      "id": "l39_reveal",
+      "backgroundId": "restaurant/cafe-day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "center" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Dan aku merekomendasikan namamu secara langsung kepada Sarah untuk meneruskan tongkat estafet kepemimpinan produk Kataloka Bisnis. Dari hari pertamamu yang gugup sampai caramu menangani outage kemarin—kamu sudah siap.",
+      "choices": [
+        {
+          "id": "l39_c_accept",
+          "label": "\"Terima kasih sudah selalu membimbingku sejak hari pertama, Olivia. Aku siap menerima tantangan ini dan menjaga nilai-nilai yang kamu bangun di tim!\"",
+          "effects": {
+            "metrics": { "teamTrust": 10, "stakeholderTrust": 10, "playerReputation": 12 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 16, "emotionalConnection": 10 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l39_end"
+        },
+        {
+          "id": "l39_c_humble",
+          "label": "\"Sejujurnya aku masih agak gugup menggantikan posisimu, tapi dengan dukungan kamu dan seluruh squad, aku akan memberikan yang terbaik.\"",
+          "effects": {
+            "metrics": { "teamTrust": 12, "stakeholderTrust": 8, "playerReputation": 10 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 14, "emotionalConnection": 12 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l39_end"
+        }
+      ]
+    },
+    "l39_end": {
+      "id": "l39_end",
+      "backgroundId": "restaurant/cafe-day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "center" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Bersiaplah untuk Town Hall besok pagi. Seluruh Kataloka Digital akan mendengar kabar promosi dan visi barumu!",
+      "nextLineId": null
+    }
+  }
+}

@@ -3,7 +3,10 @@ import rawTasksData from '../data/chapter1_tasks.json';
 import { PM_METRIC_LABELS } from '../data/constants';
 import { soundManager } from '../game/audio/soundManager';
 import { useGameStore } from '../store/useGameStore';
+import { AbTestSimulatorPanel } from './career/AbTestSimulatorPanel';
+import { CrisisWarRoomPanel } from './career/CrisisWarRoomPanel';
 import { GoNoGoChecklistPanel } from './career/GoNoGoChecklistPanel';
+import { PricingSimulatorPanel } from './career/PricingSimulatorPanel';
 import type {
   BacklogPriority,
   CareerCaseDefinition,
@@ -18,6 +21,9 @@ type WorkspaceTab = 'backlog' | 'academy';
 
 const AFFINITY_CASE_ID = 'case_affinity_lv6';
 const GONOGO_CASE_ID = 'case_gonogo_lv18';
+const ABTEST_CASE_ID = 'case_abtest_lv23';
+const PRICING_CASE_ID = 'case_pricing_lv27';
+const CRISIS_CASE_ID = 'case_crisis_lv34';
 
 type AffinityCategory = 'bug_usability' | 'growth_experiment' | 'core_umkm';
 
@@ -105,6 +111,9 @@ const CASE_REQUIRED_LEVEL: Record<string, number> = {
   case_2_first_backlog: 8,
   case_3_small_challenge: 9,
   [GONOGO_CASE_ID]: 18,
+  [ABTEST_CASE_ID]: 23,
+  [PRICING_CASE_ID]: 27,
+  [CRISIS_CASE_ID]: 34,
 };
 
 const AFFINITY_REQUIRED_LEVEL = 6;
@@ -312,6 +321,12 @@ export function CareerDashboardModal() {
       setSelectedCaseId('case_3_small_challenge');
     } else if (currentLevel >= 18 && !storyFlags.l18_completed) {
       setSelectedCaseId(GONOGO_CASE_ID);
+    } else if (currentLevel >= 23 && !storyFlags.l23_completed) {
+      setSelectedCaseId(ABTEST_CASE_ID);
+    } else if (currentLevel >= 27 && !storyFlags.l27_completed) {
+      setSelectedCaseId(PRICING_CASE_ID);
+    } else if (currentLevel >= 34 && !storyFlags.l34_completed) {
+      setSelectedCaseId(CRISIS_CASE_ID);
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -331,6 +346,9 @@ export function CareerDashboardModal() {
     storyFlags.case_2_done,
     storyFlags.case_3_done,
     storyFlags.l18_completed,
+    storyFlags.l23_completed,
+    storyFlags.l27_completed,
+    storyFlags.l34_completed,
     setCareerDashboardOpen,
   ]);
 
@@ -370,6 +388,24 @@ export function CareerDashboardModal() {
         title: 'Go / No-Go Release Checklist',
         subtitle: 'Tinjau QA, API & CS sebelum meluncurkan v1.1',
       },
+      {
+        id: ABTEST_CASE_ID,
+        levelRange: 'Lv. 23',
+        title: 'A/B Test Simulator',
+        subtitle: 'Uji varian onboarding UMKM & proyeksi metrik',
+      },
+      {
+        id: PRICING_CASE_ID,
+        levelRange: 'Lv. 27',
+        title: 'Pricing Simulator',
+        subtitle: 'Susun struktur Freemium vs Kataloka Pro',
+      },
+      {
+        id: CRISIS_CASE_ID,
+        levelRange: 'Lv. 34',
+        title: 'Crisis War Room Triage',
+        subtitle: 'Urutkan tindakan darurat saat server outage',
+      },
     ];
   }, []);
 
@@ -389,6 +425,9 @@ export function CareerDashboardModal() {
 
   const isAffinitySelected = selectedCaseId === AFFINITY_CASE_ID;
   const isGoNoGoSelected = selectedCaseId === GONOGO_CASE_ID;
+  const isAbTestSelected = selectedCaseId === ABTEST_CASE_ID;
+  const isPricingSelected = selectedCaseId === PRICING_CASE_ID;
+  const isCrisisSelected = selectedCaseId === CRISIS_CASE_ID;
   const selectedCaseRequiredLevel =
     CASE_REQUIRED_LEVEL[selectedCaseId] ?? 1;
   const isSelectedCaseLocked = currentLevel < selectedCaseRequiredLevel;
@@ -533,15 +572,21 @@ export function CareerDashboardModal() {
         <div className="flex-1 overflow-y-auto p-4 sm:p-5">
           {activeTab === 'backlog' && (
             <div className="flex flex-col gap-4">
-              {/* Case Selector (5 Kasus Kronologis: Lv. 4 -> Lv. 6 -> Lv. 8 -> Lv. 9 -> Lv. 18) */}
-              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+              {/* Case Selector (8 Kasus Kronologis Ch. 1–4) */}
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 {unifiedCases.map((c) => {
                   const isAffinityCard = c.id === AFFINITY_CASE_ID;
                   const isGoNoGoCard = c.id === GONOGO_CASE_ID;
+                  const isAbTestCard = c.id === ABTEST_CASE_ID;
+                  const isPricingCard = c.id === PRICING_CASE_ID;
+                  const isCrisisCard = c.id === CRISIS_CASE_ID;
                   const done = completedTasks[c.id];
                   const isSpecialDone =
                     (isAffinityCard && Boolean(storyFlags.l6_completed)) ||
-                    (isGoNoGoCard && Boolean(storyFlags.l18_completed));
+                    (isGoNoGoCard && Boolean(storyFlags.l18_completed)) ||
+                    (isAbTestCard && Boolean(storyFlags.l23_completed)) ||
+                    (isPricingCard && Boolean(storyFlags.l27_completed)) ||
+                    (isCrisisCard && Boolean(storyFlags.l34_completed));
                   const isSelected = c.id === selectedCaseId;
                   const reqLvl = CASE_REQUIRED_LEVEL[c.id] ?? 1;
                   const isLocked = currentLevel < reqLvl;
@@ -609,6 +654,12 @@ export function CareerDashboardModal() {
                     Ikuti alur objektif di HUD terlebih dahulu untuk membuka kasus ini.
                   </p>
                 </div>
+              ) : isCrisisSelected ? (
+                <CrisisWarRoomPanel />
+              ) : isPricingSelected ? (
+                <PricingSimulatorPanel />
+              ) : isAbTestSelected ? (
+                <AbTestSimulatorPanel />
               ) : isGoNoGoSelected ? (
                 <GoNoGoChecklistPanel />
               ) : isAffinitySelected ? (

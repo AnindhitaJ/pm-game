@@ -1,0 +1,223 @@
+{
+  "femaleRoute": {
+    "id": "level26_mid_break_female",
+    "level": 26,
+    "title": "Level 26: Mid-Chapter Break",
+    "defaultBackgroundId": "city/street-night.png",
+    "startLineId": "l26f_start",
+    "onCompleteFlag": "l26_completed",
+    "levelCompleteReward": {
+      "levelCompleted": 26,
+      "title": "Level 26 Complete — Mid-Chapter Break",
+      "subtitle": "Akhir pekan yang hangat di Kota Arunika membawa hubunganmu melangkah ke tahap Romantic Tension!",
+      "xpReward": 260,
+      "coinsReward": 260,
+      "unlockedLevel": 27
+    },
+    "lines": {
+      "l26f_start": {
+        "id": "l26f_start",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
+          { "characterId": "daniel_carter", "expression": "smile", "slot": "right" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Akhir pekan akhirnya tiba! Lampu festival kuliner menerangi sepanjang jalan Arunika. Tanpa jadwal rapat dan tanpa notifikasi kerja, siapa yang ingin kamu temui malam ini?",
+        "choices": [
+          {
+            "id": "l26f_c_kevin",
+            "label": "Menghabiskan sore hingga malam di kedai kopi tenang bersama Kevin Park",
+            "effects": {
+              "metrics": { "teamTrust": 6 },
+              "relationship": { "npcId": "kevin_park", "friendship": 30, "emotionalConnection": 35 },
+              "storyFlags": { "romantic_tension_partner": "kevin_park" },
+              "advanceTime": 90
+            },
+            "nextLineId": "l26f_kevin_1"
+          },
+          {
+            "id": "l26f_c_daniel",
+            "label": "Menjelajahi festival kuliner malam & ngobrol berdua bersama Daniel Carter",
+            "effects": {
+              "metrics": { "teamTrust": 6 },
+              "relationship": { "npcId": "daniel_carter", "friendship": 30, "emotionalConnection": 35 },
+              "storyFlags": { "romantic_tension_partner": "daniel_carter" },
+              "advanceTime": 90
+            },
+            "nextLineId": "l26f_daniel_1"
+          }
+        ]
+      },
+      "l26f_kevin_1": {
+        "id": "l26f_kevin_1",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "kevin_park", "expression": "smile", "slot": "center" }
+        ],
+        "activeSpeakerId": "kevin_park",
+        "speakerName": "Kevin Park",
+        "speakerRole": "Tech Lead",
+        "text": "Aku sengaja menyisihkan seluruh akhir pekan ini biar tidak ada gangguan kode sama sekali. Entah sejak kapan, momen paling kutunggu setiap minggu bukan lagi rilis fitur... tapi ngobrol berdua denganmu seperti ini.",
+        "nextLineId": "l26f_kevin_2"
+      },
+      "l26f_kevin_2": {
+        "id": "l26f_kevin_2",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "kevin_park", "expression": "smile", "slot": "center" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Kevin tersenyum tipis sambil menyodorkan cangkir cokelat hangat ke tanganmu. Di antara gemerlap lampu Arunika, ada rasa hangat baru yang tak lagi sekadar rekan kerja.",
+        "nextLineId": null
+      },
+      "l26f_daniel_1": {
+        "id": "l26f_daniel_1",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "daniel_carter", "expression": "embarrassed", "slot": "center" }
+        ],
+        "activeSpeakerId": "daniel_carter",
+        "speakerName": "Daniel Carter",
+        "speakerRole": "Growth Lead",
+        "text": "Tahu nggak, aku biasanya paling jago merangkai kalimat buat presentasi. Tapi setiap kali jalan berdua denganmu di luar kantor, aku malah jadi agak salah tingkah. Terima kasih ya sudah mau meluangkan akhir pekan bersamaku.",
+        "nextLineId": "l26f_daniel_2"
+      },
+      "l26f_daniel_2": {
+        "id": "l26f_daniel_2",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "daniel_carter", "expression": "happy", "slot": "center" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Tawa kecil dan tatapan hangat Daniel membuat malam di Kota Arunika terasa jauh lebih dekat dan berkesan.",
+        "nextLineId": null
+      }
+    }
+  },
+  "maleRoute": {
+    "id": "level26_mid_break_male",
+    "level": 26,
+    "title": "Level 26: Mid-Chapter Break",
+    "defaultBackgroundId": "city/street-night.png",
+    "startLineId": "l26m_start",
+    "onCompleteFlag": "l26_completed",
+    "levelCompleteReward": {
+      "levelCompleted": 26,
+      "title": "Level 26 Complete — Mid-Chapter Break",
+      "subtitle": "Akhir pekan yang hangat di Kota Arunika membawa hubunganmu melangkah ke tahap Romantic Tension!",
+      "xpReward": 260,
+      "coinsReward": 260,
+      "unlockedLevel": 27
+    },
+    "lines": {
+      "l26m_start": {
+        "id": "l26m_start",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "maya_putri", "expression": "happy", "slot": "left" },
+          { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Akhir pekan akhirnya tiba! Lampu festival kuliner menerangi sepanjang jalan Arunika. Tanpa jadwal rapat dan tanpa notifikasi kerja, siapa yang ingin kamu temui malam ini?",
+        "choices": [
+          {
+            "id": "l26m_c_maya",
+            "label": "Jalan malam & mengunjungi galeri ilustrasi bersama Maya Putri",
+            "effects": {
+              "metrics": { "teamTrust": 6 },
+              "relationship": { "npcId": "maya_putri", "friendship": 30, "emotionalConnection": 35 },
+              "storyFlags": { "romantic_tension_partner": "maya_putri" },
+              "advanceTime": 90
+            },
+            "nextLineId": "l26m_maya_1"
+          },
+          {
+            "id": "l26m_c_nina",
+            "label": "Menikmati teh hangat & bercerita santai bersama Nina",
+            "effects": {
+              "metrics": { "teamTrust": 6 },
+              "relationship": { "npcId": "nina", "friendship": 30, "emotionalConnection": 35 },
+              "storyFlags": { "romantic_tension_partner": "nina" },
+              "advanceTime": 90
+            },
+            "nextLineId": "l26m_nina_1"
+          },
+          {
+            "id": "l26m_c_olivia",
+            "label": "Makan malam santai & jalan menyusuri Arunika bersama Olivia Chen",
+            "effects": {
+              "metrics": { "teamTrust": 6 },
+              "relationship": { "npcId": "olivia_chen", "friendship": 30, "emotionalConnection": 35 },
+              "storyFlags": { "romantic_tension_partner": "olivia_chen" },
+              "advanceTime": 90
+            },
+            "nextLineId": "l26m_olivia_1"
+          }
+        ]
+      },
+      "l26m_maya_1": {
+        "id": "l26m_maya_1",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "maya_putri", "expression": "embarrassed", "slot": "center" }
+        ],
+        "activeSpeakerId": "maya_putri",
+        "speakerName": "Maya Putri",
+        "speakerRole": "Product Designer",
+        "text": "Eh... jujur aku tadi sempat deg-degan waktu kamu beneran datang sesuai janji. Boleh nggak kalau akhir pekan depan kita jalan lagi seperti ini, bukan cuma bahas desain aplikasi?",
+        "nextLineId": "l26m_maya_2"
+      },
+      "l26m_maya_2": {
+        "id": "l26m_maya_2",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "maya_putri", "expression": "happy", "slot": "center" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Pipi Maya memerah tipis sebelum ia tersenyum cerah. Di bawah lampu malam Arunika, jarak di antara kalian terasa jauh lebih hangat.",
+        "nextLineId": null
+      },
+      "l26m_nina_1": {
+        "id": "l26m_nina_1",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "nina", "expression": "embarrassed", "slot": "center" }
+        ],
+        "activeSpeakerId": "nina",
+        "speakerName": "Nina",
+        "speakerRole": "Customer Success Lead",
+        "text": "Setiap hari pekerjaanku mendengarkan keluh kesah ratusan orang, jadi rasanya luar biasa menenangkan saat akhirnya ada seseorang yang tulus mendengarkanku juga. Terima kasih ya sudah selalu ada.",
+        "nextLineId": null
+      },
+      "l26m_olivia_1": {
+        "id": "l26m_olivia_1",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "olivia_chen", "expression": "embarrassed", "slot": "center" }
+        ],
+        "activeSpeakerId": "olivia_chen",
+        "speakerName": "Olivia Chen",
+        "speakerRole": "Head of Product",
+        "text": "Biasanya aku selalu menjaga jarak profesional dengan semua orang di kantor... tapi bersamamu, aku menyadari betapa nyamannya bisa melepas semua tuntutan itu sejenak.",
+        "nextLineId": "l26m_olivia_2"
+      },
+      "l26m_olivia_2": {
+        "id": "l26m_olivia_2",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "olivia_chen", "expression": "happy", "slot": "center" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Senyum tulus Olivia di bawah lampu Kota Arunika menandai babak baru dalam kedekatan kalian.",
+        "nextLineId": null
+      }
+    }
+  }
+}

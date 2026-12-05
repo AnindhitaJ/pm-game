@@ -141,6 +141,146 @@
       "objective": "Pimpin evaluasi Retrospective akhir bulan pertama bersama seluruh tim Kataloka Digital!",
       "hint": "Klik ▶ Lanjut di kantor untuk menuntaskan Chapter 2!",
       "completionCondition": { "requiredFlags": ["chapter2_retro_done"] }
+    },
+    {
+      "level": 21,
+      "title": "New Horizon",
+      "objective": "Susun rencana ekspansi segmen F&B dan toko grosir bersama Sarah Williams & Olivia Chen.",
+      "hint": "Klik ▶ Lanjut di kantor untuk memulai Chapter 3.",
+      "completionCondition": { "requiredFlags": ["l21_completed"] }
+    },
+    {
+      "level": 22,
+      "title": "The Competitor",
+      "objective": "Sikapi kemunculan kompetitor baru bersama Daniel Carter tanpa terjebak feature parity buta.",
+      "hint": "Klik ▶ Lanjut di kantor untuk berdiskusi bersama Daniel & Olivia.",
+      "completionCondition": { "requiredFlags": ["l22_completed"] }
+    },
+    {
+      "level": 23,
+      "title": "A/B Experiment",
+      "objective": "Rancang hipotesis eksperimen onboarding UMKM di A/B Test Simulator (Laptop).",
+      "hint": "Klik ▶ Lanjut di kantor, lalu buka Laptop → A/B Test Simulator (Lv. 23).",
+      "completionCondition": { "requiredFlags": ["l23_completed"] }
+    },
+    {
+      "level": 24,
+      "title": "Technical Debt",
+      "objective": "Negosiasikan alokasi kapasitas sprint untuk refactoring infrastruktur bersama Kevin Park.",
+      "hint": "Klik ▶ Lanjut di kantor untuk berdiskusi dengan Kevin.",
+      "completionCondition": { "requiredFlags": ["l24_completed"] }
+    },
+    {
+      "level": 25,
+      "title": "Cross-Team Friction",
+      "objective": "Tengahi konflik target akuisisi vs beban CS antara Daniel Carter dan Nina.",
+      "hint": "Klik ▶ Lanjut di kantor untuk sesi mediasi di Ruang Rapat.",
+      "completionCondition": { "requiredFlags": ["l25_completed"] }
+    },
+    {
+      "level": 26,
+      "title": "Mid-Chapter Break",
+      "objective": "Nikmati momen akhir pekan personal di Kota Arunika bersama rekan spesial pilihanmu.",
+      "hint": "Klik ▶ Lanjut di kantor untuk adegan akhir pekan.",
+      "completionCondition": { "requiredFlags": ["l26_completed"] }
+    },
+    {
+      "level": 27,
+      "title": "Pricing Dilemma",
+      "objective": "Susun struktur paket Freemium vs Kataloka Pro di Pricing Simulator (Laptop).",
+      "hint": "Klik ▶ Lanjut di kantor, lalu buka Laptop → Pricing Simulator (Lv. 27).",
+      "completionCondition": { "requiredFlags": ["l27_completed"] }
+    },
+    {
+      "level": 28,
+      "title": "Feature Sunset",
+      "objective": "Ambil keputusan menghapus fitur beradopsi rendah secara empatik bersama Maya Putri.",
+      "hint": "Klik ▶ Lanjut di kantor untuk berbincang dengan Maya.",
+      "completionCondition": { "requiredFlags": ["l28_completed"] }
+    },
+    {
+      "level": 29,
+      "title": "Stakeholder Pitch",
+      "objective": "Susun narasi strategi produk untuk presentasi investor bersama Olivia Chen.",
+      "hint": "Klik ▶ Lanjut di kantor untuk sesi persiapan pitch.",
+      "completionCondition": { "requiredFlags": ["l29_completed"] }
+    },
+    {
+      "level": 30,
+      "title": "Product Lead Trial",
+      "objective": "Presentasikan strategi kuartal di hadapan CEO & investor untuk menuntaskan Chapter 3!",
+      "hint": "Klik ▶ Lanjut di kantor untuk memulai Product Lead Trial.",
+      "completionCondition": { "requiredFlags": ["chapter3_trial_done"] }
+    },
+    {
+      "level": 31,
+      "title": "Squad Lead",
+      "objective": "Pimpin squad perdana Core UMKM bersama Kevin Park dan Maya Putri.",
+      "hint": "Klik ▶ Lanjut di kantor untuk memulai Chapter 4.",
+      "completionCondition": { "requiredFlags": ["l31_completed"] }
+    },
+    {
+      "level": 32,
+      "title": "The Big Partnership",
+      "objective": "Analisis tawaran integrasi distributor ritel besar dari Sarah Williams.",
+      "hint": "Klik ▶ Lanjut di kantor untuk rapat kemitraan.",
+      "completionCondition": { "requiredFlags": ["l32_completed"] }
+    },
+    {
+      "level": 33,
+      "title": "Burnout Warning",
+      "objective": "Jaga kesehatan mental Kevin Park di tengah tekanan tenggat malam hari.",
+      "hint": "Klik ▶ Lanjut di kantor untuk mengecek kondisi Kevin.",
+      "completionCondition": { "requiredFlags": ["l33_completed"] }
+    },
+    {
+      "level": 34,
+      "title": "Outage Alert!",
+      "objective": "Tangani krisis server down di jam sibuk lewat Crisis War Room Triage (Laptop)!",
+      "hint": "Klik ▶ Lanjut di kantor, lalu buka Laptop → Crisis War Room Triage (Lv. 34).",
+      "completionCondition": { "requiredFlags": ["l34_completed"] }
+    },
+    {
+      "level": 35,
+      "title": "Post-Mortem",
+      "objective": "Pimpin sesi Blameless Post-Mortem pasca-insiden bersama Olivia Chen & Kevin.",
+      "hint": "Klik ▶ Lanjut di kantor untuk rapat Post-Mortem.",
+      "completionCondition": { "requiredFlags": ["l35_completed"] }
+    },
+    {
+      "level": 36,
+      "title": "Heart-to-Heart",
+      "objective": "Luangkan malam yang jujur di Kafe Arunika untuk menentukan babak baru hubunganmu.",
+      "hint": "Klik ▶ Lanjut di kantor untuk adegan Heart-to-Heart.",
+      "completionCondition": { "requiredFlags": ["l36_completed"] }
+    },
+    {
+      "level": 37,
+      "title": "User Churn Spike",
+      "objective": "Rancang strategi pemulihan kepercayaan pengguna bersama Nina & Daniel Carter.",
+      "hint": "Klik ▶ Lanjut di kantor untuk rapat pemulihan churn.",
+      "completionCondition": { "requiredFlags": ["l37_completed"] }
+    },
+    {
+      "level": 38,
+      "title": "The Strategic Pivot",
+      "objective": "Tinjau ulang arah jangka panjang Kataloka Bisnis bersama Sarah & Olivia.",
+      "hint": "Klik ▶ Lanjut di kantor untuk rapat Strategic Pivot.",
+      "completionCondition": { "requiredFlags": ["l38_completed"] }
+    },
+    {
+      "level": 39,
+      "title": "Mentor's Secret",
+      "objective": "Temui Olivia Chen di Kafe Arunika untuk percakapan personal mengenai estafet produk.",
+      "hint": "Klik ▶ Lanjut di kantor sebelum pukul 17:00.",
+      "completionCondition": { "requiredFlags": ["l39_completed"] }
+    },
+    {
+      "level": 40,
+      "title": "Town Hall & Promotion",
+      "objective": "Hadiri Town Hall Kataloka Digital untuk evaluasi kepemimpinan & penutup Chapter 4!",
+      "hint": "Klik ▶ Lanjut di kantor untuk memulai Town Hall!",
+      "completionCondition": { "requiredFlags": ["chapter4_townhall_done"] }
     }
   ]
 }

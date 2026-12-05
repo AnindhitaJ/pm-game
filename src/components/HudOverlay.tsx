@@ -86,7 +86,9 @@ export function HudOverlay() {
     chapter1Levels.levels.find((l) => l.level === currentLevel) ??
     chapter1Levels.levels[0];
   const currentChapter = Math.ceil(currentLevel / 10);
-  const isChapter2Complete = Boolean(storyFlags.chapter2_retro_done);
+  const isAllAvailableChaptersComplete = Boolean(
+    storyFlags.chapter4_townhall_done
+  );
 
   return (
     <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-3 sm:p-4">
@@ -120,8 +122,8 @@ export function HudOverlay() {
           <div className="pixel-card pointer-events-auto max-w-sm px-3 py-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[10px] font-black tracking-wide text-[#7252A5] uppercase">
-                {isChapter2Complete
-                  ? '★ Chapter 2 Complete!'
+                {isAllAvailableChaptersComplete
+                  ? '★ Chapter 4 Complete!'
                   : `Ch. ${currentChapter} · Objective Lv. ${String(currentLevelDef.level).padStart(2, '0')}`}
               </span>
               <span className="bg-[#E8DDF3] px-1.5 py-0.5 text-[10px] font-extrabold text-[#7252A5]">
@@ -129,11 +131,11 @@ export function HudOverlay() {
               </span>
             </div>
             <p className="mt-1 text-xs font-bold leading-snug text-[#55505D]">
-              {isChapter2Complete
-                ? 'Selamat! Kamu telah menuntaskan Chapter 2 (Product Shipper).'
+              {isAllAvailableChaptersComplete
+                ? 'Selamat! Kamu telah menuntaskan Chapter 4 (Crisis Commander).'
                 : currentLevelDef.objective}
             </p>
-            {!isChapter2Complete && (
+            {!isAllAvailableChaptersComplete && (
               <p className="mt-1 border-t border-[#E8DDF3] pt-1 text-[11px] font-semibold text-[#7252A5]">
                 💡 {currentLevelDef.hint}
               </p>

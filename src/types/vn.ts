@@ -20,7 +20,9 @@ export type BackgroundId =
   | 'office/main-day.png'
   | 'office/main-evening.png'
   | 'meeting-room/day.png'
-  | 'restaurant/warung-lunch.png';
+  | 'restaurant/warung-lunch.png'
+  | 'restaurant/cafe-day.png'
+  | 'restaurant/cafe-night.png';
 
 export type IntroPhase =
   | 'title'

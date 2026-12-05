@@ -69,6 +69,18 @@ export const BACKGROUND_MANIFEST: Record<BackgroundId, AssetDescriptor> = {
     sublabel: 'Makan Siang',
     accentColor: '#A77E62',
   },
+  'restaurant/cafe-day.png': {
+    src: '/assets/backgrounds/restaurant/cafe-day.png',
+    label: 'Kafe Arunika (Siang)',
+    sublabel: 'Diskusi Santai & Mentoring Produk',
+    accentColor: '#A77E62',
+  },
+  'restaurant/cafe-night.png': {
+    src: '/assets/backgrounds/restaurant/cafe-night.png',
+    label: 'Kafe Arunika (Malam)',
+    sublabel: 'Suasana Hangat Malam Kota Arunika',
+    accentColor: '#7252A5',
+  },
 };
 
 const NPC_ASSET_FOLDER: Record<NpcId, { folder: string; label: string; color: string }> = {

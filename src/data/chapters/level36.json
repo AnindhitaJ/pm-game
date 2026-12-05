@@ -1,0 +1,327 @@
+{
+  "femaleRoute": {
+    "id": "level36_heart_to_heart_female",
+    "level": 36,
+    "title": "Level 36: Heart-to-Heart",
+    "defaultBackgroundId": "restaurant/cafe-night.png",
+    "startLineId": "l36f_start",
+    "onCompleteFlag": "l36_completed",
+    "levelCompleteReward": {
+      "levelCompleted": 36,
+      "title": "Level 36 Complete — Heart-to-Heart",
+      "subtitle": "Percakapan jujur di malam Kota Arunika meneguhkan ikatan spesialmu di luar hiruk pikuk kantor.",
+      "xpReward": 310,
+      "coinsReward": 320,
+      "unlockedLevel": 37
+    },
+    "lines": {
+      "l36f_start": {
+        "id": "l36f_start",
+        "backgroundId": "restaurant/cafe-night.png",
+        "actors": [
+          {
+            "characterId": "kevin_park",
+            "expression": "smile",
+            "slot": "left"
+          },
+          {
+            "characterId": "daniel_carter",
+            "expression": "smile",
+            "slot": "right"
+          }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Setelah minggu krisis yang melelahkan akhirnya berlalu, kafe sudut Arunika terasa begitu hangat di malam hari. Kamu memilih meluangkan malam ini untuk satu percakapan jujur dari hati ke hati.",
+        "choices": [
+          {
+            "id": "l36f_c_kevin_partner",
+            "label": "Akui perasaanmu & melangkah menjadi Partner bersama Kevin Park",
+            "effects": {
+              "relationship": {
+                "npcId": "kevin_park",
+                "friendship": 25,
+                "emotionalConnection": 25
+              },
+              "storyFlags": {
+                "heart_to_heart_status": "Partner",
+                "partner_npc_id": "kevin_park"
+              },
+              "advanceTime": 90
+            },
+            "nextLineId": "l36f_kevin_partner"
+          },
+          {
+            "id": "l36f_c_daniel_partner",
+            "label": "Akui perasaanmu & melangkah menjadi Partner bersama Daniel Carter",
+            "effects": {
+              "relationship": {
+                "npcId": "daniel_carter",
+                "friendship": 25,
+                "emotionalConnection": 25
+              },
+              "storyFlags": {
+                "heart_to_heart_status": "Partner",
+                "partner_npc_id": "daniel_carter"
+              },
+              "advanceTime": 90
+            },
+            "nextLineId": "l36f_daniel_partner"
+          },
+          {
+            "id": "l36f_c_close_ally",
+            "label": "Jaga kehangatan sebagai Close Ally terbaik sambil tetap fokus mengejar puncak karir bersama",
+            "effects": {
+              "metrics": {
+                "teamTrust": 10,
+                "playerReputation": 6
+              },
+              "relationship": {
+                "npcId": "kevin_park",
+                "friendship": 15,
+                "emotionalConnection": 5
+              },
+              "storyFlags": {
+                "heart_to_heart_status": "Close Ally",
+                "close_ally_npc_id": "kevin_park"
+              },
+              "advanceTime": 90
+            },
+            "nextLineId": "l36f_ally_end"
+          }
+        ]
+      },
+      "l36f_kevin_partner": {
+        "id": "l36f_kevin_partner",
+        "backgroundId": "restaurant/cafe-night.png",
+        "actors": [
+          {
+            "characterId": "kevin_park",
+            "expression": "smile",
+            "slot": "center"
+          }
+        ],
+        "activeSpeakerId": "kevin_park",
+        "speakerName": "Kevin Park",
+        "speakerRole": "Tech Lead",
+        "text": "Kamu tahu, sejak malam waktu kamu menyuruhku menutup laptop agar tidak burnout, aku sadar kamu bukan cuma rekan kerja terbaik yang pernah kutemui. Aku juga ingin berjalan bersamamu—lebih dari sekadar tim di kantor.",
+        "nextLineId": null
+      },
+      "l36f_daniel_partner": {
+        "id": "l36f_daniel_partner",
+        "backgroundId": "restaurant/cafe-night.png",
+        "actors": [
+          {
+            "characterId": "daniel_carter",
+            "expression": "happy",
+            "slot": "center"
+          }
+        ],
+        "activeSpeakerId": "daniel_carter",
+        "speakerName": "Daniel Carter",
+        "speakerRole": "Growth Lead",
+        "text": "Akhirnya kita sama-sama jujur! Tidak ada target kuartal mana pun yang bisa mengalahkan rasa bahagiaku malam ini. Mulai sekarang, mari kita hadapi hari-hari di Arunika bersama ya.",
+        "nextLineId": null
+      },
+      "l36f_ally_end": {
+        "id": "l36f_ally_end",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          {
+            "characterId": "kevin_park",
+            "expression": "smile",
+            "slot": "left"
+          },
+          {
+            "characterId": "daniel_carter",
+            "expression": "smile",
+            "slot": "right"
+          }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Tawa tulus dan rasa saling percaya yang mendalam mengikat kalian sebagai Close Ally terbaik—siap saling menopang di setiap badai karir berikutnya.",
+        "nextLineId": null
+      }
+    }
+  },
+  "maleRoute": {
+    "id": "level36_heart_to_heart_male",
+    "level": 36,
+    "title": "Level 36: Heart-to-Heart",
+    "defaultBackgroundId": "restaurant/cafe-night.png",
+    "startLineId": "l36m_start",
+    "onCompleteFlag": "l36_completed",
+    "levelCompleteReward": {
+      "levelCompleted": 36,
+      "title": "Level 36 Complete — Heart-to-Heart",
+      "subtitle": "Percakapan jujur di malam Kota Arunika meneguhkan ikatan spesialmu di luar hiruk pikuk kantor.",
+      "xpReward": 310,
+      "coinsReward": 320,
+      "unlockedLevel": 37
+    },
+    "lines": {
+      "l36m_start": {
+        "id": "l36m_start",
+        "backgroundId": "restaurant/cafe-night.png",
+        "actors": [
+          {
+            "characterId": "maya_putri",
+            "expression": "happy",
+            "slot": "left"
+          },
+          {
+            "characterId": "olivia_chen",
+            "expression": "smile",
+            "slot": "right"
+          }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Setelah minggu krisis yang melelahkan akhirnya berlalu, kafe sudut Arunika terasa begitu hangat di malam hari. Kamu memilih meluangkan malam ini untuk satu percakapan jujur dari hati ke hati.",
+        "choices": [
+          {
+            "id": "l36m_c_maya_partner",
+            "label": "Akui perasaanmu & melangkah menjadi Partner bersama Maya Putri",
+            "effects": {
+              "relationship": {
+                "npcId": "maya_putri",
+                "friendship": 25,
+                "emotionalConnection": 25
+              },
+              "storyFlags": {
+                "heart_to_heart_status": "Partner",
+                "partner_npc_id": "maya_putri"
+              },
+              "advanceTime": 90
+            },
+            "nextLineId": "l36m_maya_partner"
+          },
+          {
+            "id": "l36m_c_olivia_partner",
+            "label": "Akui perasaanmu & melangkah menjadi Partner bersama Olivia Chen",
+            "effects": {
+              "relationship": {
+                "npcId": "olivia_chen",
+                "friendship": 25,
+                "emotionalConnection": 25
+              },
+              "storyFlags": {
+                "heart_to_heart_status": "Partner",
+                "partner_npc_id": "olivia_chen"
+              },
+              "advanceTime": 90
+            },
+            "nextLineId": "l36m_olivia_partner"
+          },
+          {
+            "id": "l36m_c_nina_partner",
+            "label": "Akui perasaanmu & melangkah menjadi Partner bersama Nina",
+            "effects": {
+              "relationship": {
+                "npcId": "nina",
+                "friendship": 25,
+                "emotionalConnection": 25
+              },
+              "storyFlags": {
+                "heart_to_heart_status": "Partner",
+                "partner_npc_id": "nina"
+              },
+              "advanceTime": 90
+            },
+            "nextLineId": "l36m_nina_partner"
+          },
+          {
+            "id": "l36m_c_close_ally",
+            "label": "Jaga kehangatan sebagai Close Ally terbaik sambil tetap fokus mengejar puncak karir bersama",
+            "effects": {
+              "metrics": {
+                "teamTrust": 10,
+                "playerReputation": 6
+              },
+              "relationship": {
+                "npcId": "maya_putri",
+                "friendship": 15,
+                "emotionalConnection": 5
+              },
+              "storyFlags": {
+                "heart_to_heart_status": "Close Ally",
+                "close_ally_npc_id": "maya_putri"
+              },
+              "advanceTime": 90
+            },
+            "nextLineId": "l36m_ally_end"
+          }
+        ]
+      },
+      "l36m_maya_partner": {
+        "id": "l36m_maya_partner",
+        "backgroundId": "restaurant/cafe-night.png",
+        "actors": [
+          {
+            "characterId": "maya_putri",
+            "expression": "embarrassed",
+            "slot": "center"
+          }
+        ],
+        "activeSpeakerId": "maya_putri",
+        "speakerName": "Maya Putri",
+        "speakerRole": "Product Designer",
+        "text": "Serius nih... kamu juga merasakan hal yang sama? Aku senang banget! Dari semua hari sibuk di Kataloka Digital, bagian terbaiknya selalu saat aku bisa pulang dan bercerita bersamamu.",
+        "nextLineId": null
+      },
+      "l36m_olivia_partner": {
+        "id": "l36m_olivia_partner",
+        "backgroundId": "restaurant/cafe-night.png",
+        "actors": [
+          {
+            "characterId": "olivia_chen",
+            "expression": "embarrassed",
+            "slot": "center"
+          }
+        ],
+        "activeSpeakerId": "olivia_chen",
+        "speakerName": "Olivia Chen",
+        "speakerRole": "Head of Product",
+        "text": "Terima kasih sudah berani mengatakannya lebih dulu. Di sampingmu, aku tidak hanya melihat calon pemimpin produk hebat—tapi juga seseorang yang ingin kujadikan tempat pulang.",
+        "nextLineId": null
+      },
+      "l36m_nina_partner": {
+        "id": "l36m_nina_partner",
+        "backgroundId": "restaurant/cafe-night.png",
+        "actors": [
+          {
+            "characterId": "nina",
+            "expression": "smile",
+            "slot": "center"
+          }
+        ],
+        "activeSpeakerId": "nina",
+        "speakerName": "Nina",
+        "speakerRole": "Customer Success Lead",
+        "text": "Kamu selalu bikin hari-hari paling berat terasa ringan. Aku bahagia banget bisa melangkah bersama kamu mulai malam ini!",
+        "nextLineId": null
+      },
+      "l36m_ally_end": {
+        "id": "l36m_ally_end",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          {
+            "characterId": "maya_putri",
+            "expression": "happy",
+            "slot": "left"
+          },
+          {
+            "characterId": "olivia_chen",
+            "expression": "happy",
+            "slot": "right"
+          }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Tawa tulus dan rasa saling percaya yang mendalam mengikat kalian sebagai Close Ally terbaik—siap saling menopang di setiap tantangan berikutnya.",
+        "nextLineId": null
+      }
+    }
+  }
+}

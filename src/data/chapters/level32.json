@@ -1,0 +1,91 @@
+{
+  "id": "level32_big_partnership",
+  "level": 32,
+  "title": "Level 32: The Big Partnership",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l32_start",
+  "onCompleteFlag": "l32_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 32,
+    "title": "Level 32 Complete — The Big Partnership",
+    "subtitle": "Analisis tawaran integrasi mitra ritel besar selesai dengan syarat kemitraan yang melindungi roadmap inti Kataloka Bisnis!",
+    "xpReward": 290,
+    "coinsReward": 300,
+    "unlockedLevel": 33
+  },
+  "lines": {
+    "l32_start": {
+      "id": "l32_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Distributor sembako terbesar di pulau ini, Nusantara Grosir, ingin berintegrasi dengan Kataloka Bisnis! Mereka membawa potensi 15.000 warung baru—tapi mereka minta API khusus yang harus jadi dalam 3 minggu.",
+      "nextLineId": "l32_choice"
+    },
+    "l32_choice": {
+      "id": "l32_choice",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "thinking", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Peluang distribusi yang luar biasa, tapi deadline 3 minggu untuk API kustom sangat berisiko. Apa rekomendasimu sebagai Squad Lead?",
+      "choices": [
+        {
+          "id": "l32_c_standard_api",
+          "label": "\"Kita terima kemitraannya dengan skema bertahap—bangun Standard Public API yang bisa dipakai semua distributor dalam 5 minggu, dimulai dengan pilot 500 warung dulu.\"",
+          "effects": {
+            "metrics": { "productQuality": 9, "teamTrust": 9, "stakeholderTrust": 9, "companyPerformance": 10, "playerReputation": 9 },
+            "relationship": { "npcId": "sarah_williams", "friendship": 12, "emotionalConnection": 5 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l32_end_smart"
+        },
+        {
+          "id": "l32_c_rush_custom",
+          "label": "\"Peluang 15.000 warung terlalu besar untuk dilewatkan. Kita kerahkan seluruh squad lembur 3 minggu demi memenuhi API kustom mereka.\"",
+          "effects": {
+            "metrics": { "productQuality": -6, "teamTrust": -9, "stakeholderTrust": 7, "companyPerformance": 5 },
+            "relationship": { "npcId": "kevin_park", "friendship": -4, "emotionalConnection": 0 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l32_end_rush"
+        }
+      ]
+    },
+    "l32_end_smart": {
+      "id": "l32_end_smart",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Brilian! Membangun Standard API membuat kita tidak tersandera satu mitra saja, sekaligus menjaga kualitas tim tetap sehat. Aku bawa proposal pilot 500 warung ini ke meja negosiasi!",
+      "nextLineId": null
+    },
+    "l32_end_rush": {
+      "id": "l32_end_rush",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "neutral", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "sad", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Hati-hati ya, memaksa deadline 3 minggu seperti ini akan memicu kelelahan tim dan risiko gangguan server yang besar.",
+      "nextLineId": null
+    }
+  }
+}

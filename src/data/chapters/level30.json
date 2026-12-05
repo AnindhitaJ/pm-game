@@ -1,0 +1,85 @@
+{
+  "id": "level30_product_lead_trial",
+  "level": 30,
+  "title": "Level 30: Product Lead Trial — Penutup Chapter 3",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l30_start",
+  "onCompleteFlag": "chapter3_trial_done",
+  "levelCompleteReward": {
+    "levelCompleted": 30,
+    "title": "Chapter 3 Complete — Scaling & Strategy",
+    "subtitle": "Presentasi strategi kuartalmu memukau CEO dan dewan investor! Kamu resmi dipercaya memimpin squad sendiri di Chapter 4.",
+    "achievementTitle": "Strategic Thinker",
+    "achievementDesc": "Menuntaskan Chapter 3 (Levels 21–30), menjalankan A/B Experiment & Pricing Strategy, serta lulus Product Lead Trial.",
+    "xpReward": 750,
+    "coinsReward": 1200,
+    "unlockedLevel": 31,
+    "isChapterComplete": true,
+    "nextChapterTeaser": {
+      "title": "Chapter 4: Leadership & Crisis (Terbuka!)",
+      "description": "Kamu resmi naik menjadi Squad Lead! Tantangan kepemimpinan sesungguhnya menanti mulai dari kemitraan ritel besar, krisis server down, Blameless Post-Mortem, hingga keputusan besar dalam hubungan personalmu."
+    }
+  },
+  "lines": {
+    "l30_start": {
+      "id": "l30_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Presentasi kuartal yang luar biasa! Dari menjaga fokus di hadapan kompetitor, disiplin mengelola technical debt, sampai strategi Kataloka Pro—semuanya saling terhubung dengan sangat jelas.",
+      "nextLineId": "l30_choice"
+    },
+    "l30_choice": {
+      "id": "l30_choice",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Sebagai penutup uji coba Product Lead ini, satu prinsip kepemimpinan apa yang akan kamu pegang saat memimpin squad perdana Kataloka Bisnis?",
+      "choices": [
+        {
+          "id": "l30_c_empower",
+          "label": "\"Memberdayakan tim dengan konteks masalah yang jernih—biarkan engineering, desain, dan CS ikut menemukan solusi terbaik bersama.\"",
+          "effects": {
+            "metrics": { "productQuality": 8, "teamTrust": 12, "stakeholderTrust": 10, "companyPerformance": 10, "playerReputation": 12 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 12, "emotionalConnection": 6 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l30_finale"
+        },
+        {
+          "id": "l30_c_impact",
+          "label": "\"Selalu menyeimbangkan empati pada UMKM dengan keberlanjutan bisnis jangka panjang—tanpa mengorbankan kesehatan tim.\"",
+          "effects": {
+            "metrics": { "productQuality": 10, "teamTrust": 10, "stakeholderTrust": 12, "companyPerformance": 10, "playerReputation": 12 },
+            "relationship": { "npcId": "sarah_williams", "friendship": 12, "emotionalConnection": 6 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l30_finale"
+        }
+      ]
+    },
+    "l30_finale": {
+      "id": "l30_finale",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Selamat! Mulai besok kamu resmi memimpin Squad Core UMKM di Kataloka Digital. Babak Leadership & Crisis menantimu di Chapter 4!",
+      "nextLineId": null
+    }
+  }
+}

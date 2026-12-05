@@ -1,0 +1,87 @@
+{
+  "id": "level28_feature_sunset",
+  "level": 28,
+  "title": "Level 28: Feature Sunset",
+  "defaultBackgroundId": "office/main-evening.png",
+  "startLineId": "l28_start",
+  "onCompleteFlag": "l28_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 28,
+    "title": "Level 28 Complete — Feature Sunset",
+    "subtitle": "Kamu berhasil mengambil keputusan sulit menghapus fitur beradopsi rendah dengan empati dan data yang transparan!",
+    "xpReward": 270,
+    "coinsReward": 270,
+    "unlockedLevel": 29
+  },
+  "lines": {
+    "l28_start": {
+      "id": "l28_start",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "sad", "slot": "center" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Aku baru lihat laporan analitik kuartal ini... fitur Katalog Tema Warna Custom yang kurancang dua bulan lalu ternyata cuma dipakai kurang dari 2 persen pemilik warung, padahal perawatannya lumayan berat di codebase.",
+      "nextLineId": "l28_choice"
+    },
+    "l28_choice": {
+      "id": "l28_choice",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "sad", "slot": "center" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Jujur aku sedih banget kalau fitur itu harus dihapus. Menurutmu kita benar-benar harus sunset fitur ini sekarang?",
+      "choices": [
+        {
+          "id": "l28_c_empathetic",
+          "label": "\"Kerja kerasmu di desain itu tetap luar biasa, Maya. Menghapus fitur bukan berarti desainnya gagal—itu bukti kita berani fokus ke fitur yang paling membantu UMKM, dan komponen visualmu akan kita pakai ulang di Kataloka Pro!\"",
+          "effects": {
+            "metrics": { "productQuality": 9, "teamTrust": 10, "deliveryProgress": 7, "playerReputation": 9 },
+            "relationship": { "npcId": "maya_putri", "friendship": 14, "emotionalConnection": 8 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l28_end_warm"
+        },
+        {
+          "id": "l28_c_blunt",
+          "label": "\"Data tidak bisa dibantah, Maya. Di bawah 2 persen adopsi artinya kita harus langsung hapus minggu ini supaya aplikasi lebih ringan.\"",
+          "effects": {
+            "metrics": { "productQuality": 7, "teamTrust": -4, "deliveryProgress": 8, "playerReputation": 4 },
+            "relationship": { "npcId": "maya_putri", "friendship": -2, "emotionalConnection": -2 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l28_end_blunt"
+        }
+      ]
+    },
+    "l28_end_warm": {
+      "id": "l28_end_warm",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "happy", "slot": "center" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Terima kasih sudah menyampaikannya dengan hangat. Kamu benar—menjaga aplikasi tetap sederhana justru bentuk sayang terbesar kita ke pemilik warung. Ayo kita siapkan pesan transisi yang ramah buat 2 persen user tadi!",
+      "nextLineId": null
+    },
+    "l28_end_blunt": {
+      "id": "l28_end_blunt",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "maya_putri", "expression": "sad", "slot": "center" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Iya... aku mengerti dari sisi data. Aku bereskan dokumentasi penghapusannya besok pagi.",
+      "nextLineId": null
+    }
+  }
+}

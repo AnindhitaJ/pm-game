@@ -1,0 +1,89 @@
+{
+  "id": "level24_technical_debt",
+  "level": 24,
+  "title": "Level 24: Technical Debt",
+  "defaultBackgroundId": "office/main-day.png",
+  "startLineId": "l24_start",
+  "onCompleteFlag": "l24_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 24,
+    "title": "Level 24 Complete — Technical Debt",
+    "subtitle": "Negosiasi alokasi refactoring berjalan sehat! Kartu materi Managing Technical Debt kini terbuka di PM Academy.",
+    "xpReward": 250,
+    "coinsReward": 250,
+    "unlockedLevel": 25
+  },
+  "lines": {
+    "l24_start": {
+      "id": "l24_start",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "center" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Boleh ngobrol sebentar? Trafik kita naik 3 kali lipat sejak v1.1, tapi modul database lama masih menyimpan log dengan cara darurat dari MVP awal. Kalau tidak kita refactor sekarang, setiap fitur baru akan makan waktu dua kali lebih lama.",
+      "nextLineId": "l24_choice"
+    },
+    "l24_choice": {
+      "id": "l24_choice",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "neutral", "slot": "center" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Berapa persen kapasitas sprint yang mau kamu alokasikan untuk merapikan technical debt mulai siklus ini?",
+      "choices": [
+        {
+          "id": "l24_c_20pct",
+          "label": "\"Kita kunci aturan 20 persen kapasitas setiap sprint khusus untuk refactoring & stabilitas infrastruktur, sambil 80 persen tetap untuk fitur bisnis.\"",
+          "effects": {
+            "metrics": { "productQuality": 10, "teamTrust": 10, "deliveryProgress": 7, "companyPerformance": 7, "playerReputation": 8 },
+            "relationship": { "npcId": "kevin_park", "friendship": 14, "emotionalConnection": 6 },
+            "storyFlags": { "kc_tech_debt": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l24_end_great"
+        },
+        {
+          "id": "l24_c_defer",
+          "label": "\"Tahan dulu refactoring-nya sampai target fitur kuartal ini tercapai, baru nanti kita ambil satu sprint khusus bersih-bersih.\"",
+          "effects": {
+            "metrics": { "productQuality": -4, "teamTrust": -5, "deliveryProgress": 6, "stakeholderTrust": 4 },
+            "relationship": { "npcId": "kevin_park", "friendship": -2, "emotionalConnection": 0 },
+            "storyFlags": { "kc_tech_debt": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l24_end_defer"
+        }
+      ]
+    },
+    "l24_end_great": {
+      "id": "l24_end_great",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "smile", "slot": "center" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Alokasi 20 persen konsisten tiap sprint itu standar tim kelas dunia! Tim engineering merasa sangat dihargai, dan kecepatan delivery kita bulan depan bakal jauh lebih stabil.",
+      "nextLineId": null
+    },
+    "l24_end_defer": {
+      "id": "l24_end_defer",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "center" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Oke, aku ikuti dulu keputusanmu. Tapi aku catat risikonya ya—kalau beban server melonjak bulan depan, kita bisa menghadapi insiden serius.",
+      "nextLineId": null
+    }
+  }
+}

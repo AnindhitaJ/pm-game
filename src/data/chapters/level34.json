@@ -1,0 +1,36 @@
+{
+  "id": "level34_outage_alert",
+  "level": 34,
+  "title": "Level 34: Outage Alert!",
+  "defaultBackgroundId": "office/main-day.png",
+  "startLineId": "l34_start",
+  "onCompleteFlag": "l34_intro_seen",
+  "lines": {
+    "l34_start": {
+      "id": "l34_start",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "surprised", "slot": "left" },
+        { "characterId": "nina", "expression": "surprised", "slot": "right" }
+      ],
+      "activeSpeakerId": "nina",
+      "speakerName": "Nina",
+      "speakerRole": "Customer Success Lead",
+      "text": "DARURAT! Tepat di jam sibuk makan siang, server sinkronisasi Kataloka Bisnis tumbang! Sudah masuk lebih dari 120 laporan warung gagal sinkronisasi dalam 5 menit terakhir!",
+      "nextLineId": "l34_sarah"
+    },
+    "l34_sarah": {
+      "id": "l34_sarah",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "surprised", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Semua mata tertuju padamu sebagai Incident Commander! Buka Laptop sekarang dan masuk ke Crisis War Room Triage (Lv. 34) untuk menentukan urutan tindakan darurat sebelum kerugian makin meluas!",
+      "nextLineId": null
+    }
+  }
+}

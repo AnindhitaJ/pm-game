@@ -1,0 +1,36 @@
+{
+  "id": "level27_pricing_dilemma",
+  "level": 27,
+  "title": "Level 27: Pricing Dilemma",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l27_start",
+  "onCompleteFlag": "l27_intro_seen",
+  "lines": {
+    "l27_start": {
+      "id": "l27_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "thinking", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Basis pengguna aktif kita sudah kuat, tapi biaya server terus naik. Sudah saatnya kita meluncurkan paket berbayar Kataloka Pro sambil menjaga agar warung kecil tetap nyaman memakai versi gratisnya.",
+      "nextLineId": "l27_olivia"
+    },
+    "l27_olivia": {
+      "id": "l27_olivia",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "neutral", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Buka Laptop sekarang lalu masuk ke Pricing Simulator (Lv. 27)! Susun batas fitur Freemium dan harga Kataloka Pro, lalu tinjau dampaknya pada Retention, Conversion, dan Customer Satisfaction.",
+      "nextLineId": null
+    }
+  }
+}

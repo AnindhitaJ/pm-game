@@ -5,7 +5,9 @@ export type RelationshipStage =
   | 'Acquaintance'
   | 'Friendship'
   | 'Closer Connection'
-  | 'Romantic Tension';
+  | 'Romantic Tension'
+  | 'Partner'
+  | 'Close Ally';
 
 export interface NpcRelationshipState {
   friendship: number;

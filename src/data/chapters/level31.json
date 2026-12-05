@@ -1,0 +1,78 @@
+{
+  "id": "level31_squad_lead",
+  "level": 31,
+  "title": "Level 31: Squad Lead — Chapter 4",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l31_start",
+  "onCompleteFlag": "l31_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 31,
+    "title": "Level 31 Complete — Squad Lead",
+    "subtitle": "Squad Core UMKM resmi dipimpin olehmu! Ritme kerja dan otonomi tim sudah terbentuk sejak hari pertama Chapter 4.",
+    "xpReward": 280,
+    "coinsReward": 300,
+    "unlockedLevel": 32
+  },
+  "lines": {
+    "l31_start": {
+      "id": "l31_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Selamat ya atas peran barumu sebagai Squad Lead! Senang banget akhirnya kita satu squad penuh dengan Kevin dan dua engineer baru untuk mengawal Kataloka Bisnis skala nasional.",
+      "nextLineId": "l31_kevin"
+    },
+    "l31_kevin": {
+      "id": "l31_kevin",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "neutral", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Dengan tim yang lebih besar, ritual harian kita perlu disesuaikan biar tidak kebanyakan rapat. Gaya koordinasi squad apa yang ingin kamu terapkan?",
+      "choices": [
+        {
+          "id": "l31_c_async",
+          "label": "\"Stand-up singkat 10 menit tiap pagi untuk buka blocker, lalu selebihnya async update di KataChat agar jam fokus engineering dan desain tetap panjang.\"",
+          "effects": {
+            "metrics": { "productQuality": 8, "teamTrust": 10, "deliveryProgress": 8, "playerReputation": 8 },
+            "relationship": { "npcId": "kevin_park", "friendship": 12, "emotionalConnection": 5 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l31_end"
+        },
+        {
+          "id": "l31_c_pairing",
+          "label": "\"Kita adakan sesi Trio Review tiap Rabu—PM, Tech, dan Design meninjau progres bareng supaya tidak ada miskomunikasi saat skala membesar.\"",
+          "effects": {
+            "metrics": { "productQuality": 10, "teamTrust": 8, "deliveryProgress": 7, "playerReputation": 8 },
+            "relationship": { "npcId": "maya_putri", "friendship": 12, "emotionalConnection": 5 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l31_end"
+        }
+      ]
+    },
+    "l31_end": {
+      "id": "l31_end",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Mantap! Kalau ritmenya jelas seperti ini, squad kita siap menghadapi tantangan sebesar apa pun di kuartal ini.",
+      "nextLineId": null
+    }
+  }
+}

@@ -38,6 +38,8 @@ const STAGE_BADGE_CLASS: Record<RelationshipStage, string> = {
   Friendship: 'bg-[#E8DDF3] text-[#7252A5]',
   'Closer Connection': 'bg-[#E8B8C6]/65 text-[#55505D]',
   'Romantic Tension': 'bg-[#E8B8C6] text-[#7252A5]',
+  Partner: 'bg-[#7252A5] text-[#FFF5E8]',
+  'Close Ally': 'bg-[#A8C5D5] text-[#241E30]',
 };
 
 export function SmartphoneModal() {
@@ -410,7 +412,13 @@ export function SmartphoneModal() {
                   emotionalConnection: 0,
                   lastHangoutDay: null,
                 };
-                const stage = getRelationshipStage(relState);
+                const baseStage = getRelationshipStage(relState);
+                const stage: RelationshipStage =
+                  storyFlags.partner_npc_id === ch.id
+                    ? 'Partner'
+                    : storyFlags.close_ally_npc_id === ch.id
+                      ? 'Close Ally'
+                      : baseStage;
                 const alreadyHungOutToday = relState.lastHangoutDay === day;
                 const portrait = getCharacterBustAsset(ch.id, 'smile');
 

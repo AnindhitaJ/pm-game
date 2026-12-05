@@ -13,11 +13,11 @@
     "achievementDesc": "Menuntaskan seluruh 10 level Chapter 2 (Levels 11–20) dan berhasil meluncurkan Kataloka Bisnis v1.1 ke tangan ribuan UMKM.",
     "xpReward": 500,
     "coinsReward": 800,
-    "unlockedLevel": 20,
+    "unlockedLevel": 21,
     "isChapterComplete": true,
     "nextChapterTeaser": {
-      "title": "Chapter 3: Scaling & Impact (Coming Soon)",
-      "description": "Kataloka Bisnis mulai ekspansi ke kota-kota besar lain! Tantangan baru menanti mulai dari eksperimen monetisasi, koordinasi lintas squad, hingga babak lanjutan hubunganmu di Kota Arunika."
+      "title": "Chapter 3: Scaling & Strategy (Terbuka!)",
+      "description": "Kataloka Bisnis bersiap berekspansi! Hadapi kompetitor baru, jalankan A/B Experiment & Pricing Strategy, kelola Technical Debt, dan buktikan dirimu di Product Lead Trial."
     }
   },
   "lines": {

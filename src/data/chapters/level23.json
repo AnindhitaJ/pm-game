@@ -1,0 +1,36 @@
+{
+  "id": "level23_ab_experiment",
+  "level": 23,
+  "title": "Level 23: A/B Experiment",
+  "defaultBackgroundId": "office/main-day.png",
+  "startLineId": "l23_start",
+  "onCompleteFlag": "l23_intro_seen",
+  "lines": {
+    "l23_start": {
+      "id": "l23_start",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Aku dan Daniel sudah menyiapkan beberapa variasi alur onboarding baru untuk menaikkan aktivasi hari pertama! Tapi kita butuh hipotesis eksperimen yang terukur sebelum dijalankan.",
+      "nextLineId": "l23_daniel"
+    },
+    "l23_daniel": {
+      "id": "l23_daniel",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "thinking", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "daniel_carter",
+      "speakerName": "Daniel Carter",
+      "speakerRole": "Growth Lead",
+      "text": "Buka Laptop sekarang lalu masuk ke A/B Test Simulator (Lv. 23)! Pilih varian eksperimen onboarding dan metode pengujiannya, lalu cek proyeksi dampaknya pada Retention, Conversion, dan Customer Satisfaction.",
+      "nextLineId": null
+    }
+  }
+}

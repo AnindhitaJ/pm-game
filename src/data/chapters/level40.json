@@ -1,0 +1,84 @@
+{
+  "id": "level40_town_hall",
+  "level": 40,
+  "title": "Level 40: Town Hall & Promotion — Penutup Chapter 4",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l40_start",
+  "onCompleteFlag": "chapter4_townhall_done",
+  "levelCompleteReward": {
+    "levelCompleted": 40,
+    "title": "Chapter 4 Complete — Leadership & Crisis",
+    "subtitle": "Selamat atas promosimu menjadi Senior Product Manager & Lead di Kataloka Digital! Kamu telah membuktikan ketenangan dan empati di tengah krisis terberat.",
+    "achievementTitle": "Crisis Commander",
+    "achievementDesc": "Menuntaskan Chapter 4 (Levels 31–40), memimpin Crisis War Room saat outage, menjalankan Blameless Post-Mortem, dan menerima promosi di Town Hall.",
+    "xpReward": 1000,
+    "coinsReward": 1500,
+    "unlockedLevel": 40,
+    "isChapterComplete": true,
+    "nextChapterTeaser": {
+      "title": "Chapter 5: Legacy & Vision (Final Chapter — Coming Soon)",
+      "description": "Babak puncak Product Days! Pimpin ekspansi regional Kataloka Bisnis, hadapi keputusan strategis tingkat eksekutif, dan rayakan akhir perjalanan karir serta kisah cintamu di Kota Arunika."
+    }
+  },
+  "lines": {
+    "l40_start": {
+      "id": "l40_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Selamat pagi seluruh keluarga besar Kataloka Digital! Di Town Hall hari ini, dengan bangga aku mengumumkan bahwa pemimpin Squad Core UMKM kita resmi dipromosikan menjadi Senior Product Manager sekaligus Product Lead Kataloka Bisnis!",
+      "nextLineId": "l40_choice"
+    },
+    "l40_choice": {
+      "id": "l40_choice",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Kevin, Maya, Daniel, dan Nina bertepuk tangan meriah menyambutmu maju ke depan ruangan. Pesan penutup apa yang ingin kamu sampaikan di Town Hall hari ini?",
+      "choices": [
+        {
+          "id": "l40_c_team",
+          "label": "\"Promosi ini milik kita semua—dari Kevin yang menjaga server, Maya yang merawat desain, Nina yang mendengar warung, hingga Daniel yang membawa pertumbuhan. Mari kita bawa Kataloka Bisnis ke level berikutnya!\"",
+          "effects": {
+            "metrics": { "productQuality": 10, "teamTrust": 12, "stakeholderTrust": 12, "deliveryProgress": 10, "companyPerformance": 12, "playerReputation": 12 },
+            "relationship": { "npcId": "sarah_williams", "friendship": 14, "emotionalConnection": 6 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l40_finale"
+        },
+        {
+          "id": "l40_c_mission",
+          "label": "\"Kita mulai dari satu warung kecil di Arunika, dan krisis kemarin membuktikan betapa bergantungnya ribuan keluarga UMKM pada produk kita. Mari terus membangun dengan empati dan keberanian!\"",
+          "effects": {
+            "metrics": { "productQuality": 12, "teamTrust": 10, "stakeholderTrust": 12, "deliveryProgress": 10, "companyPerformance": 12, "playerReputation": 12 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 14, "emotionalConnection": 6 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l40_finale"
+        }
+      ]
+    },
+    "l40_finale": {
+      "id": "l40_finale",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Tepuk tangan bergemuruh di seluruh ruangan! Selamat, Crisis Commander—perjalananmu menuju babak puncak Chapter 5 baru saja dimulai!",
+      "nextLineId": null
+    }
+  }
+}

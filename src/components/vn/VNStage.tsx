@@ -165,7 +165,7 @@ export function VNStage() {
     currentLevel >= 10 && !storyFlags.chapter1_demo_done;
   const currentHour = Number(time.split(':')[0] ?? '9');
   const isLateNight = currentHour >= 21;
-  const isChapter1Complete = Boolean(storyFlags.chapter2_retro_done);
+  const isChapter1Complete = Boolean(storyFlags.chapter4_townhall_done);
   const canHangoutNow =
     Boolean(storyFlags.l2_completed) && isHangoutTimeAllowed(time);
   const isLunchHangout = currentHour >= 12 && currentHour < 14;
@@ -874,6 +874,243 @@ export function VNStage() {
                           guardDaytimeScene(17, 'Retrospective akhir bulan', () => {
                             setLocation('meeting_room');
                             playVNScript('level20_retrospective');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l21_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 21 — New Horizon (Ch. 3)',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'rapat ekspansi Chapter 3', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level21_new_horizon');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l22_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 22 — The Competitor',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'analisis kompetitor', () =>
+                            playVNScript('level22_the_competitor')
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.l23_completed) {
+                    primaryAction = storyFlags.l23_intro_seen
+                      ? {
+                          label: '▶ Tugas Laptop: A/B Test Simulator (Lv. 23)',
+                          onClick: () => {
+                            soundManager.playSfx('click');
+                            setCareerDashboardOpen(true);
+                          },
+                          isLaptop: true,
+                        }
+                      : {
+                          label: '▶ Lanjut: Level 23 — A/B Experiment',
+                          onClick: () =>
+                            guardUnreadChat(() =>
+                              guardDaytimeScene(17, 'desain eksperimen A/B', () =>
+                                playVNScript('level23_ab_experiment')
+                              )
+                            ),
+                        };
+                  } else if (!storyFlags.l24_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 24 — Technical Debt',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'negosiasi Technical Debt', () =>
+                            playVNScript('level24_technical_debt')
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.l25_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 25 — Cross-Team Friction',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'mediasi Growth & CS', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level25_cross_team_friction');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l26_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 26 — Mid-Chapter Break',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          playVNScript(
+                            playerProfile.gender === 'Male'
+                              ? 'level26_mid_break_male'
+                              : 'level26_mid_break_female'
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.l27_completed) {
+                    primaryAction = storyFlags.l27_intro_seen
+                      ? {
+                          label: '▶ Tugas Laptop: Pricing Simulator (Lv. 27)',
+                          onClick: () => {
+                            soundManager.playSfx('click');
+                            setCareerDashboardOpen(true);
+                          },
+                          isLaptop: true,
+                        }
+                      : {
+                          label: '▶ Lanjut: Level 27 — Pricing Dilemma',
+                          onClick: () =>
+                            guardUnreadChat(() =>
+                              guardDaytimeScene(17, 'diskusi strategi harga', () => {
+                                setLocation('meeting_room');
+                                playVNScript('level27_pricing_dilemma');
+                              })
+                            ),
+                        };
+                  } else if (!storyFlags.l28_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 28 — Feature Sunset',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          playVNScript('level28_feature_sunset')
+                        ),
+                    };
+                  } else if (!storyFlags.l29_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 29 — Stakeholder Pitch',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'persiapan investor pitch', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level29_stakeholder_pitch');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.chapter3_trial_done) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 30 — Product Lead Trial (Finale Ch. 3!)',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'Product Lead Trial', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level30_product_lead_trial');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l31_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 31 — Squad Lead (Ch. 4)',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'kickoff Squad Core UMKM', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level31_squad_lead');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l32_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 32 — The Big Partnership',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'rapat kemitraan ritel', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level32_big_partnership');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l33_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 33 — Burnout Warning',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          playVNScript('level33_burnout_warning')
+                        ),
+                    };
+                  } else if (!storyFlags.l34_completed) {
+                    primaryAction = storyFlags.l34_intro_seen
+                      ? {
+                          label: '▶ Tugas Laptop: Crisis War Room (Lv. 34)',
+                          onClick: () => {
+                            soundManager.playSfx('click');
+                            setCareerDashboardOpen(true);
+                          },
+                          isLaptop: true,
+                        }
+                      : {
+                          label: '▶ Lanjut: Level 34 — Outage Alert!',
+                          onClick: () =>
+                            guardUnreadChat(() =>
+                              guardDaytimeScene(17, 'respons outage', () =>
+                                playVNScript('level34_outage_alert')
+                              )
+                            ),
+                        };
+                  } else if (!storyFlags.l35_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 35 — Post-Mortem',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'Blameless Post-Mortem', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level35_post_mortem');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l36_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 36 — Heart-to-Heart',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          playVNScript(
+                            playerProfile.gender === 'Male'
+                              ? 'level36_heart_to_heart_male'
+                              : 'level36_heart_to_heart_female'
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.l37_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 37 — User Churn Spike',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'rapat pemulihan churn', () =>
+                            playVNScript('level37_churn_spike')
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.l38_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 38 — The Strategic Pivot',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'rapat Strategic Pivot', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level38_strategic_pivot');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l39_completed) {
+                    primaryAction = {
+                      label: "▶ Lanjut: Level 39 — Mentor's Secret",
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'pertemuan di kafe bersama Olivia', () =>
+                            playVNScript('level39_mentors_secret')
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.chapter4_townhall_done) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 40 — Town Hall (Finale Ch. 4!)',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'Town Hall & Promotion', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level40_town_hall');
                           })
                         ),
                     };

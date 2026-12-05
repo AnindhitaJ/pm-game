@@ -1,0 +1,93 @@
+{
+  "id": "level22_the_competitor",
+  "level": 22,
+  "title": "Level 22: The Competitor",
+  "defaultBackgroundId": "office/main-day.png",
+  "startLineId": "l22_start",
+  "onCompleteFlag": "l22_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 22,
+    "title": "Level 22 Complete — The Competitor",
+    "subtitle": "Kamu berhasil menjaga arah produk tetap berpusat pada pengguna tanpa terjebak feature parity buta terhadap kompetitor!",
+    "xpReward": 240,
+    "coinsReward": 240,
+    "unlockedLevel": 23
+  },
+  "lines": {
+    "l22_start": {
+      "id": "l22_start",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "surprised", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "daniel_carter",
+      "speakerName": "Daniel Carter",
+      "speakerRole": "Growth Lead",
+      "text": "Berita besar! Kompetitor baru bernama WarungKu baru saja meluncur dengan 12 fitur sekaligus—ada loyalty point, live chat, sampai game spin-the-wheel! Haruskah kita langsung meniru semua fitur mereka bulan ini?",
+      "nextLineId": "l22_choice"
+    },
+    "l22_choice": {
+      "id": "l22_choice",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "thinking", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Menarik nih. Sebagai PM, bagaimana sikap kita menghadapi gebrakan fitur dari kompetitor?",
+      "choices": [
+        {
+          "id": "l22_c_differentiate",
+          "label": "\"Jangan terjebak meniru semua fitur mereka. Kita bedah ulasan pengguna WarungKu dulu—keunggulan utama kita adalah aplikasi ringan dan anti-hilang saat offline!\"",
+          "effects": {
+            "metrics": { "productQuality": 9, "teamTrust": 7, "stakeholderTrust": 8, "companyPerformance": 8, "playerReputation": 9 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 10, "emotionalConnection": 5 },
+            "storyFlags": { "kc_competitor_trap": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l22_end_smart"
+        },
+        {
+          "id": "l22_c_copy",
+          "label": "\"Kita kejar setidaknya 4 fitur populer mereka di sprint depan biar iklan kita tidak kalah ramai dari WarungKu.\"",
+          "effects": {
+            "metrics": { "productQuality": -4, "teamTrust": -4, "deliveryProgress": 3, "companyPerformance": 2 },
+            "relationship": { "npcId": "daniel_carter", "friendship": 8, "emotionalConnection": 3 },
+            "storyFlags": { "kc_competitor_trap": true },
+            "advanceTime": 45
+          },
+          "nextLineId": "l22_end_copy"
+        }
+      ]
+    },
+    "l22_end_smart": {
+      "id": "l22_end_smart",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "daniel_carter",
+      "speakerName": "Daniel Carter",
+      "speakerRole": "Growth Lead",
+      "text": "Masuk akal juga! Barusan aku cek ulasan mereka di Play Store, banyak yang mengeluh aplikasinya lambat dan membingungkan. Kesederhanaan Kataloka Bisnis justru senjata terkuat kita!",
+      "nextLineId": null
+    },
+    "l22_end_copy": {
+      "id": "l22_end_copy",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "neutral", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "sad", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Hati-hati ya, meniru kompetitor tanpa validasi user hanya akan membuat produk kita gemuk dan kehilangan jati diri. Baca kartu Avoiding Competitor Feature Traps di PM Academy setelah ini.",
+      "nextLineId": null
+    }
+  }
+}

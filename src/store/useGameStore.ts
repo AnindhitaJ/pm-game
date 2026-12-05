@@ -182,6 +182,26 @@ const evaluateChapter1Level = (
   if (storyFlags.l17_completed) highestLevel = Math.max(highestLevel, 18);
   if (storyFlags.l18_completed) highestLevel = Math.max(highestLevel, 19);
   if (storyFlags.l19_completed) highestLevel = Math.max(highestLevel, 20);
+  if (storyFlags.chapter2_retro_done) highestLevel = Math.max(highestLevel, 21);
+  if (storyFlags.l21_completed) highestLevel = Math.max(highestLevel, 22);
+  if (storyFlags.l22_completed) highestLevel = Math.max(highestLevel, 23);
+  if (storyFlags.l23_completed) highestLevel = Math.max(highestLevel, 24);
+  if (storyFlags.l24_completed) highestLevel = Math.max(highestLevel, 25);
+  if (storyFlags.l25_completed) highestLevel = Math.max(highestLevel, 26);
+  if (storyFlags.l26_completed) highestLevel = Math.max(highestLevel, 27);
+  if (storyFlags.l27_completed) highestLevel = Math.max(highestLevel, 28);
+  if (storyFlags.l28_completed) highestLevel = Math.max(highestLevel, 29);
+  if (storyFlags.l29_completed) highestLevel = Math.max(highestLevel, 30);
+  if (storyFlags.chapter3_trial_done) highestLevel = Math.max(highestLevel, 31);
+  if (storyFlags.l31_completed) highestLevel = Math.max(highestLevel, 32);
+  if (storyFlags.l32_completed) highestLevel = Math.max(highestLevel, 33);
+  if (storyFlags.l33_completed) highestLevel = Math.max(highestLevel, 34);
+  if (storyFlags.l34_completed) highestLevel = Math.max(highestLevel, 35);
+  if (storyFlags.l35_completed) highestLevel = Math.max(highestLevel, 36);
+  if (storyFlags.l36_completed) highestLevel = Math.max(highestLevel, 37);
+  if (storyFlags.l37_completed) highestLevel = Math.max(highestLevel, 38);
+  if (storyFlags.l38_completed) highestLevel = Math.max(highestLevel, 39);
+  if (storyFlags.l39_completed) highestLevel = Math.max(highestLevel, 40);
 
   for (const lvl of chapter1Levels.levels) {
     if (lvl.level > highestLevel) {
@@ -193,12 +213,12 @@ const evaluateChapter1Level = (
       !cond.requiredFlags ||
       cond.requiredFlags.every((flag) => Boolean(storyFlags[flag]));
 
-    if (locationMet && flagsMet && lvl.level < 20) {
+    if (locationMet && flagsMet && lvl.level < 40) {
       highestLevel = Math.max(highestLevel, lvl.level + 1);
     }
   }
 
-  return Math.min(20, highestLevel);
+  return Math.min(40, highestLevel);
 };
 
 export function readSavedSnapshot(): SavedGameSnapshot | null {
@@ -627,7 +647,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         xp: state.xp + (alreadyDone ? 0 : summary.xpReward),
         coins: state.coins + (alreadyDone ? 0 : summary.coinsReward),
         currentLevel: Math.min(
-          20,
+          40,
           Math.max(state.currentLevel, summary.unlockedLevel)
         ),
         storyFlags: nextFlags,

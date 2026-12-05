@@ -287,6 +287,72 @@
         "Akhiri sesi dengan 1–2 action item konkret beserta penanggung jawabnya untuk sprint berikutnya."
       ],
       "unlockFlags": ["kc_effective_retro"]
+    },
+    {
+      "id": "acad_competitor_trap",
+      "title": "Avoiding Competitor Feature Traps",
+      "category": "Chapter 3 · Product Strategy",
+      "summary": "Meniru seluruh fitur kompetitor secara reaktif (feature parity trap) justru membuat produk membengkak dan kehilangan keunggulan uniknya.",
+      "keyPrinciples": [
+        "Pelajari keluhan pengguna kompetitor untuk menemukan celah nilai yang nyata.",
+        "Perkuat diferensiasi inti (kecepatan & keandalan offline) daripada sekadar menambah daftar fitur."
+      ],
+      "unlockFlags": ["kc_competitor_trap"]
+    },
+    {
+      "id": "acad_tech_debt",
+      "title": "Managing Technical Debt",
+      "category": "Chapter 3 · Engineering Partnership",
+      "summary": "Technical Debt yang dibiarkan menumpuk akan memperlambat kecepatan delivery dan meningkatkan risiko outage di jam sibuk.",
+      "keyPrinciples": [
+        "Sisihkan alokasi kapasitas tetap (sekitar 15–20%) setiap sprint untuk refactoring & stabilitas.",
+        "Bantu stakeholder memahami dampak bisnis dari tech debt dalam bentuk risiko downtime dan waktu rilis."
+      ],
+      "unlockFlags": ["kc_tech_debt"]
+    },
+    {
+      "id": "acad_freemium_pricing",
+      "title": "Freemium Monetization Strategy",
+      "category": "Chapter 3 · Monetization",
+      "summary": "Model Freemium yang sehat memberikan nilai inti gratis yang kuat untuk membangun kebiasaan, lalu memonetisasi fitur skala & efisiensi bisnis.",
+      "keyPrinciples": [
+        "Jangan memblokir alur kerja paling dasar UMKM dengan paywall sempit yang memicu churn.",
+        "Tentukan harga berdasarkan nilai ekonomi yang dihemat atau dihasilkan pengguna setiap bulan."
+      ],
+      "unlockFlags": ["kc_freemium_pricing"]
+    },
+    {
+      "id": "acad_team_burnout",
+      "title": "Preventing Team Burnout",
+      "category": "Chapter 4 · Leadership",
+      "summary": "Kecepatan rilis jangka panjang lahir dari ritme kerja yang berkelanjutan, bukan dari lembur terus-menerus yang memicu kelelahan dan bug.",
+      "keyPrinciples": [
+        "Deteksi tanda burnout lebih awal: jam kerja larut, penurunan kualitas review, dan kelelahan komunikasi.",
+        "Berani menegosiasikan ulang tenggat atau membagi beban kerja sebelum anggota kunci tumbang."
+      ],
+      "unlockFlags": ["kc_team_burnout"]
+    },
+    {
+      "id": "acad_blameless_postmortem",
+      "title": "Blameless Post-Mortem",
+      "category": "Chapter 4 · Crisis Leadership",
+      "summary": "Pasca-insiden produksi, fokus tim harus tertuju pada perbaikan sistem, otomatisasi guardrail, dan proses—bukan menyalahkan individu.",
+      "keyPrinciples": [
+        "Lingkungan psikologis yang aman membuat engineer berani mengungkap akar masalah secara jujur.",
+        "Ubah setiap insiden menjadi pencegahan permanen (automated test, checklist, & limit koneksi)."
+      ],
+      "unlockFlags": ["kc_blameless_postmortem"]
+    },
+    {
+      "id": "acad_strategic_pivot",
+      "title": "Strategic Product Pivot",
+      "category": "Chapter 4 · Executive Strategy",
+      "summary": "Pivot strategis adalah perubahan arah terukur berbasis sinyal perilaku pengguna yang kuat—bukan sekadar mengganti ide karena bosan.",
+      "keyPrinciples": [
+        "Pertahankan keunggulan inti yang sudah dicintai pengguna sambil memperluas nilai ke rantai kebutuhan berikutnya.",
+        "Validasi arah pivot lewat pilot terukur sebelum mengalihkan seluruh sumber daya perusahaan."
+      ],
+      "unlockFlags": ["kc_strategic_pivot"]
     }
   ]
 }

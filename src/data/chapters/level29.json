@@ -1,0 +1,75 @@
+{
+  "id": "level29_stakeholder_pitch",
+  "level": 29,
+  "title": "Level 29: Stakeholder Pitch",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l29_start",
+  "onCompleteFlag": "l29_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 29,
+    "title": "Level 29 Complete — Stakeholder Pitch",
+    "subtitle": "Deck strategi produk untuk investor tersusun tajam! Kamu siap menghadapi ujian Product Lead Trial di Level 30.",
+    "xpReward": 280,
+    "coinsReward": 280,
+    "unlockedLevel": 30
+  },
+  "lines": {
+    "l29_start": {
+      "id": "l29_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "center" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Besok kamu akan memimpin presentasi strategi kuartal di hadapan Sarah dan perwakilan investor! Mari kita tajamkan alur ceritanya. Sudut pandang apa yang ingin kamu jadikan tulang punggung pitch besok?",
+      "choices": [
+        {
+          "id": "l29_c_outcome",
+          "label": "\"Fokus pada Outcome—tunjukkan bagaimana perbaikan offline, eksperimen onboarding, dan paket Kataloka Pro mendorong retensi sekaligus pendapatan sehat.\"",
+          "effects": {
+            "metrics": { "stakeholderTrust": 10, "companyPerformance": 9, "playerReputation": 9 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 12, "emotionalConnection": 6 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l29_end_sharp"
+        },
+        {
+          "id": "l29_c_features",
+          "label": "\"Tampilkan daftar lengkap seluruh fitur yang sudah kita rilis kuartal ini agar investor melihat produktivitas tim kita sangat tinggi.\"",
+          "effects": {
+            "metrics": { "stakeholderTrust": 5, "deliveryProgress": 6, "playerReputation": 5 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 6, "emotionalConnection": 2 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l29_end_ok"
+        }
+      ]
+    },
+    "l29_end_sharp": {
+      "id": "l29_end_sharp",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "center" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Sempurna! Investor tidak membeli daftar fitur—mereka berinvestasi pada dampak nyata dan ketahanan bisnis. Kamu benar-benar sudah berpikir layaknya seorang Product Lead!",
+      "nextLineId": null
+    },
+    "l29_end_ok": {
+      "id": "l29_end_ok",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "center" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Daftar fitur bagus sebagai bukti kerja keras, tapi pastikan besok kita tetap menonjolkan dampak retensi dan monetisasinya di slide penutup ya.",
+      "nextLineId": null
+    }
+  }
+}

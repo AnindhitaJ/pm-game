@@ -1,0 +1,93 @@
+{
+  "id": "level35_post_mortem",
+  "level": 35,
+  "title": "Level 35: Post-Mortem",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l35_start",
+  "onCompleteFlag": "l35_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 35,
+    "title": "Level 35 Complete — Post-Mortem",
+    "subtitle": "Sesi Blameless Post-Mortem berjalan dewasa dan konstruktif! Kartu materi Blameless Post-Mortem terbuka di PM Academy.",
+    "xpReward": 300,
+    "coinsReward": 320,
+    "unlockedLevel": 36
+  },
+  "lines": {
+    "l35_start": {
+      "id": "l35_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Akar masalah outage kemarin sudah ketemu—skrip migrasi database yang dijalankan salah satu engineer junior tidak melewati batas koneksi. Suasana di tim sekarang agak tegang karena ia merasa sangat bersalah.",
+      "nextLineId": "l35_olivia"
+    },
+    "l35_olivia": {
+      "id": "l35_olivia",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "thinking", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Kamu yang memimpin rapat Post-Mortem pagi ini. Bagaimana kamu membuka diskusi di depan seluruh squad?",
+      "choices": [
+        {
+          "id": "l35_c_blameless",
+          "label": "\"Ini bukan salah satu orang—ini celah di sistem deployment kita. Mari kita pasang automated guardrails dan checklist migrasi agar siapa pun tidak bisa memicu error serupa lagi.\"",
+          "effects": {
+            "metrics": { "productQuality": 10, "teamTrust": 12, "stakeholderTrust": 8, "playerReputation": 10 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 12, "emotionalConnection": 6 },
+            "storyFlags": { "kc_blameless_postmortem": true },
+            "advanceTime": 60
+          },
+          "nextLineId": "l35_end_great"
+        },
+        {
+          "id": "l35_c_blame",
+          "label": "\"Kita harus memberi teguran tegas kepada pelaku kesalahan deploy agar ke depan semua orang jauh lebih berhati-hati.\"",
+          "effects": {
+            "metrics": { "productQuality": 2, "teamTrust": -10, "stakeholderTrust": 2 },
+            "relationship": { "npcId": "kevin_park", "friendship": -5, "emotionalConnection": 0 },
+            "storyFlags": { "kc_blameless_postmortem": true },
+            "advanceTime": 60
+          },
+          "nextLineId": "l35_end_blame"
+        }
+      ]
+    },
+    "l35_end_great": {
+      "id": "l35_end_great",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Kepemimpinan yang luar biasa dewasa! Dengan budaya Blameless Post-Mortem, tim merasa aman untuk jujur menemukan akar masalah dan sistem kita keluar dari krisis jauh lebih tangguh.",
+      "nextLineId": null
+    },
+    "l35_end_blame": {
+      "id": "l35_end_blame",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "sad", "slot": "left" },
+        { "characterId": "kevin_park", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Menyalahkan individu hanya akan membuat tim takut melaporkan error sejak dini. Baca ulang prinsip Blameless Post-Mortem di PM Academy ya.",
+      "nextLineId": null
+    }
+  }
+}

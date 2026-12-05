@@ -242,6 +242,28 @@
       "unlockCondition": {
         "requiredFlags": ["l19_completed"]
       }
+    },
+    {
+      "id": "msg_olivia_ch3_welcome",
+      "threadId": "olivia_chen",
+      "senderName": "Olivia Chen",
+      "senderRole": "Head of Product",
+      "text": "Selamat memasuki Chapter 3: Scaling & Strategy! Sekarang saatnya kita merancang ekspansi segmen, eksperimen A/B, dan strategi Kataloka Pro. Yuk mulai di ruang rapat!",
+      "timestamp": "08:50",
+      "unlockCondition": {
+        "requiredFlags": ["chapter2_retro_done"]
+      }
+    },
+    {
+      "id": "msg_sarah_ch4_welcome",
+      "threadId": "kataloka_team",
+      "senderName": "Sarah Williams",
+      "senderRole": "CEO",
+      "text": "Selamat atas peran barumu sebagai Squad Lead di Chapter 4! Squad Core UMKM siap berkumpul pagi ini untuk memulai babak Leadership & Crisis.",
+      "timestamp": "08:55",
+      "unlockCondition": {
+        "requiredFlags": ["chapter3_trial_done"]
+      }
     }
   ],
   "dailySchedule": [
@@ -392,6 +414,72 @@
         "Tutup setiap retrospective dengan 1–2 action item konkret yang jelas pemilik dan target waktunya."
       ],
       "unlockFlag": "kc_effective_retro"
+    },
+    {
+      "id": "kc_competitor_trap",
+      "title": "Avoiding Competitor Feature Traps",
+      "category": "PM Academy · Chapter 3",
+      "summary": "Meniru seluruh fitur kompetitor tanpa validasi pengguna membuat produk kehilangan fokus dan keunggulan utamanya.",
+      "takeaways": [
+        "Bedah keluhan pengguna kompetitor sebelum memutuskan membangun fitur tandingan.",
+        "Jaga diferensiasi inti Kataloka Bisnis: ringan, sederhana, dan andal saat offline."
+      ],
+      "unlockFlag": "kc_competitor_trap"
+    },
+    {
+      "id": "kc_tech_debt",
+      "title": "Managing Technical Debt",
+      "category": "PM Academy · Chapter 3",
+      "summary": "Mengalokasikan 15–20% kapasitas sprint secara rutin untuk refactoring mencegah perlambatan delivery dan gangguan server.",
+      "takeaways": [
+        "Perlakukan stabilitas infrastruktur sebagai investasi produk, bukan tugas sampingan.",
+        "Komunikasikan risiko tech debt dalam bahasa dampak bisnis kepada stakeholder."
+      ],
+      "unlockFlag": "kc_tech_debt"
+    },
+    {
+      "id": "kc_freemium_pricing",
+      "title": "Freemium Monetization Strategy",
+      "category": "PM Academy · Chapter 3",
+      "summary": "Freemium yang sehat memberi nilai inti gratis yang kuat lalu memonetisasi fitur analitik & skala bagi bisnis yang bertumbuh.",
+      "takeaways": [
+        "Hindari paywall ketat di fitur dasar yang membuat warung kecil cepat pergi.",
+        "Uji elastisitas harga terhadap Retention, Conversion, dan Customer Satisfaction."
+      ],
+      "unlockFlag": "kc_freemium_pricing"
+    },
+    {
+      "id": "kc_team_burnout",
+      "title": "Preventing Team Burnout",
+      "category": "PM Academy · Chapter 4",
+      "summary": "Pemimpin produk menjaga ritme kerja tim tetap berkelanjutan agar kualitas kode dan kreativitas tidak runtuh akibat kelelahan.",
+      "takeaways": [
+        "Perhatikan tanda lembur kronis pada anggota kunci dan bagi ulang beban lebih awal.",
+        "Lindungi ruang pemulihan tim pasca-peluncuran besar."
+      ],
+      "unlockFlag": "kc_team_burnout"
+    },
+    {
+      "id": "kc_blameless_postmortem",
+      "title": "Blameless Post-Mortem",
+      "category": "PM Academy · Chapter 4",
+      "summary": "Fokus evaluasi pasca-insiden adalah memperbaiki sistem & guardrail deployment, bukan mencari kambing hitam.",
+      "takeaways": [
+        "Keamanan psikologis mempercepat penemuan akar masalah sebenarnya.",
+        "Pastikan setiap insiden menghasilkan pencegahan teknis yang terotomatisasi."
+      ],
+      "unlockFlag": "kc_blameless_postmortem"
+    },
+    {
+      "id": "kc_strategic_pivot",
+      "title": "Strategic Product Pivot",
+      "category": "PM Academy · Chapter 4",
+      "summary": "Pivot yang efektif memperluas kekuatan inti produk ke kebutuhan bernilai lebih tinggi berdasarkan sinyal data nyata.",
+      "takeaways": [
+        "Jangan membuang basis pengguna setia sekaligus tanpa validasi pilot bertahap.",
+        "Satukan narasi visi baru dengan bukti perilaku pengguna di lapangan."
+      ],
+      "unlockFlag": "kc_strategic_pivot"
     }
   ]
 }
