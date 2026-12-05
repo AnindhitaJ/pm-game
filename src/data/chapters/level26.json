@@ -54,7 +54,7 @@
         "id": "l26f_kevin_1",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "kevin_park", "expression": "smile", "slot": "center" }
+          { "characterId": "kevin_park", "expression": "embarrassed", "slot": "center" }
         ],
         "activeSpeakerId": "kevin_park",
         "speakerName": "Kevin Park",
@@ -66,7 +66,7 @@
         "id": "l26f_kevin_2",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "kevin_park", "expression": "smile", "slot": "center" }
+          { "characterId": "kevin_park", "expression": "happy", "slot": "center" }
         ],
         "activeSpeakerId": "narrator",
         "speakerName": "Narator",

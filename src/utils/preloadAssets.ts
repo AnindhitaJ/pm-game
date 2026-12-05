@@ -61,21 +61,15 @@ export function startFullAssetPreload(): void {
     'smile',
     'thinking',
     'surprised',
+    'embarrassed',
+    'happy',
+    'sad',
   ];
   const portraitUrls: string[] = [];
   for (const exp of expressions) {
     for (const npc of npcs) {
       portraitUrls.push(getCharacterBustAsset(npc, exp).src);
     }
-    portraitUrls.push(`/assets/protagonist/female/${exp}.png`);
-    portraitUrls.push(`/assets/protagonist/male/${exp}.png`);
-  }
-  const extraProtagonistExps: CharacterExpression[] = [
-    'embarrassed',
-    'happy',
-    'sad',
-  ];
-  for (const exp of extraProtagonistExps) {
     portraitUrls.push(`/assets/protagonist/female/${exp}.png`);
     portraitUrls.push(`/assets/protagonist/male/${exp}.png`);
   }

@@ -29,7 +29,7 @@
       "id": "l33_kevin",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "thinking", "slot": "center" }
+        { "characterId": "kevin_park", "expression": "sad", "slot": "center" }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",
