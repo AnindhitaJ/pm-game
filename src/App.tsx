@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ApartmentPersonalizeModal } from './components/ApartmentPersonalizeModal';
 import { CareerDashboardModal } from './components/CareerDashboardModal';
 import { CharacterCreationModal } from './components/CharacterCreationModal';
@@ -9,8 +10,13 @@ import { SaveLoadModal } from './components/SaveLoadModal';
 import { SleepConfirmModal } from './components/SleepConfirmModal';
 import { SmartphoneModal } from './components/SmartphoneModal';
 import { VNStage } from './components/vn/VNStage';
+import { startFullAssetPreload } from './utils/preloadAssets';
 
 export function App() {
+  useEffect(() => {
+    startFullAssetPreload();
+  }, []);
+
   return (
     <main className="relative h-screen w-screen overflow-hidden bg-[#241E30]">
       <VNStage />

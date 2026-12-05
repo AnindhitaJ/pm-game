@@ -138,6 +138,13 @@ export function VNStage() {
   const activeBackgroundId =
     backgroundOverride ?? resolveBackgroundForState(location, time);
   const bgDescriptor = BACKGROUND_MANIFEST[activeBackgroundId];
+  const [renderedBgSrc, setRenderedBgSrc] = useState<string>(bgDescriptor.src);
+
+  useEffect(() => {
+    const img = new Image();
+    img.onload = () => setRenderedBgSrc(bgDescriptor.src);
+    img.src = bgDescriptor.src;
+  }, [bgDescriptor.src]);
 
   const showApartmentDecor =
     hasStartedGame &&
@@ -167,7 +174,14 @@ export function VNStage() {
     <div className="relative flex h-screen w-screen items-center justify-center overflow-hidden bg-[#241E30]">
       {/* 16:9 Visual Novel Stage Container */}
       <div className="relative h-full w-full overflow-hidden">
-        {/* LAYER 1: Background dengan transisi fade halus */}
+        {/* LAYER 1: Background dengan fallback layer sebelumnya agar bebas kedip saat loading */}
+        <img
+          src={renderedBgSrc}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ imageRendering: 'pixelated' }}
+        />
         <div
           key={activeBackgroundId}
           className="animate-vn-fade absolute inset-0 h-full w-full"
