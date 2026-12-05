@@ -53,53 +53,45 @@ export function ApartmentPersonalizeModal() {
           </button>
         </div>
 
-        <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:items-start">
-          <div className="pixel-card flex flex-col items-center p-3.5">
-            <PlayerAvatarPreview
-              profile={playerProfile}
-              expression="smile"
-              size="lg"
-            />
-            <span className="mt-2 text-xs font-extrabold text-[#55505D]">
-              {playerProfile.name}
-            </span>
+        <div className="mt-4 flex flex-col gap-4">
+          <div className="grid grid-cols-2 gap-3">
+            {(['Female', 'Male'] as PlayerGender[]).map((g) => {
+              const isSelected = playerProfile.gender === g;
+              return (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() => updatePlayerProfile({ gender: g })}
+                  className={`flex cursor-pointer flex-col items-center border-2 p-3 transition-all ${
+                    isSelected
+                      ? 'border-[#7252A5] bg-[#E8DDF3]/55 shadow-[3px_3px_0_#7252A5]'
+                      : 'border-[#55505D]/25 bg-white/80 opacity-80 hover:border-[#7252A5]/60 hover:opacity-100'
+                  }`}
+                >
+                  <PlayerAvatarPreview
+                    profile={{ ...playerProfile, gender: g }}
+                    expression="smile"
+                    size="md"
+                  />
+                  <span className="mt-2 text-xs font-black text-[#55505D]">
+                    {g === 'Female' ? 'Female PM' : 'Male PM'}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex w-full flex-1 flex-col gap-3.5">
-            <div>
-              <label className="text-xs font-extrabold text-[#7252A5]">
-                Nama Karakter
-              </label>
-              <input
-                type="text"
-                maxLength={20}
-                value={playerProfile.name}
-                onChange={(e) => updatePlayerProfile({ name: e.target.value })}
-                className="mt-1 w-full border-2 border-[#7252A5]/40 bg-white px-3 py-1.5 text-xs font-bold text-[#55505D] focus:border-[#7252A5] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <h3 className="text-xs font-extrabold text-[#7252A5]">
-                Protagonis
-              </h3>
-              <div className="mt-1.5 grid grid-cols-2 gap-2">
-                {(['Female', 'Male'] as PlayerGender[]).map((g) => (
-                  <button
-                    key={g}
-                    type="button"
-                    onClick={() => updatePlayerProfile({ gender: g })}
-                    className={`pixel-btn cursor-pointer py-2 text-xs font-extrabold ${
-                      playerProfile.gender === g
-                        ? 'bg-[#7252A5] text-[#FFF5E8]'
-                        : 'bg-white text-[#55505D] hover:bg-[#E8DDF3]'
-                    }`}
-                  >
-                    {g}
-                  </button>
-                ))}
-              </div>
-            </div>
+          <div>
+            <label className="text-xs font-extrabold text-[#7252A5]">
+              Nama Karakter
+            </label>
+            <input
+              type="text"
+              maxLength={20}
+              value={playerProfile.name}
+              onChange={(e) => updatePlayerProfile({ name: e.target.value })}
+              className="mt-1 w-full border-2 border-[#7252A5]/40 bg-white px-3 py-2 text-xs font-bold text-[#55505D] focus:border-[#7252A5] focus:outline-none"
+            />
           </div>
         </div>
 
