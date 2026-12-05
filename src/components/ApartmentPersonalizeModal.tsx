@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { getRandomCharacterName } from '../data/characterNames';
 import { useGameStore } from '../store/useGameStore';
 import type { PlayerGender } from '../types/player';
 import { PlayerAvatarPreview } from './PlayerAvatarPreview';
@@ -85,13 +86,29 @@ export function ApartmentPersonalizeModal() {
             <label className="text-xs font-extrabold text-[#7252A5]">
               Nama Karakter
             </label>
-            <input
-              type="text"
-              maxLength={20}
-              value={playerProfile.name}
-              onChange={(e) => updatePlayerProfile({ name: e.target.value })}
-              className="mt-1 w-full border-2 border-[#7252A5]/40 bg-white px-3 py-2 text-xs font-bold text-[#55505D] focus:border-[#7252A5] focus:outline-none"
-            />
+            <div className="mt-1 flex gap-2">
+              <input
+                type="text"
+                maxLength={20}
+                value={playerProfile.name}
+                onChange={(e) => updatePlayerProfile({ name: e.target.value })}
+                className="w-full border-2 border-[#7252A5]/40 bg-white px-3 py-2 text-xs font-bold text-[#55505D] focus:border-[#7252A5] focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() =>
+                  updatePlayerProfile({
+                    name: getRandomCharacterName(
+                      playerProfile.gender,
+                      playerProfile.name
+                    ),
+                  })
+                }
+                className="pixel-btn shrink-0 cursor-pointer bg-[#E8DDF3] px-3 py-1.5 text-xs font-extrabold text-[#7252A5] hover:bg-[#7252A5] hover:text-[#FFF5E8]"
+              >
+                🎲 Acak
+              </button>
+            </div>
           </div>
         </div>
 

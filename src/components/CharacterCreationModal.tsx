@@ -1,4 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import {
+  getRandomCharacterName,
+  isPresetCharacterName,
+} from '../data/characterNames';
 import { LOCATION_LABELS } from '../data/constants';
 import { readSavedSnapshot, useGameStore } from '../store/useGameStore';
 import {
@@ -14,9 +18,19 @@ export function CharacterCreationModal() {
   const startNewGame = useGameStore((s) => s.startNewGame);
   const continueSavedGame = useGameStore((s) => s.continueSavedGame);
 
-  const [draft, setDraft] = useState<PlayerProfile>({
+  const [draft, setDraft] = useState<PlayerProfile>(() => ({
     ...DEFAULT_PLAYER_PROFILE,
-  });
+    name: getRandomCharacterName(DEFAULT_PLAYER_PROFILE.gender),
+  }));
+
+  useEffect(() => {
+    if (introPhase === 'character_creation') {
+      setDraft((prev) => ({
+        ...prev,
+        name: getRandomCharacterName(prev.gender),
+      }));
+    }
+  }, [introPhase]);
 
   if (
     introPhase === 'playing' ||
@@ -97,7 +111,18 @@ export function CharacterCreationModal() {
                   <button
                     key={g}
                     type="button"
-                    onClick={() => setDraft((prev) => ({ ...prev, gender: g }))}
+                    onClick={() =>
+                      setDraft((prev) => ({
+                        ...prev,
+                        gender: g,
+                        name:
+                          prev.gender !== g &&
+                          (!prev.name.trim() ||
+                            isPresetCharacterName(prev.name))
+                            ? getRandomCharacterName(g, prev.name)
+                            : prev.name,
+                      }))
+                    }
                     className={`flex cursor-pointer flex-col items-center border-2 p-4 transition-all ${
                       isSelected
                         ? 'border-[#7252A5] bg-[#E8DDF3]/55 shadow-[3px_3px_0_#7252A5]'
@@ -126,21 +151,36 @@ export function CharacterCreationModal() {
               })}
             </div>
 
-            {/* Input Nama Karakter */}
+            {/* Input Nama Karakter + Tombol Acak */}
             <div>
               <label className="text-xs font-extrabold text-[#7252A5]">
                 Nama Karakter
               </label>
-              <input
-                type="text"
-                maxLength={20}
-                value={draft.name}
-                onChange={(e) =>
-                  setDraft((prev) => ({ ...prev, name: e.target.value }))
-                }
-                placeholder="Masukkan namamu..."
-                className="mt-1.5 w-full border-2 border-[#7252A5]/45 bg-white px-3 py-2.5 text-sm font-bold text-[#55505D] focus:border-[#7252A5] focus:outline-none"
-              />
+              <div className="mt-1.5 flex gap-2">
+                <input
+                  type="text"
+                  maxLength={20}
+                  value={draft.name}
+                  onChange={(e) =>
+                    setDraft((prev) => ({ ...prev, name: e.target.value }))
+                  }
+                  placeholder="Masukkan namamu..."
+                  className="w-full border-2 border-[#7252A5]/45 bg-white px-3 py-2.5 text-sm font-bold text-[#55505D] focus:border-[#7252A5] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDraft((prev) => ({
+                      ...prev,
+                      name: getRandomCharacterName(prev.gender, prev.name),
+                    }))
+                  }
+                  className="pixel-btn shrink-0 cursor-pointer bg-[#E8DDF3] px-3.5 py-2 text-xs font-extrabold text-[#7252A5] hover:bg-[#7252A5] hover:text-[#FFF5E8]"
+                  title="Acak nama dari 100 pilihan"
+                >
+                  🎲 Acak
+                </button>
+              </div>
             </div>
           </div>
 
