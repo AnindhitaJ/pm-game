@@ -70,6 +70,15 @@ export function startFullAssetPreload(): void {
     portraitUrls.push(`/assets/protagonist/female/${exp}.png`);
     portraitUrls.push(`/assets/protagonist/male/${exp}.png`);
   }
+  const extraProtagonistExps: CharacterExpression[] = [
+    'embarrassed',
+    'happy',
+    'sad',
+  ];
+  for (const exp of extraProtagonistExps) {
+    portraitUrls.push(`/assets/protagonist/female/${exp}.png`);
+    portraitUrls.push(`/assets/protagonist/male/${exp}.png`);
+  }
 
   // Tahap 1: Semua background duluan (prioritas utama)
   void Promise.all(bgUrls.map(preloadSingle)).then(() => {

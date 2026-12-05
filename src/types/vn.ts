@@ -1,6 +1,13 @@
 import type { DialogueEffect, NpcId } from './dialogue';
 
-export type CharacterExpression = 'neutral' | 'smile' | 'thinking' | 'surprised';
+export type CharacterExpression =
+  | 'neutral'
+  | 'smile'
+  | 'thinking'
+  | 'surprised'
+  | 'embarrassed'
+  | 'happy'
+  | 'sad';
 
 export type StarterDecorId = 'purple_lamp' | 'little_plant' | 'wall_art';
 
