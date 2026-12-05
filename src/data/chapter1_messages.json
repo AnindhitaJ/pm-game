@@ -264,6 +264,28 @@
       "unlockCondition": {
         "requiredFlags": ["chapter3_trial_done"]
       }
+    },
+    {
+      "id": "msg_olivia_ch5_welcome",
+      "threadId": "olivia_chen",
+      "senderName": "Olivia Chen",
+      "senderRole": "Head of Product",
+      "text": "Selamat memasuki Chapter 5: Legacy & Finale! Ini adalah babak akhir perjalananmu menuju peluncuran Kataloka Bisnis 2.0. Ayo kita wujudkan bersama!",
+      "timestamp": "08:50",
+      "unlockCondition": {
+        "requiredFlags": ["chapter4_townhall_done"]
+      }
+    },
+    {
+      "id": "msg_sarah_ch5_launch_ready",
+      "threadId": "kataloka_team",
+      "senderName": "Sarah Williams",
+      "senderRole": "CEO",
+      "text": "Kataloka Bisnis 2.0 resmi mengudara dengan mulus! Besok kita berkumpul untuk menutup babak bersejarah ini di Kataloka Digital.",
+      "timestamp": "16:45",
+      "unlockCondition": {
+        "requiredFlags": ["l48_completed"]
+      }
     }
   ],
   "dailySchedule": [

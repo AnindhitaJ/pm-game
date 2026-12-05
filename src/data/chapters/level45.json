@@ -1,0 +1,77 @@
+{
+  "id": "level45_code_freeze",
+  "level": 45,
+  "title": "Level 45: Code Freeze",
+  "defaultBackgroundId": "office/main-evening.png",
+  "startLineId": "l45_start",
+  "onCompleteFlag": "l45_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 45,
+    "title": "Level 45 Complete — Code Freeze",
+    "subtitle": "Code Freeze Kataloka Bisnis 2.0 terkunci dengan mulus dan penuh kebersamaan bersama seluruh tim inti!",
+    "xpReward": 390,
+    "coinsReward": 450,
+    "unlockedLevel": 46
+  },
+  "lines": {
+    "l45_start": {
+      "id": "l45_start",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "happy", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Branch rilis Kataloka Bisnis 2.0 resmi dikunci! Nol bug kritis tersisa, seluruh automated test hijau, dan performa di HP RAM 2 GB jauh lebih ngebut dari versi 1.0 dulu!",
+      "nextLineId": "l45_daniel_nina"
+    },
+    "l45_daniel_nina": {
+      "id": "l45_daniel_nina",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "happy", "slot": "left" },
+        { "characterId": "nina", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "daniel_carter",
+      "speakerName": "Daniel Carter",
+      "speakerRole": "Growth Lead",
+      "text": "Martabak hangat dan kopi susu sudah tiba di meja tengah! Sebelum kita pisah pulang malam ini, satu kata penutup dari sang Product Lead buat tim?",
+      "choices": [
+        {
+          "id": "l45_c_gratitude",
+          "label": "\"Terima kasih untuk kepercayaan kalian sejak hari pertamaku yang masih canggung. Apapun hasil peluncuran 2.0 nanti, kalian tim terbaik yang pernah kupimpin!\"",
+          "effects": {
+            "metrics": { "teamTrust": 12, "deliveryProgress": 10, "playerReputation": 10 },
+            "relationship": { "npcId": "kevin_park", "friendship": 10, "emotionalConnection": 6 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l45_end"
+        },
+        {
+          "id": "l45_c_ready",
+          "label": "\"Istirahat yang cukup malam ini, karena besok kita akan melihat ribuan UMKM menikmati karya terbaik kita bersama!\"",
+          "effects": {
+            "metrics": { "productQuality": 8, "teamTrust": 10, "deliveryProgress": 10, "companyPerformance": 8 },
+            "relationship": { "npcId": "daniel_carter", "friendship": 10, "emotionalConnection": 6 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l45_end"
+        }
+      ]
+    },
+    "l45_end": {
+      "id": "l45_end",
+      "backgroundId": "office/main-evening.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "happy", "slot": "left" },
+        { "characterId": "nina", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Gelak tawa dan obrolan hangat mengisi kantor Kataloka Digital hingga malam. Semua siap menyongsong peluncuran terbesar dalam sejarah perusahaan.",
+      "nextLineId": null
+    }
+  }
+}

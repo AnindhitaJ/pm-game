@@ -13,7 +13,7 @@ export function LevelCompleteModal() {
       <div className="pixel-panel animate-vn-bust w-full max-w-lg p-6 text-center">
         <span className="inline-block border-2 border-[#55505D] bg-[#7252A5] px-3 py-1 text-[11px] font-extrabold tracking-widest text-[#FFF5E8] uppercase">
           {modal.isChapterComplete
-            ? '★ Chapter 1 Complete! ★'
+            ? `★ Chapter ${Math.ceil(modal.levelCompleted / 10)} Complete! ★`
             : `Level ${String(modal.levelCompleted).padStart(2, '0')} Complete!`}
         </span>
 
@@ -58,7 +58,7 @@ export function LevelCompleteModal() {
           <div className="border-2 border-[#55505D]/30 bg-white p-2">
             <div className="font-mono text-sm font-black text-[#7252A5]">
               {modal.isChapterComplete
-                ? 'Ch. 1 ✓'
+                ? `Ch. ${Math.ceil(modal.levelCompleted / 10)} ✓`
                 : `Lv. ${String(modal.unlockedLevel).padStart(2, '0')}`}
             </div>
             <div className="text-[10px] font-bold text-[#55505D]/70">

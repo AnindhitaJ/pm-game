@@ -1,0 +1,63 @@
+{
+  "id": "level47_pitch_rehearsal",
+  "level": 47,
+  "title": "Level 47: Final Pitch Rehearsal",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l47_start",
+  "onCompleteFlag": "l47_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 47,
+    "title": "Level 47 Complete — Final Pitch Rehearsal",
+    "subtitle": "Gladi bersih presentasi peluncuran Kataloka Bisnis 2.0 bersama Sarah Williams berjalan sempurna!",
+    "xpReward": 420,
+    "coinsReward": 480,
+    "unlockedLevel": 48
+  },
+  "lines": {
+    "l47_start": {
+      "id": "l47_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "center" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Besok pagi panggung peluncuran Kataloka Bisnis 2.0 disiarkan langsung ke ratusan mitra distributor, investor Series A, dan komunitas UMKM. Mari kita latih kalimat pembuka pidatomu sekali lagi!",
+      "choices": [
+        {
+          "id": "l47_c_story",
+          "label": "\"Mulai dari kisah nyata Ibu Sari dan Pak Budi di Warung Arunika—tunjukkan bagaimana teknologi sederhana bisa menjaga nafkah keluarga kecil.\"",
+          "effects": {
+            "metrics": { "productQuality": 8, "stakeholderTrust": 12, "companyPerformance": 10, "playerReputation": 12 },
+            "relationship": { "npcId": "sarah_williams", "friendship": 14, "emotionalConnection": 6 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l47_end"
+        },
+        {
+          "id": "l47_c_metrics",
+          "label": "\"Buka dengan lonjakan retensi, efisiensi restok distributor, dan zero dark pattern sebagai standar baru ekosistem UMKM Indonesia.\"",
+          "effects": {
+            "metrics": { "stakeholderTrust": 12, "deliveryProgress": 10, "companyPerformance": 12, "playerReputation": 10 },
+            "relationship": { "npcId": "sarah_williams", "friendship": 12, "emotionalConnection": 5 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l47_end"
+        }
+      ]
+    },
+    "l47_end": {
+      "id": "l47_end",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "happy", "slot": "center" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Merinding mendengarnya! Kamu bukan lagi junior PM yang gugup di hari pertamamu dulu—kamu sudah siap meluncurkan Kataloka Bisnis 2.0 ke seluruh negeri.",
+      "nextLineId": null
+    }
+  }
+}

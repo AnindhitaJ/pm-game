@@ -281,6 +281,76 @@
       "objective": "Hadiri Town Hall Kataloka Digital untuk evaluasi kepemimpinan & penutup Chapter 4!",
       "hint": "Klik ▶ Lanjut di kantor untuk memulai Town Hall!",
       "completionCondition": { "requiredFlags": ["chapter4_townhall_done"] }
+    },
+    {
+      "level": 41,
+      "title": "The Torch Passed",
+      "objective": "Ambil alih komando perencanaan Kataloka Bisnis 2.0 bersama Olivia Chen & Sarah Williams.",
+      "hint": "Klik ▶ Lanjut di kantor untuk memulai Chapter 5.",
+      "completionCondition": { "requiredFlags": ["l41_completed"] }
+    },
+    {
+      "level": 42,
+      "title": "Series A Pressure",
+      "objective": "Seimbangkan ekspektasi pertumbuhan investor Series A dengan keberlanjutan UMKM.",
+      "hint": "Klik ▶ Lanjut di kantor untuk rapat strategis Series A.",
+      "completionCondition": { "requiredFlags": ["l42_completed"] }
+    },
+    {
+      "level": 43,
+      "title": "Ethical Crossroads",
+      "objective": "Ambil sikap terhadap usulan dark pattern langganan otomatis bersama Nina & Maya.",
+      "hint": "Klik ▶ Lanjut di kantor untuk diskusi etika produk.",
+      "completionCondition": { "requiredFlags": ["l43_completed"] }
+    },
+    {
+      "level": 44,
+      "title": "UMKM Summit",
+      "objective": "Dengarkan dampak langsung Kataloka Bisnis pada komunitas usaha kecil di Arunika UMKM Summit.",
+      "hint": "Klik ▶ Lanjut di kantor sebelum pukul 17:00.",
+      "completionCondition": { "requiredFlags": ["l44_completed"] }
+    },
+    {
+      "level": 45,
+      "title": "Code Freeze",
+      "objective": "Rayakan malam Code Freeze Kataloka Bisnis 2.0 bersama Kevin, Maya, Daniel, dan Nina.",
+      "hint": "Klik ▶ Lanjut di kantor untuk adegan Code Freeze.",
+      "completionCondition": { "requiredFlags": ["l45_completed"] }
+    },
+    {
+      "level": 46,
+      "title": "Under the Arunika Sky",
+      "objective": "Luangkan malam menjelang peluncuran di bawah langit Arunika bersama orang pilihanmu.",
+      "hint": "Klik ▶ Lanjut di kantor untuk adegan penutup rute personal.",
+      "completionCondition": { "requiredFlags": ["l46_completed"] }
+    },
+    {
+      "level": 47,
+      "title": "Final Pitch Rehearsal",
+      "objective": "Latih presentasi peluncuran Kataloka Bisnis 2.0 bersama Sarah Williams.",
+      "hint": "Klik ▶ Lanjut di kantor untuk gladi bersih presentasi.",
+      "completionCondition": { "requiredFlags": ["l47_completed"] }
+    },
+    {
+      "level": 48,
+      "title": "The Big Launch",
+      "objective": "Pantau peluncuran resmi Kataloka Bisnis 2.0 dan rayakan keberhasilan bersama seluruh tim!",
+      "hint": "Klik ▶ Lanjut di kantor untuk hari peluncuran 2.0.",
+      "completionCondition": { "requiredFlags": ["l48_completed"] }
+    },
+    {
+      "level": 49,
+      "title": "A Quiet Morning",
+      "objective": "Nikmati pagi refleksi yang tenang di Harmoni Residence sebelum menutup perjalanan.",
+      "hint": "Pulang ke apartemen atau klik ▶ Lanjut untuk momen refleksi pagi.",
+      "completionCondition": { "requiredFlags": ["l49_completed"] }
+    },
+    {
+      "level": 50,
+      "title": "Your Story as a PM",
+      "objective": "Tutup perjalanan 50 level di Kataloka Digital dan buka Ending & Career Report Card-mu!",
+      "hint": "Klik ▶ Lanjut di kantor untuk menuntaskan Product Days (50/50)!",
+      "completionCondition": { "requiredFlags": ["chapter5_finale_done"] }
     }
   ]
 }

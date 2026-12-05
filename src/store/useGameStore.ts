@@ -202,6 +202,16 @@ const evaluateChapter1Level = (
   if (storyFlags.l37_completed) highestLevel = Math.max(highestLevel, 38);
   if (storyFlags.l38_completed) highestLevel = Math.max(highestLevel, 39);
   if (storyFlags.l39_completed) highestLevel = Math.max(highestLevel, 40);
+  if (storyFlags.chapter4_townhall_done) highestLevel = Math.max(highestLevel, 41);
+  if (storyFlags.l41_completed) highestLevel = Math.max(highestLevel, 42);
+  if (storyFlags.l42_completed) highestLevel = Math.max(highestLevel, 43);
+  if (storyFlags.l43_completed) highestLevel = Math.max(highestLevel, 44);
+  if (storyFlags.l44_completed) highestLevel = Math.max(highestLevel, 45);
+  if (storyFlags.l45_completed) highestLevel = Math.max(highestLevel, 46);
+  if (storyFlags.l46_completed) highestLevel = Math.max(highestLevel, 47);
+  if (storyFlags.l47_completed) highestLevel = Math.max(highestLevel, 48);
+  if (storyFlags.l48_completed) highestLevel = Math.max(highestLevel, 49);
+  if (storyFlags.l49_completed) highestLevel = Math.max(highestLevel, 50);
 
   for (const lvl of chapter1Levels.levels) {
     if (lvl.level > highestLevel) {
@@ -213,12 +223,12 @@ const evaluateChapter1Level = (
       !cond.requiredFlags ||
       cond.requiredFlags.every((flag) => Boolean(storyFlags[flag]));
 
-    if (locationMet && flagsMet && lvl.level < 40) {
+    if (locationMet && flagsMet && lvl.level < 50) {
       highestLevel = Math.max(highestLevel, lvl.level + 1);
     }
   }
 
-  return Math.min(40, highestLevel);
+  return Math.min(50, highestLevel);
 };
 
 export function readSavedSnapshot(): SavedGameSnapshot | null {
@@ -364,6 +374,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   isSaveModalOpen: false,
   isWardrobeOpen: false,
   isGameMenuOpen: false,
+  isEndingModalOpen: false,
 
   startOpeningCinematic: () =>
     set({
@@ -647,7 +658,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         xp: state.xp + (alreadyDone ? 0 : summary.xpReward),
         coins: state.coins + (alreadyDone ? 0 : summary.coinsReward),
         currentLevel: Math.min(
-          40,
+          50,
           Math.max(state.currentLevel, summary.unlockedLevel)
         ),
         storyFlags: nextFlags,
@@ -664,7 +675,14 @@ export const useGameStore = create<GameState>((set, get) => ({
     }
   },
 
-  dismissLevelComplete: () => set({ levelCompleteModal: null }),
+  dismissLevelComplete: () =>
+    set((state) => {
+      const completed = state.levelCompleteModal?.levelCompleted;
+      return {
+        levelCompleteModal: null,
+        ...(completed === 50 ? { isEndingModalOpen: true } : {}),
+      };
+    }),
 
   setDay: (day: number) => set({ day }),
 
@@ -1020,6 +1038,82 @@ export const useGameStore = create<GameState>((set, get) => ({
   setWardrobeOpen: (open: boolean) => set({ isWardrobeOpen: open }),
 
   setGameMenuOpen: (open: boolean) => set({ isGameMenuOpen: open }),
+
+  setEndingModalOpen: (open: boolean) => set({ isEndingModalOpen: open }),
+
+  replayFromLevel: (targetLevel: number) => {
+    set((state) => {
+      const nextFlags: Record<string, StoryFlagValue> = { ...state.storyFlags };
+      const flagsByMinLevel: [number, string[]][] = [
+        [1, ['l1_looked_around', 'l1_unpacked_box', 'l1_completed', 'hr_onboarding_replied']],
+        [2, ['l2_completed', 'olivia_briefing_done', 'kevin_intro_done']],
+        [3, ['l3_completed', 'kc_problem_vs_solution']],
+        [4, ['l4_completed', 'case_1_done', 'case_1_done_high', 'case_1_done_mid', 'case_1_done_low']],
+        [5, ['l5_completed']],
+        [6, ['l6_intro_seen', 'l6_completed']],
+        [7, ['l7_completed']],
+        [8, ['l8_intro_seen', 'l8_completed', 'case_2_done', 'case_2_done_high', 'case_2_done_mid', 'case_2_done_low']],
+        [9, ['l9_completed', 'case_3_done', 'case_3_done_high', 'case_3_done_mid', 'case_3_done_low']],
+        [10, ['chapter1_demo_done']],
+        [11, ['l11_completed']],
+        [12, ['l12_completed', 'kc_scope_creep']],
+        [13, ['l13_completed']],
+        [14, ['l14_completed']],
+        [15, ['l15_completed', 'kc_vanity_vs_actionable']],
+        [16, ['l16_completed', 'closer_connection_partner']],
+        [17, ['l17_completed']],
+        [18, ['l18_intro_seen', 'l18_completed', 'l18_release_decision']],
+        [19, ['l19_completed']],
+        [20, ['chapter2_retro_done', 'kc_effective_retro']],
+        [21, ['l21_completed']],
+        [22, ['l22_completed', 'kc_competitor_trap']],
+        [23, ['l23_intro_seen', 'l23_completed', 'l23_ab_variant', 'l23_ab_split']],
+        [24, ['l24_completed', 'kc_tech_debt']],
+        [25, ['l25_completed']],
+        [26, ['l26_completed', 'romantic_tension_partner']],
+        [27, ['l27_intro_seen', 'l27_completed', 'l27_free_tier', 'l27_pro_price', 'kc_freemium_pricing']],
+        [28, ['l28_completed']],
+        [29, ['l29_completed']],
+        [30, ['chapter3_trial_done']],
+        [31, ['l31_completed']],
+        [32, ['l32_completed']],
+        [33, ['l33_completed', 'kc_team_burnout']],
+        [34, ['l34_intro_seen', 'l34_completed', 'l34_triage_optimal']],
+        [35, ['l35_completed', 'kc_blameless_postmortem']],
+        [36, ['l36_completed', 'heart_to_heart_status', 'partner_npc_id', 'close_ally_npc_id']],
+        [37, ['l37_completed']],
+        [38, ['l38_completed', 'kc_strategic_pivot']],
+        [39, ['l39_completed']],
+        [40, ['chapter4_townhall_done']],
+        [41, ['l41_completed']],
+        [42, ['l42_completed']],
+        [43, ['l43_completed', 'rejected_dark_pattern']],
+        [44, ['l44_completed']],
+        [45, ['l45_completed']],
+        [46, ['l46_completed', 'finale_route_npc']],
+        [47, ['l47_completed']],
+        [48, ['l48_completed']],
+        [49, ['l49_completed']],
+        [50, ['chapter5_finale_done']],
+      ];
+      for (const [lvl, keys] of flagsByMinLevel) {
+        if (lvl >= targetLevel) {
+          for (const k of keys) delete nextFlags[k];
+        }
+      }
+      return {
+        currentLevel: targetLevel,
+        time: '09:00',
+        location: targetLevel === 1 ? 'harmoni_residence' : 'business_district',
+        storyFlags: nextFlags,
+        isEndingModalOpen: false,
+        levelCompleteModal: null,
+        activeScriptId: null,
+      };
+    });
+    const savedAt = writeSnapshot(get());
+    if (savedAt) set({ lastSavedAt: savedAt });
+  },
 
   saveToStorage: () => {
     const savedAt = writeSnapshot(get());

@@ -6,6 +6,7 @@ import { DialogueBox } from './components/DialogueBox';
 import { HudOverlay } from './components/HudOverlay';
 import { LevelCompleteModal } from './components/LevelCompleteModal';
 import { GameMenuModal } from './components/menus/GameMenuModal';
+import { EndingModal } from './components/menus/EndingModal';
 import { SaveLoadModal } from './components/SaveLoadModal';
 import { SleepConfirmModal } from './components/SleepConfirmModal';
 import { SmartphoneModal } from './components/SmartphoneModal';
@@ -29,6 +30,7 @@ export function App() {
       <ApartmentPersonalizeModal />
       <GameMenuModal />
       <LevelCompleteModal />
+      <EndingModal />
       <CharacterCreationModal />
     </main>
   );

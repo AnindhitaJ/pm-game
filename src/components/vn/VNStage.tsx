@@ -41,6 +41,7 @@ export function VNStage() {
   const setWardrobeOpen = useGameStore((s) => s.setWardrobeOpen);
   const setCareerDashboardOpen = useGameStore((s) => s.setCareerDashboardOpen);
   const setSleepModalOpen = useGameStore((s) => s.setSleepModalOpen);
+  const setEndingModalOpen = useGameStore((s) => s.setEndingModalOpen);
 
   const backgroundOverride = useVNStageStore((s) => s.backgroundOverride);
   const actors = useVNStageStore((s) => s.actors);
@@ -165,7 +166,7 @@ export function VNStage() {
     currentLevel >= 10 && !storyFlags.chapter1_demo_done;
   const currentHour = Number(time.split(':')[0] ?? '9');
   const isLateNight = currentHour >= 21;
-  const isChapter1Complete = Boolean(storyFlags.chapter4_townhall_done);
+  const isChapter1Complete = Boolean(storyFlags.chapter5_finale_done);
   const canHangoutNow =
     Boolean(storyFlags.l2_completed) && isHangoutTimeAllowed(time);
   const isLunchHangout = currentHour >= 12 && currentHour < 14;
@@ -1113,6 +1114,115 @@ export function VNStage() {
                             playVNScript('level40_town_hall');
                           })
                         ),
+                    };
+                  } else if (!storyFlags.l41_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 41 — The Torch Passed (Ch. 5)',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'perencanaan Kataloka 2.0', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level41_torch_passed');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l42_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 42 — Series A Pressure',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'rapat Series A', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level42_series_a');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l43_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 43 — Ethical Crossroads',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'diskusi etika produk', () =>
+                            playVNScript('level43_ethical_crossroads')
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.l44_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 44 — UMKM Summit',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'Arunika UMKM Summit', () =>
+                            playVNScript('level44_umkm_summit')
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.l45_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 45 — Code Freeze',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          playVNScript('level45_code_freeze')
+                        ),
+                    };
+                  } else if (!storyFlags.l46_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 46 — Under the Arunika Sky',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          playVNScript(
+                            playerProfile.gender === 'Male'
+                              ? 'level46_arunika_sky_male'
+                              : 'level46_arunika_sky_female'
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.l47_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 47 — Final Pitch Rehearsal',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'gladi bersih peluncuran 2.0', () => {
+                            setLocation('meeting_room');
+                            playVNScript('level47_pitch_rehearsal');
+                          })
+                        ),
+                    };
+                  } else if (!storyFlags.l48_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 48 — The Big Launch',
+                      onClick: () =>
+                        guardUnreadChat(() =>
+                          guardDaytimeScene(17, 'peluncuran Kataloka Bisnis 2.0', () =>
+                            playVNScript('level48_big_launch')
+                          )
+                        ),
+                    };
+                  } else if (!storyFlags.l49_completed) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 49 — A Quiet Morning',
+                      onClick: () =>
+                        guardUnreadChat(() => {
+                          setLocation('harmoni_residence');
+                          playVNScript('level49_quiet_morning');
+                        }),
+                    };
+                  } else if (!storyFlags.chapter5_finale_done) {
+                    primaryAction = {
+                      label: '▶ Lanjut: Level 50 — Your Story as a PM (Grand Finale!)',
+                      onClick: () =>
+                        guardUnreadChat(() => {
+                          setLocation('meeting_room');
+                          playVNScript('level50_your_story');
+                        }),
+                    };
+                  } else {
+                    primaryAction = {
+                      label: '🏆 Lihat Ending & Career Report Card',
+                      onClick: () => {
+                        soundManager.playSfx('click');
+                        setEndingModalOpen(true);
+                      },
                     };
                   }
 

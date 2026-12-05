@@ -88,6 +88,7 @@ export interface GameState {
   isSaveModalOpen: boolean;
   isWardrobeOpen: boolean;
   isGameMenuOpen: boolean;
+  isEndingModalOpen: boolean;
   // Actions
   startOpeningCinematic: () => void;
   finishOpeningCinematic: (mindset: string) => void;
@@ -127,6 +128,8 @@ export interface GameState {
   setSaveModalOpen: (open: boolean) => void;
   setWardrobeOpen: (open: boolean) => void;
   setGameMenuOpen: (open: boolean) => void;
+  setEndingModalOpen: (open: boolean) => void;
+  replayFromLevel: (targetLevel: number) => void;
   saveToStorage: () => boolean;
   loadFromStorage: () => boolean;
   resetGame: () => void;

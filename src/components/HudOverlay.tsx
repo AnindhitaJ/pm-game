@@ -41,6 +41,7 @@ export function HudOverlay() {
   const setSmartphoneOpen = useGameStore((state) => state.setSmartphoneOpen);
   const setSaveModalOpen = useGameStore((state) => state.setSaveModalOpen);
   const setGameMenuOpen = useGameStore((state) => state.setGameMenuOpen);
+  const setEndingModalOpen = useGameStore((state) => state.setEndingModalOpen);
 
   useEffect(() => {
     const handleShortcut = (e: KeyboardEvent) => {
@@ -87,7 +88,7 @@ export function HudOverlay() {
     chapter1Levels.levels[0];
   const currentChapter = Math.ceil(currentLevel / 10);
   const isAllAvailableChaptersComplete = Boolean(
-    storyFlags.chapter4_townhall_done
+    storyFlags.chapter5_finale_done
   );
 
   return (
@@ -123,18 +124,27 @@ export function HudOverlay() {
             <div className="flex items-center justify-between gap-2">
               <span className="text-[10px] font-black tracking-wide text-[#7252A5] uppercase">
                 {isAllAvailableChaptersComplete
-                  ? '★ Chapter 4 Complete!'
+                  ? '★ Game Complete · 50/50 (100%) ★'
                   : `Ch. ${currentChapter} · Objective Lv. ${String(currentLevelDef.level).padStart(2, '0')}`}
               </span>
               <span className="bg-[#E8DDF3] px-1.5 py-0.5 text-[10px] font-extrabold text-[#7252A5]">
-                {currentLevelDef.title}
+                {isAllAvailableChaptersComplete ? '100%' : currentLevelDef.title}
               </span>
             </div>
             <p className="mt-1 text-xs font-bold leading-snug text-[#55505D]">
               {isAllAvailableChaptersComplete
-                ? 'Selamat! Kamu telah menuntaskan Chapter 4 (Crisis Commander).'
+                ? 'Selamat! Kamu telah menuntaskan seluruh 50 level Product Days!'
                 : currentLevelDef.objective}
             </p>
+            {isAllAvailableChaptersComplete && (
+              <button
+                type="button"
+                onClick={() => setEndingModalOpen(true)}
+                className="pixel-btn mt-2 cursor-pointer bg-[#7252A5] px-2.5 py-1 text-[11px] font-extrabold text-[#FFF5E8] hover:bg-[#5D4189]"
+              >
+                🏆 Buka Ending &amp; Report Card
+              </button>
+            )}
             {!isAllAvailableChaptersComplete && (
               <p className="mt-1 border-t border-[#E8DDF3] pt-1 text-[11px] font-semibold text-[#7252A5]">
                 💡 {currentLevelDef.hint}

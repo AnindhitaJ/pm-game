@@ -38,6 +38,16 @@ import rawLevel37 from './level37.json';
 import rawLevel38 from './level38.json';
 import rawLevel39 from './level39.json';
 import rawLevel40 from './level40.json';
+import rawLevel41 from './level41.json';
+import rawLevel42 from './level42.json';
+import rawLevel43 from './level43.json';
+import rawLevel44 from './level44.json';
+import rawLevel45 from './level45.json';
+import rawLevel46 from './level46.json';
+import rawLevel47 from './level47.json';
+import rawLevel48 from './level48.json';
+import rawLevel49 from './level49.json';
+import rawLevel50 from './level50.json';
 import type { VNScriptScene } from '../../types/vn';
 
 interface Level01Bundle {
@@ -57,6 +67,7 @@ const level01 = rawLevel01 as unknown as Level01Bundle;
 const level16 = rawLevel16 as unknown as GenderedRouteBundle;
 const level26 = rawLevel26 as unknown as GenderedRouteBundle;
 const level36 = rawLevel36 as unknown as GenderedRouteBundle;
+const level46 = rawLevel46 as unknown as GenderedRouteBundle;
 
 export const VN_SCRIPTS: Record<string, VNScriptScene> = {
   opening_cinematic: level01.openingCinematic,
@@ -106,4 +117,15 @@ export const VN_SCRIPTS: Record<string, VNScriptScene> = {
   level38_strategic_pivot: rawLevel38 as VNScriptScene,
   level39_mentors_secret: rawLevel39 as VNScriptScene,
   level40_town_hall: rawLevel40 as VNScriptScene,
+  level41_torch_passed: rawLevel41 as VNScriptScene,
+  level42_series_a: rawLevel42 as VNScriptScene,
+  level43_ethical_crossroads: rawLevel43 as VNScriptScene,
+  level44_umkm_summit: rawLevel44 as VNScriptScene,
+  level45_code_freeze: rawLevel45 as VNScriptScene,
+  level46_arunika_sky_female: level46.femaleRoute,
+  level46_arunika_sky_male: level46.maleRoute,
+  level47_pitch_rehearsal: rawLevel47 as VNScriptScene,
+  level48_big_launch: rawLevel48 as VNScriptScene,
+  level49_quiet_morning: rawLevel49 as VNScriptScene,
+  level50_your_story: rawLevel50 as VNScriptScene,
 };

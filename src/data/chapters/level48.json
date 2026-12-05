@@ -1,0 +1,66 @@
+{
+  "id": "level48_big_launch",
+  "level": 48,
+  "title": "Level 48: The Big Launch",
+  "defaultBackgroundId": "office/main-day.png",
+  "startLineId": "l48_start",
+  "onCompleteFlag": "l48_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 48,
+    "title": "Level 48 Complete — The Big Launch",
+    "subtitle": "Kataloka Bisnis 2.0 resmi mengudara! Ribuan UMKM baru bergabung di hari pertama peluncuran dengan stabilitas 99,9%.",
+    "xpReward": 450,
+    "coinsReward": 500,
+    "unlockedLevel": 49
+  },
+  "lines": {
+    "l48_start": {
+      "id": "l48_start",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "kevin_park", "expression": "happy", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "kevin_park",
+      "speakerName": "Kevin Park",
+      "speakerRole": "Tech Lead",
+      "text": "Kataloka Bisnis 2.0 LIVE di seluruh platform! Server Nusantara Grosir dan kasir offline sinkron tanpa satu pun error di jam sibuk pagi ini!",
+      "nextLineId": "l48_celebrate"
+    },
+    "l48_celebrate": {
+      "id": "l48_celebrate",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "daniel_carter", "expression": "happy", "slot": "left" },
+        { "characterId": "nina", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "daniel_carter",
+      "speakerName": "Daniel Carter",
+      "speakerRole": "Growth Lead",
+      "text": "Pendanaan Series A resmi ditandatangani pagi ini, dan lebih dari 12.000 warung aktif memakai versi 2.0 dalam 4 jam pertama! Ini momen bersejarah bagi Kataloka Digital!",
+      "choices": [
+        {
+          "id": "l48_c_toast",
+          "label": "\"Untuk semua malam lembur, debat sehat, dan keberanian kita menjaga integritas produk—selamat untuk Kataloka Digital!\"",
+          "effects": {
+            "metrics": { "productQuality": 10, "teamTrust": 12, "stakeholderTrust": 10, "deliveryProgress": 12, "companyPerformance": 12, "playerReputation": 12 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l48_end"
+        }
+      ]
+    },
+    "l48_end": {
+      "id": "l48_end",
+      "backgroundId": "office/main-day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Sorak sorai dan konfeti kecil mewarnai seluruh kantor Kataloka Digital. Malam ini, pulanglah ke apartemenmu dan nikmati pagi terakhir perjalanan Chapter 5.",
+      "nextLineId": null
+    }
+  }
+}

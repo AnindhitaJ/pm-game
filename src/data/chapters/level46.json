@@ -1,0 +1,218 @@
+{
+  "femaleRoute": {
+    "id": "level46_arunika_sky_female",
+    "level": 46,
+    "title": "Level 46: Under the Arunika Sky",
+    "defaultBackgroundId": "city/street-night.png",
+    "startLineId": "l46f_start",
+    "onCompleteFlag": "l46_completed",
+    "levelCompleteReward": {
+      "levelCompleted": 46,
+      "title": "Level 46 Complete — Under the Arunika Sky",
+      "subtitle": "Di bawah langit malam Kota Arunika, kisah personalmu menemukan akhir yang hangat dan pasti.",
+      "xpReward": 400,
+      "coinsReward": 460,
+      "unlockedLevel": 47
+    },
+    "lines": {
+      "l46f_start": {
+        "id": "l46f_start",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "kevin_park", "expression": "happy", "slot": "left" },
+          { "characterId": "daniel_carter", "expression": "happy", "slot": "right" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Malam sebelum peluncuran besar Kataloka Bisnis 2.0, langit Kota Arunika cerah bertabur bintang. Di jembatan kecil dekat Kafe Arunika, kamu berhenti sejenak bersama orang yang paling berarti dalam perjalananmu.",
+        "choices": [
+          {
+            "id": "l46f_c_kevin",
+            "label": "Genggam tangan Kevin Park & berjanji melangkah bersama setelah semua kesibukan rilis ini",
+            "effects": {
+              "relationship": { "npcId": "kevin_park", "friendship": 20, "emotionalConnection": 20 },
+              "storyFlags": { "partner_npc_id": "kevin_park", "finale_route_npc": "kevin_park", "heart_to_heart_status": "Partner" },
+              "advanceTime": 60
+            },
+            "nextLineId": "l46f_kevin"
+          },
+          {
+            "id": "l46f_c_daniel",
+            "label": "Sambut senyum Daniel Carter & rayakan masa depan kalian berdua di Kota Arunika",
+            "effects": {
+              "relationship": { "npcId": "daniel_carter", "friendship": 20, "emotionalConnection": 20 },
+              "storyFlags": { "partner_npc_id": "daniel_carter", "finale_route_npc": "daniel_carter", "heart_to_heart_status": "Partner" },
+              "advanceTime": 60
+            },
+            "nextLineId": "l46f_daniel"
+          },
+          {
+            "id": "l46f_c_solo",
+            "label": "Nikmati hembusan angin malam Arunika sambil merayakan persahabatan erat dengan seluruh tim",
+            "effects": {
+              "metrics": { "teamTrust": 8, "playerReputation": 8 },
+              "storyFlags": { "finale_route_npc": "solo_ally", "heart_to_heart_status": "Close Ally" },
+              "advanceTime": 60
+            },
+            "nextLineId": "l46f_solo"
+          }
+        ]
+      },
+      "l46f_kevin": {
+        "id": "l46f_kevin",
+        "backgroundId": "restaurant/cafe-night.png",
+        "actors": [
+          { "characterId": "kevin_park", "expression": "embarrassed", "slot": "center" }
+        ],
+        "activeSpeakerId": "kevin_park",
+        "speakerName": "Kevin Park",
+        "speakerRole": "Tech Lead",
+        "text": "Dulu aku mengira hidupku cuma soal baris kode dan server yang stabil. Tapi bersamamu, aku belajar bahwa rumah terbaik adalah berjalan pulang di samping orang yang tepat. Terima kasih sudah memilihku.",
+        "nextLineId": null
+      },
+      "l46f_daniel": {
+        "id": "l46f_daniel",
+        "backgroundId": "restaurant/cafe-night.png",
+        "actors": [
+          { "characterId": "daniel_carter", "expression": "happy", "slot": "center" }
+        ],
+        "activeSpeakerId": "daniel_carter",
+        "speakerName": "Daniel Carter",
+        "speakerRole": "Growth Lead",
+        "text": "Dari debat soal promo flash sale sampai berdiri di bawah langit Arunika malam ini—perjalanan kita seru banget! Apapun petualangan selanjutnya, aku selalu di tim kamu.",
+        "nextLineId": null
+      },
+      "l46f_solo": {
+        "id": "l46f_solo",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "kevin_park", "expression": "happy", "slot": "left" },
+          { "characterId": "daniel_carter", "expression": "happy", "slot": "right" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Di bawah langit malam Arunika, kamu tersenyum mantap. Persahabatan tulus dan mimpi besar di depan mata sudah lebih dari cukup untuk mengawali hari esok.",
+        "nextLineId": null
+      }
+    }
+  },
+  "maleRoute": {
+    "id": "level46_arunika_sky_male",
+    "level": 46,
+    "title": "Level 46: Under the Arunika Sky",
+    "defaultBackgroundId": "city/street-night.png",
+    "startLineId": "l46m_start",
+    "onCompleteFlag": "l46_completed",
+    "levelCompleteReward": {
+      "levelCompleted": 46,
+      "title": "Level 46 Complete — Under the Arunika Sky",
+      "subtitle": "Di bawah langit malam Kota Arunika, kisah personalmu menemukan akhir yang hangat dan pasti.",
+      "xpReward": 400,
+      "coinsReward": 460,
+      "unlockedLevel": 47
+    },
+    "lines": {
+      "l46m_start": {
+        "id": "l46m_start",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "maya_putri", "expression": "happy", "slot": "left" },
+          { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Malam sebelum peluncuran besar Kataloka Bisnis 2.0, langit Kota Arunika cerah bertabur bintang. Di sudut tenang dekat Kafe Arunika, kamu meluangkan waktu untuk mengunci janji masa depan.",
+        "choices": [
+          {
+            "id": "l46m_c_maya",
+            "label": "Gandeng tangan Maya Putri & berjanji terus melukis cerita bersama di Arunika",
+            "effects": {
+              "relationship": { "npcId": "maya_putri", "friendship": 20, "emotionalConnection": 20 },
+              "storyFlags": { "partner_npc_id": "maya_putri", "finale_route_npc": "maya_putri", "heart_to_heart_status": "Partner" },
+              "advanceTime": 60
+            },
+            "nextLineId": "l46m_maya"
+          },
+          {
+            "id": "l46m_c_olivia",
+            "label": "Beri janji setia kepada Olivia Chen menjelang kepindahannya ke Singapura",
+            "effects": {
+              "relationship": { "npcId": "olivia_chen", "friendship": 20, "emotionalConnection": 20 },
+              "storyFlags": { "partner_npc_id": "olivia_chen", "finale_route_npc": "olivia_chen", "heart_to_heart_status": "Partner" },
+              "advanceTime": 60
+            },
+            "nextLineId": "l46m_olivia"
+          },
+          {
+            "id": "l46m_c_nina",
+            "label": "Berjalan beriringan bersama Nina di bawah lampu malam Kota Arunika",
+            "effects": {
+              "relationship": { "npcId": "nina", "friendship": 20, "emotionalConnection": 20 },
+              "storyFlags": { "partner_npc_id": "nina", "finale_route_npc": "nina", "heart_to_heart_status": "Partner" },
+              "advanceTime": 60
+            },
+            "nextLineId": "l46m_nina"
+          },
+          {
+            "id": "l46m_c_solo",
+            "label": "Nikmati malam tenang Arunika sambil merayakan persahabatan erat dengan seluruh tim",
+            "effects": {
+              "metrics": { "teamTrust": 8, "playerReputation": 8 },
+              "storyFlags": { "finale_route_npc": "solo_ally", "heart_to_heart_status": "Close Ally" },
+              "advanceTime": 60
+            },
+            "nextLineId": "l46m_solo"
+          }
+        ]
+      },
+      "l46m_maya": {
+        "id": "l46m_maya",
+        "backgroundId": "restaurant/cafe-night.png",
+        "actors": [
+          { "characterId": "maya_putri", "expression": "embarrassed", "slot": "center" }
+        ],
+        "activeSpeakerId": "maya_putri",
+        "speakerName": "Maya Putri",
+        "speakerRole": "Product Designer",
+        "text": "Aku sampai masih ingat hari pertama kamu bingung merapikan kartu ide di ruang kerja. Sekarang bukan cuma produk kita yang tumbuh, tapi kita juga. Terima kasih sudah selalu ada di sisiku!",
+        "nextLineId": null
+      },
+      "l46m_olivia": {
+        "id": "l46m_olivia",
+        "backgroundId": "restaurant/cafe-night.png",
+        "actors": [
+          { "characterId": "olivia_chen", "expression": "happy", "slot": "center" }
+        ],
+        "activeSpeakerId": "olivia_chen",
+        "speakerName": "Olivia Chen",
+        "speakerRole": "Head of Product",
+        "text": "Singapura cuma seberang lautan, dan aku tahu kita akan sering bertemu lagi. Terima kasih sudah membuatku percaya bahwa jarak tidak akan mengubah apa yang kita bangun bersama.",
+        "nextLineId": null
+      },
+      "l46m_nina": {
+        "id": "l46m_nina",
+        "backgroundId": "restaurant/cafe-night.png",
+        "actors": [
+          { "characterId": "nina", "expression": "embarrassed", "slot": "center" }
+        ],
+        "activeSpeakerId": "nina",
+        "speakerName": "Nina",
+        "speakerRole": "Customer Success Lead",
+        "text": "Di antara ribuan pesan pengguna yang masuk setiap hari, pesan darimu selalu yang paling kutunggu. Ayo kita jalani babak berikutnya bersama-sama!",
+        "nextLineId": null
+      },
+      "l46m_solo": {
+        "id": "l46m_solo",
+        "backgroundId": "city/street-night.png",
+        "actors": [
+          { "characterId": "maya_putri", "expression": "happy", "slot": "left" },
+          { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+        ],
+        "activeSpeakerId": "narrator",
+        "speakerName": "Narator",
+        "text": "Di bawah langit malam Arunika, kamu tersenyum mantap. Persahabatan tulus dan mimpi besar di depan mata sudah lebih dari cukup untuk mengawali hari esok.",
+        "nextLineId": null
+      }
+    }
+  }
+}

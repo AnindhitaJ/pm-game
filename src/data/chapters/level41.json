@@ -1,0 +1,78 @@
+{
+  "id": "level41_torch_passed",
+  "level": 41,
+  "title": "Level 41: The Torch Passed — Chapter 5",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l41_start",
+  "onCompleteFlag": "l41_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 41,
+    "title": "Level 41 Complete — The Torch Passed",
+    "subtitle": "Babak puncak dimulai! Kamu resmi mengambil alih komando perencanaan Kataloka Bisnis 2.0.",
+    "xpReward": 350,
+    "coinsReward": 400,
+    "unlockedLevel": 42
+  },
+  "lines": {
+    "l41_start": {
+      "id": "l41_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "smile", "slot": "left" },
+        { "characterId": "sarah_williams", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Selamat datang di Chapter 5, Product Lead! Minggu depan aku berangkat ke Singapura. Hari ini kita meletakkan fondasi visi untuk Kataloka Bisnis 2.0 yang akan kamu pimpin penuh.",
+      "nextLineId": "l41_sarah"
+    },
+    "l41_sarah": {
+      "id": "l41_sarah",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "neutral", "slot": "left" },
+        { "characterId": "sarah_williams", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Kataloka Bisnis 2.0 harus membawa dampak yang lebih dalam bagi UMKM Indonesia. Fokus strategis apa yang ingin kamu jadikan pilar utama versi 2.0?",
+      "choices": [
+        {
+          "id": "l41_c_ecosystem",
+          "label": "\"Integrasi Kasir, Stok, dan Restok Otomatis ke Distributor—menghemat waktu belanja pemilik warung hingga 5 jam setiap minggu.\"",
+          "effects": {
+            "metrics": { "productQuality": 8, "stakeholderTrust": 10, "companyPerformance": 10, "playerReputation": 9 },
+            "relationship": { "npcId": "sarah_williams", "friendship": 12, "emotionalConnection": 6 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l41_end"
+        },
+        {
+          "id": "l41_c_empower_team",
+          "label": "\"Arsitektur modular yang ringan untuk HP spesifikasi rendah sekaligus memberdayakan tiga squad produk agar bisa merilis lebih mandiri.\"",
+          "effects": {
+            "metrics": { "productQuality": 10, "teamTrust": 10, "deliveryProgress": 9, "playerReputation": 9 },
+            "relationship": { "npcId": "olivia_chen", "friendship": 12, "emotionalConnection": 6 },
+            "advanceTime": 45
+          },
+          "nextLineId": "l41_end"
+        }
+      ]
+    },
+    "l41_end": {
+      "id": "l41_end",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "left" },
+        { "characterId": "sarah_williams", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Visi yang matang! Aku pergi dengan tenang karena tahu produk dan tim Kataloka Digital berada di tangan yang sangat tepat.",
+      "nextLineId": null
+    }
+  }
+}

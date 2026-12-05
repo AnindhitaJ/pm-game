@@ -1,0 +1,46 @@
+{
+  "id": "level49_quiet_morning",
+  "level": 49,
+  "title": "Level 49: A Quiet Morning",
+  "defaultBackgroundId": "apartment/main-day.png",
+  "startLineId": "l49_start",
+  "onCompleteFlag": "l49_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 49,
+    "title": "Level 49 Complete — A Quiet Morning",
+    "subtitle": "Pagi yang damai di Harmoni Residence menjadi jeda refleksi indah sebelum babak penutup Product Days.",
+    "xpReward": 450,
+    "coinsReward": 500,
+    "unlockedLevel": 50
+  },
+  "lines": {
+    "l49_start": {
+      "id": "l49_start",
+      "backgroundId": "apartment/main-day.png",
+      "actors": [],
+      "activeSpeakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Cahaya pagi masuk lewat jendela besar Harmoni Residence, menyinari kamar studio yang kini terasa begitu hidup dan penuh kenangan. Dari kardus pindahan di hari pertama, kini semuanya telah menemukan tempatnya.",
+      "nextLineId": "l49_reflect"
+    },
+    "l49_reflect": {
+      "id": "l49_reflect",
+      "backgroundId": "apartment/main-day.png",
+      "actors": [],
+      "activeSpeakerId": "protagonist",
+      "speakerName": "Monolog Internal",
+      "text": "Menatap secangkir kopi hangat di meja kerja, kamu teringat semua langkah kecil yang membawamu ke titik ini—briefing pertama dengan Olivia, makan siang di Warung Arunika, krisis server, sampai peluncuran 2.0.",
+      "choices": [
+        {
+          "id": "l49_c_grateful",
+          "label": "\"Setiap keputusan kecil ternyata membentuk siapa diriku hari ini. Ayo berangkat ke kantor untuk penutup perjalanan ini.\"",
+          "effects": {
+            "metrics": { "playerReputation": 8 },
+            "advanceTime": 30
+          },
+          "nextLineId": null
+        }
+      ]
+    }
+  }
+}

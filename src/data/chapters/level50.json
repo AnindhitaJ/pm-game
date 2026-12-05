@@ -1,0 +1,47 @@
+{
+  "id": "level50_your_story",
+  "level": 50,
+  "title": "Level 50: Your Story as a PM — Grand Finale",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l50_start",
+  "onCompleteFlag": "chapter5_finale_done",
+  "levelCompleteReward": {
+    "levelCompleted": 50,
+    "title": "Chapter 5 Complete — Your Story as a PM",
+    "subtitle": "Selamat! Kamu telah menuntaskan seluruh 50 level Product Days di Kataloka Digital dan mengukir warisanmu sendiri!",
+    "achievementTitle": "Product Visionary",
+    "achievementDesc": "Menuntaskan seluruh perjalanan 50 level dari Junior PM hingga Product Lead Kataloka Bisnis 2.0.",
+    "xpReward": 1500,
+    "coinsReward": 2000,
+    "unlockedLevel": 50,
+    "isChapterComplete": true
+  },
+  "lines": {
+    "l50_start": {
+      "id": "l50_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Dari seorang PM baru yang turun ke warung pinggiran Kota Arunika hingga memimpin peluncuran Kataloka Bisnis 2.0—perjalananmu adalah kisah terbaik Kataloka Digital.",
+      "nextLineId": "l50_olivia"
+    },
+    "l50_olivia": {
+      "id": "l50_olivia",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
+        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "olivia_chen",
+      "speakerName": "Olivia Chen",
+      "speakerRole": "Head of Product",
+      "text": "Sebentar lagi seluruh laporan karir, metrik, dan epilog pribadimu akan terbuka. Terima kasih sudah memimpin dengan hati, data, dan keberanian. Ini adalah ceritamu sebagai seorang Product Manager!",
+      "nextLineId": null
+    }
+  }
+}

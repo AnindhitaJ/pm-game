@@ -1,0 +1,91 @@
+{
+  "id": "level42_series_a",
+  "level": 42,
+  "title": "Level 42: Series A Pressure",
+  "defaultBackgroundId": "meeting-room/day.png",
+  "startLineId": "l42_start",
+  "onCompleteFlag": "l42_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 42,
+    "title": "Level 42 Complete — Series A Pressure",
+    "subtitle": "Kamu berhasil menavigasi tekanan target investor Series A tanpa mengorbankan kesehatan produk UMKM!",
+    "xpReward": 360,
+    "coinsReward": 420,
+    "unlockedLevel": 43
+  },
+  "lines": {
+    "l42_start": {
+      "id": "l42_start",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "thinking", "slot": "left" },
+        { "characterId": "daniel_carter", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Negosiasi pendanaan Series A memasuki tahap akhir! Investor utama meminta bukti kenaikan pendapatan bulanan sebesar 40 persen sebelum penandatanganan. Daniel mengusulkan percepatan monetisasi, tapi kita harus hati-hati.",
+      "nextLineId": "l42_choice"
+    },
+    "l42_choice": {
+      "id": "l42_choice",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "thinking", "slot": "left" },
+        { "characterId": "daniel_carter", "expression": "thinking", "slot": "right" }
+      ],
+      "activeSpeakerId": "daniel_carter",
+      "speakerName": "Daniel Carter",
+      "speakerRole": "Growth Lead",
+      "text": "Sebagai Product Lead, bagaimana kita menjawab target agresif investor ini?",
+      "choices": [
+        {
+          "id": "l42_c_value_monetize",
+          "label": "\"Tawarkan paket Kataloka Pro Tahunan dengan fitur pencatatan pajak dan restok prioritas bagi toko grosir—pendapatan naik dari nilai nyata, bukan paksaan.\"",
+          "effects": {
+            "metrics": { "productQuality": 8, "stakeholderTrust": 10, "companyPerformance": 10, "playerReputation": 10 },
+            "relationship": { "npcId": "sarah_williams", "friendship": 12, "emotionalConnection": 5 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l42_end_smart"
+        },
+        {
+          "id": "l42_c_aggressive",
+          "label": "\"Kita naikkan harga paket Pro secara mendadak dan batasi fitur ekspor gratis untuk mengejar angka laporan 40 persen bulan ini.\"",
+          "effects": {
+            "metrics": { "productQuality": -6, "teamTrust": -4, "stakeholderTrust": 4, "companyPerformance": 6 },
+            "relationship": { "npcId": "daniel_carter", "friendship": 6, "emotionalConnection": 2 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l42_end_risk"
+        }
+      ]
+    },
+    "l42_end_smart": {
+      "id": "l42_end_smart",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
+        { "characterId": "daniel_carter", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Pendekatan yang sangat elegan! Investor justru lebih percaya pada pertumbuhan pendapatan yang sehat dan berkelanjutan seperti ini.",
+      "nextLineId": null
+    },
+    "l42_end_risk": {
+      "id": "l42_end_risk",
+      "backgroundId": "meeting-room/day.png",
+      "actors": [
+        { "characterId": "sarah_williams", "expression": "sad", "slot": "left" },
+        { "characterId": "daniel_carter", "expression": "neutral", "slot": "right" }
+      ],
+      "activeSpeakerId": "sarah_williams",
+      "speakerName": "Sarah Williams",
+      "speakerRole": "CEO",
+      "text": "Angka jangka pendeknya mungkin terbantu, tapi waspadai gelombang protes dari pemilik warung setia kita minggu depan.",
+      "nextLineId": null
+    }
+  }
+}

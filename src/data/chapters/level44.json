@@ -1,0 +1,77 @@
+{
+  "id": "level44_umkm_summit",
+  "level": 44,
+  "title": "Level 44: UMKM Summit",
+  "defaultBackgroundId": "restaurant/cafe-day.png",
+  "startLineId": "l44_start",
+  "onCompleteFlag": "l44_completed",
+  "levelCompleteReward": {
+    "levelCompleted": 44,
+    "title": "Level 44 Complete — UMKM Summit",
+    "subtitle": "Mendengar langsung cerita sukses pemilik warung di Arunika menegaskan makna nyata dari setiap fitur yang kamu bangun.",
+    "xpReward": 380,
+    "coinsReward": 440,
+    "unlockedLevel": 45
+  },
+  "lines": {
+    "l44_start": {
+      "id": "l44_start",
+      "backgroundId": "restaurant/cafe-day.png",
+      "actors": [
+        { "characterId": "nina", "expression": "happy", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+      ],
+      "activeSpeakerId": "nina",
+      "speakerName": "Nina",
+      "speakerRole": "Customer Success Lead",
+      "text": "Selamat datang di Arunika UMKM Summit! Puluhan pemilik warung, toko sembako, dan kedai kopi berkumpul hari ini. Tadi Ibu Sari bercerita omzetnya naik 25 persen sejak stoknya rapi dengan Kataloka Bisnis!",
+      "nextLineId": "l44_maya"
+    },
+    "l44_maya": {
+      "id": "l44_maya",
+      "backgroundId": "restaurant/cafe-day.png",
+      "actors": [
+        { "characterId": "nina", "expression": "smile", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "maya_putri",
+      "speakerName": "Maya Putri",
+      "speakerRole": "Product Designer",
+      "text": "Pak Budi juga bilang fitur Simpan Otomatis saat sinyal putus membuatnya tidak lagi begadang menghitung bon kertas. Waktunya kamu naik ke panggung kecil untuk menyapa komunitas—apa pesanmu?",
+      "choices": [
+        {
+          "id": "l44_c_listen",
+          "label": "\"Kataloka Bisnis 2.0 lahir dari keluhan dan saran Bapak Ibu sekalian. Kami berjanji akan selalu mendengar dan menjaga aplikasi tetap sederhana untuk dipakai setiap hari.\"",
+          "effects": {
+            "metrics": { "productQuality": 8, "stakeholderTrust": 9, "companyPerformance": 8, "playerReputation": 10 },
+            "relationship": { "npcId": "nina", "friendship": 12, "emotionalConnection": 6 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l44_end"
+        },
+        {
+          "id": "l44_c_community",
+          "label": "\"Hari ini kita resmikan Forum Sahabat Kataloka agar pemilik warung antar-kecamatan bisa saling berbagi tips usaha sekaligus menguji fitur baru lebih dulu.\"",
+          "effects": {
+            "metrics": { "teamTrust": 8, "stakeholderTrust": 8, "companyPerformance": 10, "playerReputation": 10 },
+            "relationship": { "npcId": "maya_putri", "friendship": 12, "emotionalConnection": 6 },
+            "advanceTime": 60
+          },
+          "nextLineId": "l44_end"
+        }
+      ]
+    },
+    "l44_end": {
+      "id": "l44_end",
+      "backgroundId": "restaurant/cafe-day.png",
+      "actors": [
+        { "characterId": "nina", "expression": "happy", "slot": "left" },
+        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+      ],
+      "activeSpeakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Tepuk tangan hangat dari para pemilik usaha kecil memenuhi ruangan. Di momen itulah terasa jelas bahwa Product Management bukan sekadar angka—melainkan membantu kehidupan nyata banyak orang.",
+      "nextLineId": null
+    }
+  }
+}
