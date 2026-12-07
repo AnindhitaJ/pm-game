@@ -54,7 +54,6 @@ interface Level01Bundle {
   openingCinematic: VNScriptScene;
   lookAround: VNScriptScene;
   lookAroundNight: VNScriptScene;
-  unpackBox: VNScriptScene;
   getSomeRest: VNScriptScene;
 }
 
@@ -73,7 +72,6 @@ export const VN_SCRIPTS: Record<string, VNScriptScene> = {
   opening_cinematic: level01.openingCinematic,
   l1_look_around: level01.lookAround,
   l1_look_around_night: level01.lookAroundNight,
-  l1_unpack_box: level01.unpackBox,
   l1_get_rest: level01.getSomeRest,
   level02_first_day: rawLevel02 as VNScriptScene,
   level03_meet_product: rawLevel03 as VNScriptScene,

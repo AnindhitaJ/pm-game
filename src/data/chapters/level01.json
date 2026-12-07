@@ -34,7 +34,9 @@
             "label": "\"I can't believe I'm finally here.\"",
             "introMindset": "excited",
             "effects": {
-              "storyFlags": { "intro_mindset": "excited" }
+              "storyFlags": {
+                "intro_mindset": "excited"
+              }
             },
             "nextLineId": null
           },
@@ -43,7 +45,9 @@
             "label": "\"Okay, let's make this work.\"",
             "introMindset": "determined",
             "effects": {
-              "storyFlags": { "intro_mindset": "determined" }
+              "storyFlags": {
+                "intro_mindset": "determined"
+              }
             },
             "nextLineId": null
           },
@@ -52,7 +56,9 @@
             "label": "\"I hope I made the right decision.\"",
             "introMindset": "cautious",
             "effects": {
-              "storyFlags": { "intro_mindset": "cautious" }
+              "storyFlags": {
+                "intro_mindset": "cautious"
+              }
             },
             "nextLineId": null
           }
@@ -132,7 +138,10 @@
             "label": "Purple Lamp — Lampu meja ungu lembut untuk suasana malam yang tenang.",
             "starterDecor": "purple_lamp",
             "effects": {
-              "storyFlags": { "l1_unpacked_box": true, "starter_decor": "purple_lamp" }
+              "storyFlags": {
+                "l1_unpacked_box": true,
+                "starter_decor": "purple_lamp"
+              }
             },
             "nextLineId": "box_done"
           },
@@ -141,7 +150,10 @@
             "label": "Little Plant — Tanaman sukulen mungil di dekat jendela.",
             "starterDecor": "little_plant",
             "effects": {
-              "storyFlags": { "l1_unpacked_box": true, "starter_decor": "little_plant" }
+              "storyFlags": {
+                "l1_unpacked_box": true,
+                "starter_decor": "little_plant"
+              }
             },
             "nextLineId": "box_done"
           },
@@ -150,7 +162,10 @@
             "label": "Wall Art — Poster ilustrasi kota Arunika di dinding tengah.",
             "starterDecor": "wall_art",
             "effects": {
-              "storyFlags": { "l1_unpacked_box": true, "starter_decor": "wall_art" }
+              "storyFlags": {
+                "l1_unpacked_box": true,
+                "starter_decor": "wall_art"
+              }
             },
             "nextLineId": "box_done"
           }

@@ -3,7 +3,6 @@ import type { LocationId } from './game';
 export type SmartphoneTab =
   | 'katachat'
   | 'contacts'
-  | 'shop'
   | 'calendar'
   | 'notes';
 
