@@ -5,9 +5,12 @@ import {
   getCharacterBustAsset,
   getProtagonistBustAsset,
   resolveBackgroundForState,
+  SHOP_DECOR_MANIFEST,
+  STARTER_DECOR_MANIFEST,
 } from '../../data/assetManifest';
 import { soundManager, type BgmMood } from '../../game/audio/soundManager';
-import { isHangoutTimeAllowed, useGameStore } from '../../store/useGameStore';
+import { useGameStore } from '../../store/useGameStore';
+import { needsSleepForLevel } from '../../data/storySchedule';
 import { useVNStageStore } from '../../store/useVNStageStore';
 import type { CharactersData } from '../../types/relationship';
 import { PixelImage } from '../common/PixelImage';
@@ -24,6 +27,8 @@ export function VNStage() {
   const storyFlags = useGameStore((s) => s.storyFlags);
   const relationships = useGameStore((s) => s.relationships);
   const playerProfile = useGameStore((s) => s.playerProfile);
+  const starterDecor = useGameStore((s) => s.starterDecor);
+  const ownedDecor = useGameStore((s) => s.ownedDecor);
   const unreadCount = useGameStore((s) => s.unreadCount);
   const activeScriptId = useGameStore((s) => s.activeScriptId);
   const activeDialogueNpcId = useGameStore((s) => s.activeDialogueNpcId);
@@ -123,23 +128,10 @@ export function VNStage() {
   };
 
   const guardDaytimeScene = (
-    cutoffHour: number,
-    activityLabel: string,
+    _cutoffHour: number,
+    _activityLabel: string,
     action: () => void
   ): void => {
-    const currentHour = Number(time.split(':')[0]);
-    if (currentHour >= cutoffHour) {
-      soundManager.playSfx('katachat_ping');
-      const reason =
-        cutoffHour <= 16
-          ? `waktu untuk ${activityLabel} hari ini sudah lewat`
-          : `jam kerja (09:00–17:00) untuk ${activityLabel} sudah selesai`;
-      setGateNotice({
-        message: `Sudah pukul ${time} — ${reason}. Istirahat dulu di apartemen lalu lanjutkan besok pagi!`,
-        actionType: 'apartment',
-      });
-      return;
-    }
     action();
   };
   const activeBackgroundId =
@@ -153,13 +145,19 @@ export function VNStage() {
     img.src = bgDescriptor.src;
   }, [bgDescriptor.src]);
 
+  const showApartmentDecor =
+    hasStartedGame &&
+    location === 'harmoni_residence' &&
+    !backgroundOverride;
+
   const isFirstDemoReady =
     currentLevel >= 10 && !storyFlags.chapter1_demo_done;
   const currentHour = Number(time.split(':')[0] ?? '9');
   const isLateNight = currentHour >= 21;
   const isChapter1Complete = Boolean(storyFlags.chapter5_finale_done);
-  const canHangoutNow =
-    Boolean(storyFlags.l2_completed) && isHangoutTimeAllowed(time);
+  const mustSleepNow =
+    !isChapter1Complete && needsSleepForLevel(currentLevel, storyFlags);
+  const canHangoutNow = Boolean(storyFlags.l2_completed);
   const isLunchHangout = currentHour >= 12 && currentHour < 14;
 
   // Sinkronisasi BGM suasana otomatis
@@ -204,6 +202,53 @@ export function VNStage() {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#241E30]/60 via-transparent to-[#241E30]/25" />
         </div>
 
+        {/* LAYER 1.5: Dekorasi Apartment PNG Transparan (menyatu natural tanpa kotak/stiker) */}
+        {showApartmentDecor && (
+          <div className="pointer-events-none absolute inset-0 z-10">
+            {starterDecor && (() => {
+              const item = STARTER_DECOR_MANIFEST[starterDecor];
+              const isNightBg = activeBackgroundId === 'apartment/main-night.png';
+              return (
+                <div
+                  className={`animate-vn-bust absolute ${item.positionClass}`}
+                >
+                  <PixelImage
+                    src={item.src}
+                    alt={item.label}
+                    fallbackLabel={item.label}
+                    fallbackAccent={item.accentColor}
+                    variant="item"
+                    className={`${item.sizeClass} h-auto object-contain drop-shadow-[0_4px_4px_rgba(36,30,48,0.35)] ${isNightBg ? 'brightness-85 saturate-90' : ''
+                      }`}
+                  />
+                </div>
+              );
+            })()}
+
+            {ownedDecor.map((decorId) => {
+              const item = SHOP_DECOR_MANIFEST[decorId];
+              if (!item) return null;
+              const isNightBg = activeBackgroundId === 'apartment/main-night.png';
+              return (
+                <div
+                  key={decorId}
+                  className={`animate-vn-bust absolute ${item.positionClass}`}
+                >
+                  <PixelImage
+                    src={item.src}
+                    alt={item.label}
+                    fallbackLabel={item.label}
+                    fallbackAccent={item.accentColor}
+                    variant="item"
+                    className={`${item.sizeClass} h-auto object-contain drop-shadow-[0_5px_5px_rgba(36,30,48,0.38)] ${isNightBg ? 'brightness-85 saturate-90' : ''
+                      }`}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        )}
+
         {/* LAYER 2: Character Busts (768x1024) dengan Dimming Karakter Diam */}
         {actors.length > 0 && (
           <div className="pointer-events-none absolute inset-x-0 bottom-[180px] z-10 flex items-end justify-center px-4 sm:bottom-[195px]">
@@ -217,10 +262,10 @@ export function VNStage() {
                 const asset =
                   actor.characterId === 'protagonist'
                     ? getProtagonistBustAsset(
-                        playerProfile.gender,
-                        actor.expression,
-                        playerProfile.name
-                      )
+                      playerProfile.gender,
+                      actor.expression,
+                      playerProfile.name
+                    )
                     : getCharacterBustAsset(actor.characterId, actor.expression);
 
                 const slotOrder =
@@ -233,11 +278,10 @@ export function VNStage() {
                 return (
                   <div
                     key={`${actor.characterId}-${actor.slot}`}
-                    className={`${slotOrder} animate-vn-bust flex flex-col items-center transition-all duration-300 ${
-                      isSpeaking
-                        ? 'z-20 scale-100 opacity-100 brightness-100'
-                        : 'z-10 scale-95 opacity-60 brightness-75'
-                    }`}
+                    className={`${slotOrder} animate-vn-bust flex flex-col items-center transition-all duration-300 ${isSpeaking
+                      ? 'z-20 scale-100 opacity-100 brightness-100'
+                      : 'z-10 scale-95 opacity-60 brightness-75'
+                      }`}
                   >
                     <PixelImage
                       src={asset.src}
@@ -346,11 +390,10 @@ export function VNStage() {
                             setShowTalkMenu(false);
                             openDialogue(highlightDemo ? 'first_demo' : ch.id);
                           }}
-                          className={`pixel-btn flex items-center gap-2 px-2.5 py-1.5 text-left ${
-                            talkedToday
-                              ? 'cursor-not-allowed bg-[#E8DDF3]/45 opacity-60'
-                              : 'cursor-pointer bg-white hover:bg-[#E8DDF3]'
-                          }`}
+                          className={`pixel-btn flex items-center gap-2 px-2.5 py-1.5 text-left ${talkedToday
+                            ? 'cursor-not-allowed bg-[#E8DDF3]/45 opacity-60'
+                            : 'cursor-pointer bg-white hover:bg-[#E8DDF3]'
+                            }`}
                         >
                           <PixelImage
                             src={asset.src}
@@ -462,6 +505,13 @@ export function VNStage() {
                     </button>
                     <button
                       type="button"
+                      onClick={() => playVNScript('l1_unpack_box')}
+                      className="pixel-btn cursor-pointer bg-[#E8B8C6]/65 px-3 py-1.5 text-xs font-extrabold text-[#55505D] hover:bg-[#E8B8C6]"
+                    >
+                      📦 {starterDecor ? 'Ganti Starter Decor' : 'Unpack Moving Box'}
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => setSmartphoneOpen(true)}
                       className="pixel-btn cursor-pointer bg-[#A8C5D5]/65 px-3 py-1.5 text-xs font-extrabold text-[#55505D] hover:bg-[#A8C5D5]"
                     >
@@ -483,11 +533,10 @@ export function VNStage() {
                             true
                           )
                         }
-                        className={`pixel-btn cursor-pointer px-3.5 py-1.5 text-xs font-extrabold ${
-                          unreadCount > 0 || !storyFlags.hr_onboarding_replied
-                            ? 'bg-[#A88BCB] text-[#FFF5E8]'
-                            : 'bg-[#7252A5] text-[#FFF5E8] hover:bg-[#5D4189]'
-                        }`}
+                        className={`pixel-btn cursor-pointer px-3.5 py-1.5 text-xs font-extrabold ${unreadCount > 0 || !storyFlags.hr_onboarding_replied
+                          ? 'bg-[#A88BCB] text-[#FFF5E8]'
+                          : 'bg-[#7252A5] text-[#FFF5E8] hover:bg-[#5D4189]'
+                          }`}
                       >
                         🌙 Get Some Rest (Selesai Lv. 01)
                       </button>
@@ -495,15 +544,24 @@ export function VNStage() {
                       <>
                         <button
                           type="button"
-                          onClick={travelToOffice}
-                          className={`pixel-btn cursor-pointer px-3.5 py-1.5 text-xs font-extrabold ${
-                            !isLateNight && !isChapter1Complete
-                              ? 'bg-[#7252A5] text-[#FFF5E8] ring-2 ring-[#E8B8C6] hover:bg-[#5D4189]'
-                              : 'bg-[#FFF5E8] text-[#7252A5] hover:bg-[#E8DDF3]'
-                          }`}
+                          onClick={() => {
+                            if (mustSleepNow) {
+                              soundManager.playSfx('katachat_ping');
+                              setGateNotice({
+                                message: `Hari ini sudah selesai! Istirahat dulu di apartemen untuk melanjutkan ke Day ${day + 1}.`,
+                                actionType: 'apartment',
+                              });
+                              return;
+                            }
+                            travelToOffice();
+                          }}
+                          className={`pixel-btn cursor-pointer px-3.5 py-1.5 text-xs font-extrabold ${!mustSleepNow && !isLateNight && !isChapter1Complete
+                            ? 'bg-[#7252A5] text-[#FFF5E8] ring-2 ring-[#E8B8C6] hover:bg-[#5D4189]'
+                            : 'bg-[#FFF5E8] text-[#7252A5] hover:bg-[#E8DDF3]'
+                            }`}
                         >
                           🏢 Go to Office
-                          {!isLateNight && !isChapter1Complete
+                          {!mustSleepNow && !isLateNight && !isChapter1Complete
                             ? ` (Tujuan Lv. ${String(currentLevel).padStart(2, '0')})`
                             : ''}
                         </button>
@@ -521,13 +579,12 @@ export function VNStage() {
                         <button
                           type="button"
                           onClick={() => setSleepModalOpen(true)}
-                          className={`pixel-btn cursor-pointer px-3 py-1.5 text-xs font-extrabold ${
-                            isLateNight
-                              ? 'bg-[#7252A5] text-[#FFF5E8] ring-2 ring-[#E8B8C6]'
-                              : 'bg-[#E8DDF3] text-[#55505D] hover:bg-[#A88BCB] hover:text-[#FFF5E8]'
-                          }`}
+                          className={`pixel-btn cursor-pointer px-3 py-1.5 text-xs font-extrabold ${mustSleepNow || isLateNight
+                            ? 'bg-[#7252A5] text-[#FFF5E8] ring-2 ring-[#E8B8C6]'
+                            : 'bg-[#E8DDF3] text-[#55505D] hover:bg-[#A88BCB] hover:text-[#FFF5E8]'
+                            }`}
                         >
-                          🌙 Sleep{isLateNight ? ' (Sudah Malam)' : ''}
+                          🌙 {mustSleepNow ? `Tidur (Lanjut Day ${day + 1})` : 'Sleep'}
                         </button>
                       </>
                     )}
@@ -548,6 +605,15 @@ export function VNStage() {
                       onClick: () => {
                         soundManager.playSfx('click');
                         setSmartphoneOpen(true);
+                      },
+                    };
+                  } else if (mustSleepNow) {
+                    primaryAction = {
+                      label: `🌙 Hari Selesai — Pulang & Tidur (Lanjut Day ${day + 1})`,
+                      onClick: () => {
+                        soundManager.playSfx('click');
+                        travelToApartment();
+                        setSleepModalOpen(true);
                       },
                     };
                   } else if (!storyFlags.l2_completed) {
@@ -613,24 +679,24 @@ export function VNStage() {
                   } else if (!storyFlags.l6_completed) {
                     primaryAction = storyFlags.l6_intro_seen
                       ? {
-                          label: '▶ Tugas Laptop: Affinity Grouping (Lv. 06)',
-                          onClick: () => {
-                            soundManager.playSfx('click');
-                            setCareerDashboardOpen(true);
-                          },
-                          isLaptop: true,
-                        }
+                        label: '▶ Tugas Laptop: Affinity Grouping (Lv. 06)',
+                        onClick: () => {
+                          soundManager.playSfx('click');
+                          setCareerDashboardOpen(true);
+                        },
+                        isLaptop: true,
+                      }
                       : {
-                          label: '▶ Lanjut: Level 06 — Too Many Ideas',
-                          onClick: () =>
-                            guardUnreadChat(() =>
-                              guardDaytimeScene(
-                                17,
-                                'sesi brainstorming tim',
-                                () => playVNScript('level06_too_many_ideas')
-                              )
-                            ),
-                        };
+                        label: '▶ Lanjut: Level 06 — Too Many Ideas',
+                        onClick: () =>
+                          guardUnreadChat(() =>
+                            guardDaytimeScene(
+                              17,
+                              'sesi brainstorming tim',
+                              () => playVNScript('level06_too_many_ideas')
+                            )
+                          ),
+                      };
                   } else if (!storyFlags.l7_completed) {
                     primaryAction = {
                       label: '▶ Lanjut: Level 07 — Meet the Team',
@@ -644,23 +710,23 @@ export function VNStage() {
                   } else if (!storyFlags.l8_completed && !storyFlags.case_2_done) {
                     primaryAction = storyFlags.l8_intro_seen
                       ? {
-                          label: '▶ Tugas Laptop: Sprint 1 Backlog (Case 2)',
-                          onClick: () => {
-                            soundManager.playSfx('click');
-                            setCareerDashboardOpen(true);
-                          },
-                          isLaptop: true,
-                        }
+                        label: '▶ Tugas Laptop: Sprint 1 Backlog (Case 2)',
+                        onClick: () => {
+                          soundManager.playSfx('click');
+                          setCareerDashboardOpen(true);
+                        },
+                        isLaptop: true,
+                      }
                       : {
-                          label: '▶ Lanjut: Level 08 — The First Backlog',
-                          onClick: () =>
-                            guardUnreadChat(() =>
-                              guardDaytimeScene(17, 'rapat Sprint Planning', () => {
-                                setLocation('meeting_room');
-                                playVNScript('level08_first_backlog');
-                              })
-                            ),
-                        };
+                        label: '▶ Lanjut: Level 08 — The First Backlog',
+                        onClick: () =>
+                          guardUnreadChat(() =>
+                            guardDaytimeScene(17, 'rapat Sprint Planning', () => {
+                              setLocation('meeting_room');
+                              playVNScript('level08_first_backlog');
+                            })
+                          ),
+                      };
                   } else if (!storyFlags.l9_completed) {
                     primaryAction = {
                       label: '▶ Lanjut: Level 09 — A Small Challenge',
@@ -778,20 +844,20 @@ export function VNStage() {
                   } else if (!storyFlags.l18_completed) {
                     primaryAction = storyFlags.l18_intro_seen
                       ? {
-                          label: '▶ Tugas Laptop: Go / No-Go Checklist (Lv. 18)',
-                          onClick: () => {
-                            soundManager.playSfx('click');
-                            setCareerDashboardOpen(true);
-                          },
-                          isLaptop: true,
-                        }
+                        label: '▶ Tugas Laptop: Go / No-Go Checklist (Lv. 18)',
+                        onClick: () => {
+                          soundManager.playSfx('click');
+                          setCareerDashboardOpen(true);
+                        },
+                        isLaptop: true,
+                      }
                       : {
-                          label: '▶ Lanjut: Level 18 — Launch Jitters',
-                          onClick: () =>
-                            guardUnreadChat(() =>
-                              playVNScript('level18_launch_jitters')
-                            ),
-                        };
+                        label: '▶ Lanjut: Level 18 — Launch Jitters',
+                        onClick: () =>
+                          guardUnreadChat(() =>
+                            playVNScript('level18_launch_jitters')
+                          ),
+                      };
                   } else if (!storyFlags.l19_completed) {
                     primaryAction = {
                       label: '▶ Lanjut: Level 19 — Release Day',
@@ -837,22 +903,22 @@ export function VNStage() {
                   } else if (!storyFlags.l23_completed) {
                     primaryAction = storyFlags.l23_intro_seen
                       ? {
-                          label: '▶ Tugas Laptop: A/B Test Simulator (Lv. 23)',
-                          onClick: () => {
-                            soundManager.playSfx('click');
-                            setCareerDashboardOpen(true);
-                          },
-                          isLaptop: true,
-                        }
+                        label: '▶ Tugas Laptop: A/B Test Simulator (Lv. 23)',
+                        onClick: () => {
+                          soundManager.playSfx('click');
+                          setCareerDashboardOpen(true);
+                        },
+                        isLaptop: true,
+                      }
                       : {
-                          label: '▶ Lanjut: Level 23 — A/B Experiment',
-                          onClick: () =>
-                            guardUnreadChat(() =>
-                              guardDaytimeScene(17, 'desain eksperimen A/B', () =>
-                                playVNScript('level23_ab_experiment')
-                              )
-                            ),
-                        };
+                        label: '▶ Lanjut: Level 23 — A/B Experiment',
+                        onClick: () =>
+                          guardUnreadChat(() =>
+                            guardDaytimeScene(17, 'desain eksperimen A/B', () =>
+                              playVNScript('level23_ab_experiment')
+                            )
+                          ),
+                      };
                   } else if (!storyFlags.l24_completed) {
                     primaryAction = {
                       label: '▶ Lanjut: Level 24 — Technical Debt',
@@ -889,23 +955,23 @@ export function VNStage() {
                   } else if (!storyFlags.l27_completed) {
                     primaryAction = storyFlags.l27_intro_seen
                       ? {
-                          label: '▶ Tugas Laptop: Pricing Simulator (Lv. 27)',
-                          onClick: () => {
-                            soundManager.playSfx('click');
-                            setCareerDashboardOpen(true);
-                          },
-                          isLaptop: true,
-                        }
+                        label: '▶ Tugas Laptop: Pricing Simulator (Lv. 27)',
+                        onClick: () => {
+                          soundManager.playSfx('click');
+                          setCareerDashboardOpen(true);
+                        },
+                        isLaptop: true,
+                      }
                       : {
-                          label: '▶ Lanjut: Level 27 — Pricing Dilemma',
-                          onClick: () =>
-                            guardUnreadChat(() =>
-                              guardDaytimeScene(17, 'diskusi strategi harga', () => {
-                                setLocation('meeting_room');
-                                playVNScript('level27_pricing_dilemma');
-                              })
-                            ),
-                        };
+                        label: '▶ Lanjut: Level 27 — Pricing Dilemma',
+                        onClick: () =>
+                          guardUnreadChat(() =>
+                            guardDaytimeScene(17, 'diskusi strategi harga', () => {
+                              setLocation('meeting_room');
+                              playVNScript('level27_pricing_dilemma');
+                            })
+                          ),
+                      };
                   } else if (!storyFlags.l28_completed) {
                     primaryAction = {
                       label: '▶ Lanjut: Level 28 — Feature Sunset',
@@ -969,22 +1035,22 @@ export function VNStage() {
                   } else if (!storyFlags.l34_completed) {
                     primaryAction = storyFlags.l34_intro_seen
                       ? {
-                          label: '▶ Tugas Laptop: Crisis War Room (Lv. 34)',
-                          onClick: () => {
-                            soundManager.playSfx('click');
-                            setCareerDashboardOpen(true);
-                          },
-                          isLaptop: true,
-                        }
+                        label: '▶ Tugas Laptop: Crisis War Room (Lv. 34)',
+                        onClick: () => {
+                          soundManager.playSfx('click');
+                          setCareerDashboardOpen(true);
+                        },
+                        isLaptop: true,
+                      }
                       : {
-                          label: '▶ Lanjut: Level 34 — Outage Alert!',
-                          onClick: () =>
-                            guardUnreadChat(() =>
-                              guardDaytimeScene(17, 'respons outage', () =>
-                                playVNScript('level34_outage_alert')
-                              )
-                            ),
-                        };
+                        label: '▶ Lanjut: Level 34 — Outage Alert!',
+                        onClick: () =>
+                          guardUnreadChat(() =>
+                            guardDaytimeScene(17, 'respons outage', () =>
+                              playVNScript('level34_outage_alert')
+                            )
+                          ),
+                      };
                   } else if (!storyFlags.l35_completed) {
                     primaryAction = {
                       label: '▶ Lanjut: Level 35 — Post-Mortem',
@@ -1179,11 +1245,10 @@ export function VNStage() {
                           setShowTravelMenu(false);
                           setShowTalkMenu((v) => !v);
                         }}
-                        className={`pixel-btn cursor-pointer px-3 py-1.5 text-xs font-extrabold ${
-                          showTalkMenu
-                            ? 'bg-[#E8DDF3] text-[#7252A5]'
-                            : 'bg-[#FFF5E8] text-[#55505D] hover:bg-[#E8DDF3]'
-                        }`}
+                        className={`pixel-btn cursor-pointer px-3 py-1.5 text-xs font-extrabold ${showTalkMenu
+                          ? 'bg-[#E8DDF3] text-[#7252A5]'
+                          : 'bg-[#FFF5E8] text-[#55505D] hover:bg-[#E8DDF3]'
+                          }`}
                       >
                         💬 Talk
                       </button>
@@ -1217,11 +1282,10 @@ export function VNStage() {
                           setShowTalkMenu(false);
                           setShowTravelMenu((v) => !v);
                         }}
-                        className={`pixel-btn cursor-pointer px-3 py-1.5 text-xs font-extrabold ${
-                          showTravelMenu
-                            ? 'bg-[#E8DDF3] text-[#7252A5]'
-                            : 'bg-[#FFF5E8] text-[#55505D] hover:bg-[#E8DDF3]'
-                        }`}
+                        className={`pixel-btn cursor-pointer px-3 py-1.5 text-xs font-extrabold ${showTravelMenu
+                          ? 'bg-[#E8DDF3] text-[#7252A5]'
+                          : 'bg-[#FFF5E8] text-[#55505D] hover:bg-[#E8DDF3]'
+                          }`}
                       >
                         🗺️ Pindah
                       </button>
@@ -1232,49 +1296,47 @@ export function VNStage() {
                 {(location === 'meeting_room' ||
                   location === 'warung_lunch' ||
                   location === 'city_street') && (
-                  <>
-                    {location === 'meeting_room' && !storyFlags.l3_completed && (
+                    <>
+                      {location === 'meeting_room' && !storyFlags.l3_completed && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            guardUnreadChat(() =>
+                              guardDaytimeScene(17, 'Product Walkthrough', () =>
+                                playVNScript('level03_meet_product')
+                              )
+                            )
+                          }
+                          className="pixel-btn cursor-pointer bg-[#E8B8C6] px-3.5 py-1.5 text-xs font-extrabold text-[#55505D] hover:bg-[#7252A5] hover:text-[#FFF5E8]"
+                        >
+                          ▶ Lanjut: Level 03 — Product Walkthrough
+                        </button>
+                      )}
                       <button
                         type="button"
-                        onClick={() =>
-                          guardUnreadChat(() =>
-                            guardDaytimeScene(17, 'Product Walkthrough', () =>
-                              playVNScript('level03_meet_product')
-                            )
-                          )
-                        }
-                        className="pixel-btn cursor-pointer bg-[#E8B8C6] px-3.5 py-1.5 text-xs font-extrabold text-[#55505D] hover:bg-[#7252A5] hover:text-[#FFF5E8]"
-                      >
-                        ▶ Lanjut: Level 03 — Product Walkthrough
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setLocation('business_district')}
-                      className={`pixel-btn cursor-pointer px-3.5 py-1.5 text-xs font-extrabold ${
-                        !isLateNight && !isChapter1Complete
+                        onClick={() => setLocation('business_district')}
+                        className={`pixel-btn cursor-pointer px-3.5 py-1.5 text-xs font-extrabold ${!isLateNight && !isChapter1Complete
                           ? 'bg-[#7252A5] text-[#FFF5E8] ring-2 ring-[#E8B8C6] hover:bg-[#5D4189]'
                           : 'bg-[#E8DDF3] text-[#55505D] hover:bg-[#A88BCB] hover:text-[#FFF5E8]'
-                      }`}
-                    >
-                      🏢 Kembali ke Ruang Kerja
-                      {!isLateNight && !isChapter1Complete
-                        ? ` (Tujuan Lv. ${String(currentLevel).padStart(2, '0')})`
-                        : ''}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={travelToApartment}
-                      className={`pixel-btn cursor-pointer px-3 py-1.5 text-xs font-extrabold ${
-                        isLateNight
+                          }`}
+                      >
+                        🏢 Kembali ke Ruang Kerja
+                        {!isLateNight && !isChapter1Complete
+                          ? ` (Tujuan Lv. ${String(currentLevel).padStart(2, '0')})`
+                          : ''}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={travelToApartment}
+                        className={`pixel-btn cursor-pointer px-3 py-1.5 text-xs font-extrabold ${isLateNight
                           ? 'bg-[#7252A5] text-[#FFF5E8] ring-2 ring-[#E8B8C6]'
                           : 'bg-[#FFF5E8] text-[#7252A5] hover:bg-[#E8DDF3]'
-                      }`}
-                    >
-                      🏠 Pulang ke Apartment{isLateNight ? ' (Sudah Malam)' : ''}
-                    </button>
-                  </>
-                )}
+                          }`}
+                      >
+                        🏠 Pulang ke Apartment{isLateNight ? ' (Sudah Malam)' : ''}
+                      </button>
+                    </>
+                  )}
               </div>
             </div>
           )}

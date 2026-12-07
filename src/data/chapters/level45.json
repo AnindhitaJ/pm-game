@@ -18,8 +18,16 @@
       "id": "l45_start",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "happy", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",
@@ -31,8 +39,16 @@
       "id": "l45_daniel_nina",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "happy", "slot": "left" },
-        { "characterId": "nina", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "nina",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "daniel_carter",
       "speakerName": "Daniel Carter",
@@ -43,8 +59,16 @@
           "id": "l45_c_gratitude",
           "label": "\"Terima kasih untuk kepercayaan kalian sejak hari pertamaku yang masih canggung. Apapun hasil peluncuran 2.0 nanti, kalian tim terbaik yang pernah kupimpin!\"",
           "effects": {
-            "metrics": { "teamTrust": 12, "deliveryProgress": 10, "playerReputation": 10 },
-            "relationship": { "npcId": "kevin_park", "friendship": 10, "emotionalConnection": 6 },
+            "metrics": {
+              "teamTrust": 4,
+              "deliveryProgress": 4,
+              "playerReputation": 4
+            },
+            "relationship": {
+              "npcId": "kevin_park",
+              "friendship": 10,
+              "emotionalConnection": 6
+            },
             "advanceTime": 60
           },
           "nextLineId": "l45_end"
@@ -53,8 +77,17 @@
           "id": "l45_c_ready",
           "label": "\"Istirahat yang cukup malam ini, karena besok kita akan melihat ribuan UMKM menikmati karya terbaik kita bersama!\"",
           "effects": {
-            "metrics": { "productQuality": 8, "teamTrust": 10, "deliveryProgress": 10, "companyPerformance": 8 },
-            "relationship": { "npcId": "daniel_carter", "friendship": 10, "emotionalConnection": 6 },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 4,
+              "deliveryProgress": 4,
+              "companyPerformance": 3
+            },
+            "relationship": {
+              "npcId": "daniel_carter",
+              "friendship": 10,
+              "emotionalConnection": 6
+            },
             "advanceTime": 60
           },
           "nextLineId": "l45_end"
@@ -65,8 +98,16 @@
       "id": "l45_end",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "happy", "slot": "left" },
-        { "characterId": "nina", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "nina",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "narrator",
       "speakerName": "Narator",

@@ -18,8 +18,16 @@
       "id": "l12_start",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "surprised", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "surprised",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -31,8 +39,16 @@
       "id": "l12_kevin_whisper",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "neutral", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",
@@ -43,9 +59,21 @@
           "id": "l12_c_tradeoff",
           "label": "\"Ide AI itu menarik untuk roadmap kuartal depan, Sarah. Untuk v1.1, mari kita fokus selesaikan sinkronisasi offline dulu agar rilis tepat waktu, sambil kita mulai riset MVP AI di sprint berikutnya.\"",
           "effects": {
-            "metrics": { "productQuality": 7, "teamTrust": 9, "stakeholderTrust": 7, "companyPerformance": 6, "playerReputation": 8 },
-            "relationship": { "npcId": "sarah_williams", "friendship": 10, "emotionalConnection": 5 },
-            "storyFlags": { "kc_scope_creep": true },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 3,
+              "stakeholderTrust": 3,
+              "companyPerformance": 2,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "sarah_williams",
+              "friendship": 10,
+              "emotionalConnection": 5
+            },
+            "storyFlags": {
+              "kc_scope_creep": true
+            },
             "advanceTime": 45
           },
           "nextLineId": "l12_end_good"
@@ -54,9 +82,21 @@
           "id": "l12_c_swap",
           "label": "\"Bisa saja kita uji prototipe sederhana di v1.1, tapi kita harus menunda fitur Notifikasi Stok Menipis ke sprint depan. Bagaimana menurutmu, Sarah?\"",
           "effects": {
-            "metrics": { "productQuality": 3, "teamTrust": 4, "stakeholderTrust": 8, "deliveryProgress": 4, "playerReputation": 5 },
-            "relationship": { "npcId": "sarah_williams", "friendship": 12, "emotionalConnection": 4 },
-            "storyFlags": { "kc_scope_creep": true },
+            "metrics": {
+              "productQuality": 1,
+              "teamTrust": 2,
+              "stakeholderTrust": 3,
+              "deliveryProgress": 2,
+              "playerReputation": 2
+            },
+            "relationship": {
+              "npcId": "sarah_williams",
+              "friendship": 12,
+              "emotionalConnection": 4
+            },
+            "storyFlags": {
+              "kc_scope_creep": true
+            },
             "advanceTime": 45
           },
           "nextLineId": "l12_end_swap"
@@ -65,9 +105,20 @@
           "id": "l12_c_yes_all",
           "label": "\"Siap Sarah, kita masukkan semua sekalian ke v1.1 minggu depan tanpa menunda fitur lain!\"",
           "effects": {
-            "metrics": { "productQuality": -6, "teamTrust": -8, "stakeholderTrust": 4, "deliveryProgress": -4 },
-            "relationship": { "npcId": "kevin_park", "friendship": -4, "emotionalConnection": 0 },
-            "storyFlags": { "kc_scope_creep": true },
+            "metrics": {
+              "productQuality": -6,
+              "teamTrust": -8,
+              "stakeholderTrust": 2,
+              "deliveryProgress": -4
+            },
+            "relationship": {
+              "npcId": "kevin_park",
+              "friendship": -4,
+              "emotionalConnection": 0
+            },
+            "storyFlags": {
+              "kc_scope_creep": true
+            },
             "advanceTime": 45
           },
           "nextLineId": "l12_end_overcommit"
@@ -78,8 +129,16 @@
       "id": "l12_end_good",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -91,8 +150,16 @@
       "id": "l12_end_swap",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "thinking", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -104,8 +171,16 @@
       "id": "l12_end_overcommit",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "neutral", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",

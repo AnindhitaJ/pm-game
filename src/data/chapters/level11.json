@@ -18,8 +18,16 @@
       "id": "l11_start",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -31,8 +39,16 @@
       "id": "l11_kevin",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "thinking", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",
@@ -43,8 +59,17 @@
           "id": "l11_c_buffer",
           "label": "\"Kita kunci 14 poin fitur inti dan sisakan 2 poin buffer untuk bug tak terduga agar jadwal rilis tetap aman.\"",
           "effects": {
-            "metrics": { "productQuality": 6, "teamTrust": 8, "deliveryProgress": 6, "playerReputation": 5 },
-            "relationship": { "npcId": "kevin_park", "friendship": 12, "emotionalConnection": 6 },
+            "metrics": {
+              "productQuality": 2,
+              "teamTrust": 3,
+              "deliveryProgress": 2,
+              "playerReputation": 2
+            },
+            "relationship": {
+              "npcId": "kevin_park",
+              "friendship": 12,
+              "emotionalConnection": 6
+            },
             "advanceTime": 45
           },
           "nextLineId": "l11_end_buffer"
@@ -53,8 +78,17 @@
           "id": "l11_c_design_sync",
           "label": "\"Kita mulai dengan Design & Tech Handoff bareng Maya dan Kevin hari ini supaya tidak ada revisi mendadak di tengah sprint.\"",
           "effects": {
-            "metrics": { "productQuality": 7, "teamTrust": 7, "stakeholderTrust": 4, "deliveryProgress": 5 },
-            "relationship": { "npcId": "maya_putri", "friendship": 12, "emotionalConnection": 6 },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 3,
+              "stakeholderTrust": 2,
+              "deliveryProgress": 2
+            },
+            "relationship": {
+              "npcId": "maya_putri",
+              "friendship": 12,
+              "emotionalConnection": 6
+            },
             "advanceTime": 45
           },
           "nextLineId": "l11_end_design"
@@ -65,8 +99,16 @@
       "id": "l11_end_buffer",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",
@@ -78,8 +120,16 @@
       "id": "l11_end_design",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "maya_putri", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "maya_putri",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",

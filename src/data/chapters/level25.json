@@ -18,8 +18,16 @@
       "id": "l25_start",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "thinking", "slot": "left" },
-        { "characterId": "nina", "expression": "surprised", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "nina",
+          "expression": "surprised",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -31,8 +39,16 @@
       "id": "l25_daniel",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "thinking", "slot": "left" },
-        { "characterId": "nina", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "nina",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "daniel_carter",
       "speakerName": "Daniel Carter",
@@ -43,8 +59,18 @@
           "id": "l25_c_shared_kpi",
           "label": "\"Kita satukan metrik Growth dan CS lewat panduan interaktif di dalam aplikasi plus target Qualified Sign-up, sehingga user baru bisa mandiri tanpa membanjiri tim Nina.\"",
           "effects": {
-            "metrics": { "productQuality": 8, "teamTrust": 10, "stakeholderTrust": 8, "companyPerformance": 8, "playerReputation": 9 },
-            "relationship": { "npcId": "nina", "friendship": 14, "emotionalConnection": 7 },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 4,
+              "stakeholderTrust": 3,
+              "companyPerformance": 3,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "nina",
+              "friendship": 14,
+              "emotionalConnection": 7
+            },
             "advanceTime": 60
           },
           "nextLineId": "l25_end_aligned"
@@ -53,8 +79,18 @@
           "id": "l25_c_throttle",
           "label": "\"Kita turunkan sementara volume iklan selama 5 hari agar Nina bisa menyelesaikan antrean tiket dan kita bereskan FAQ dulu.\"",
           "effects": {
-            "metrics": { "productQuality": 6, "teamTrust": 7, "stakeholderTrust": 4, "companyPerformance": 4, "playerReputation": 6 },
-            "relationship": { "npcId": "daniel_carter", "friendship": 8, "emotionalConnection": 4 },
+            "metrics": {
+              "productQuality": 2,
+              "teamTrust": 3,
+              "stakeholderTrust": 2,
+              "companyPerformance": 2,
+              "playerReputation": 2
+            },
+            "relationship": {
+              "npcId": "daniel_carter",
+              "friendship": 8,
+              "emotionalConnection": 4
+            },
             "advanceTime": 60
           },
           "nextLineId": "l25_end_throttle"
@@ -65,8 +101,16 @@
       "id": "l25_end_aligned",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
-        { "characterId": "nina", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "nina",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -78,8 +122,16 @@
       "id": "l25_end_throttle",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "neutral", "slot": "left" },
-        { "characterId": "nina", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "nina",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "daniel_carter",
       "speakerName": "Daniel Carter",

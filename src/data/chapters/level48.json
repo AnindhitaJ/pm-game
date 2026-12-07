@@ -18,8 +18,16 @@
       "id": "l48_start",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "happy", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",
@@ -31,8 +39,16 @@
       "id": "l48_celebrate",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "happy", "slot": "left" },
-        { "characterId": "nina", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "nina",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "daniel_carter",
       "speakerName": "Daniel Carter",
@@ -43,7 +59,14 @@
           "id": "l48_c_toast",
           "label": "\"Untuk semua malam lembur, debat sehat, dan keberanian kita menjaga integritas produk—selamat untuk Kataloka Digital!\"",
           "effects": {
-            "metrics": { "productQuality": 10, "teamTrust": 12, "stakeholderTrust": 10, "deliveryProgress": 12, "companyPerformance": 12, "playerReputation": 12 },
+            "metrics": {
+              "productQuality": 4,
+              "teamTrust": 4,
+              "stakeholderTrust": 4,
+              "deliveryProgress": 4,
+              "companyPerformance": 4,
+              "playerReputation": 4
+            },
             "advanceTime": 60
           },
           "nextLineId": "l48_end"
@@ -54,8 +77,16 @@
       "id": "l48_end",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "narrator",
       "speakerName": "Narator",

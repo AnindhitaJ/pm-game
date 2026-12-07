@@ -18,8 +18,16 @@
       "id": "l31_start",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",
@@ -31,8 +39,16 @@
       "id": "l31_kevin",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "neutral", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",
@@ -43,8 +59,17 @@
           "id": "l31_c_async",
           "label": "\"Stand-up singkat 10 menit tiap pagi untuk buka blocker, lalu selebihnya async update di KataChat agar jam fokus engineering dan desain tetap panjang.\"",
           "effects": {
-            "metrics": { "productQuality": 8, "teamTrust": 10, "deliveryProgress": 8, "playerReputation": 8 },
-            "relationship": { "npcId": "kevin_park", "friendship": 12, "emotionalConnection": 5 },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 4,
+              "deliveryProgress": 3,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "kevin_park",
+              "friendship": 12,
+              "emotionalConnection": 5
+            },
             "advanceTime": 45
           },
           "nextLineId": "l31_end"
@@ -53,8 +78,17 @@
           "id": "l31_c_pairing",
           "label": "\"Kita adakan sesi Trio Review tiap Rabu—PM, Tech, dan Design meninjau progres bareng supaya tidak ada miskomunikasi saat skala membesar.\"",
           "effects": {
-            "metrics": { "productQuality": 10, "teamTrust": 8, "deliveryProgress": 7, "playerReputation": 8 },
-            "relationship": { "npcId": "maya_putri", "friendship": 12, "emotionalConnection": 5 },
+            "metrics": {
+              "productQuality": 4,
+              "teamTrust": 3,
+              "deliveryProgress": 3,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "maya_putri",
+              "friendship": 12,
+              "emotionalConnection": 5
+            },
             "advanceTime": 45
           },
           "nextLineId": "l31_end"
@@ -65,8 +99,16 @@
       "id": "l31_end",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",

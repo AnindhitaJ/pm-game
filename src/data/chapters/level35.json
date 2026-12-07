@@ -18,8 +18,16 @@
       "id": "l35_start",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "neutral", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",
@@ -31,8 +39,16 @@
       "id": "l35_olivia",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "thinking", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -43,9 +59,20 @@
           "id": "l35_c_blameless",
           "label": "\"Ini bukan salah satu orang—ini celah di sistem deployment kita. Mari kita pasang automated guardrails dan checklist migrasi agar siapa pun tidak bisa memicu error serupa lagi.\"",
           "effects": {
-            "metrics": { "productQuality": 10, "teamTrust": 12, "stakeholderTrust": 8, "playerReputation": 10 },
-            "relationship": { "npcId": "olivia_chen", "friendship": 12, "emotionalConnection": 6 },
-            "storyFlags": { "kc_blameless_postmortem": true },
+            "metrics": {
+              "productQuality": 4,
+              "teamTrust": 4,
+              "stakeholderTrust": 3,
+              "playerReputation": 4
+            },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 12,
+              "emotionalConnection": 6
+            },
+            "storyFlags": {
+              "kc_blameless_postmortem": true
+            },
             "advanceTime": 60
           },
           "nextLineId": "l35_end_great"
@@ -54,9 +81,19 @@
           "id": "l35_c_blame",
           "label": "\"Kita harus memberi teguran tegas kepada pelaku kesalahan deploy agar ke depan semua orang jauh lebih berhati-hati.\"",
           "effects": {
-            "metrics": { "productQuality": 2, "teamTrust": -10, "stakeholderTrust": 2 },
-            "relationship": { "npcId": "kevin_park", "friendship": -5, "emotionalConnection": 0 },
-            "storyFlags": { "kc_blameless_postmortem": true },
+            "metrics": {
+              "productQuality": 1,
+              "teamTrust": -10,
+              "stakeholderTrust": 1
+            },
+            "relationship": {
+              "npcId": "kevin_park",
+              "friendship": -5,
+              "emotionalConnection": 0
+            },
+            "storyFlags": {
+              "kc_blameless_postmortem": true
+            },
             "advanceTime": 60
           },
           "nextLineId": "l35_end_blame"
@@ -67,8 +104,16 @@
       "id": "l35_end_great",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "happy", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -80,8 +125,16 @@
       "id": "l35_end_blame",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "sad", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "sad",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",

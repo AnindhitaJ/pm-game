@@ -31,9 +31,9 @@
               "nextNodeId": "sarah_resp_value",
               "effects": {
                 "metrics": {
-                  "stakeholderTrust": 5,
-                  "companyPerformance": 4,
-                  "productQuality": 3
+                  "stakeholderTrust": 2,
+                  "companyPerformance": 2,
+                  "productQuality": 1
                 },
                 "relationship": {
                   "npcId": "sarah_williams",
@@ -52,8 +52,8 @@
               "nextNodeId": "sarah_resp_speed",
               "effects": {
                 "metrics": {
-                  "stakeholderTrust": 4,
-                  "deliveryProgress": 3
+                  "stakeholderTrust": 2,
+                  "deliveryProgress": 1
                 },
                 "relationship": {
                   "npcId": "sarah_williams",
@@ -114,10 +114,10 @@
               "nextNodeId": "olivia_resp_discovery",
               "effects": {
                 "metrics": {
-                  "productQuality": 6,
-                  "teamTrust": 5,
-                  "stakeholderTrust": 3,
-                  "playerReputation": 4
+                  "productQuality": 2,
+                  "teamTrust": 2,
+                  "stakeholderTrust": 1,
+                  "playerReputation": 2
                 },
                 "relationship": {
                   "npcId": "olivia_chen",
@@ -137,8 +137,8 @@
               "nextNodeId": "olivia_resp_ship_fast",
               "effects": {
                 "metrics": {
-                  "deliveryProgress": 6,
-                  "stakeholderTrust": 4,
+                  "deliveryProgress": 2,
+                  "stakeholderTrust": 2,
                   "productQuality": -3,
                   "teamTrust": -2
                 },
@@ -160,10 +160,10 @@
               "nextNodeId": "olivia_resp_triage",
               "effects": {
                 "metrics": {
-                  "productQuality": 4,
-                  "deliveryProgress": 4,
-                  "stakeholderTrust": 4,
-                  "companyPerformance": 3
+                  "productQuality": 2,
+                  "deliveryProgress": 2,
+                  "stakeholderTrust": 2,
+                  "companyPerformance": 1
                 },
                 "relationship": {
                   "npcId": "olivia_chen",
@@ -232,9 +232,9 @@
               "nextNodeId": "kevin_resp_buffer",
               "effects": {
                 "metrics": {
-                  "teamTrust": 7,
-                  "productQuality": 5,
-                  "playerReputation": 3
+                  "teamTrust": 3,
+                  "productQuality": 2,
+                  "playerReputation": 1
                 },
                 "relationship": {
                   "npcId": "kevin_park",
@@ -254,9 +254,9 @@
               "nextNodeId": "kevin_resp_scope_cut",
               "effects": {
                 "metrics": {
-                  "deliveryProgress": 6,
-                  "teamTrust": 4,
-                  "companyPerformance": 3
+                  "deliveryProgress": 2,
+                  "teamTrust": 2,
+                  "companyPerformance": 1
                 },
                 "relationship": {
                   "npcId": "kevin_park",
@@ -276,8 +276,8 @@
               "nextNodeId": "kevin_resp_push",
               "effects": {
                 "metrics": {
-                  "deliveryProgress": 4,
-                  "stakeholderTrust": 2,
+                  "deliveryProgress": 2,
+                  "stakeholderTrust": 1,
                   "teamTrust": -6,
                   "productQuality": -3
                 },
@@ -348,8 +348,8 @@
               "nextNodeId": "maya_resp_join",
               "effects": {
                 "metrics": {
-                  "productQuality": 5,
-                  "teamTrust": 4
+                  "productQuality": 2,
+                  "teamTrust": 2
                 },
                 "relationship": {
                   "npcId": "maya_putri",
@@ -368,8 +368,8 @@
               "nextNodeId": "maya_resp_summary",
               "effects": {
                 "metrics": {
-                  "deliveryProgress": 3,
-                  "productQuality": 2
+                  "deliveryProgress": 1,
+                  "productQuality": 1
                 },
                 "relationship": {
                   "npcId": "maya_putri",
@@ -430,8 +430,8 @@
               "nextNodeId": "daniel_resp_experiment",
               "effects": {
                 "metrics": {
-                  "companyPerformance": 5,
-                  "stakeholderTrust": 3
+                  "companyPerformance": 2,
+                  "stakeholderTrust": 1
                 },
                 "relationship": {
                   "npcId": "daniel_carter",
@@ -450,8 +450,8 @@
               "nextNodeId": "daniel_resp_deep",
               "effects": {
                 "metrics": {
-                  "productQuality": 4,
-                  "companyPerformance": 3
+                  "productQuality": 2,
+                  "companyPerformance": 1
                 },
                 "relationship": {
                   "npcId": "daniel_carter",
@@ -512,9 +512,9 @@
               "nextNodeId": "nina_resp_weekly",
               "effects": {
                 "metrics": {
-                  "productQuality": 5,
-                  "teamTrust": 5,
-                  "playerReputation": 3
+                  "productQuality": 2,
+                  "teamTrust": 2,
+                  "playerReputation": 1
                 },
                 "relationship": {
                   "npcId": "nina",
@@ -533,8 +533,8 @@
               "nextNodeId": "nina_resp_sheet",
               "effects": {
                 "metrics": {
-                  "deliveryProgress": 4,
-                  "productQuality": 3
+                  "deliveryProgress": 2,
+                  "productQuality": 1
                 },
                 "relationship": {
                   "npcId": "nina",
@@ -595,12 +595,12 @@
               "nextNodeId": "demo_closing",
               "effects": {
                 "metrics": {
-                  "productQuality": 8,
-                  "teamTrust": 8,
-                  "stakeholderTrust": 8,
-                  "deliveryProgress": 10,
-                  "companyPerformance": 8,
-                  "playerReputation": 10
+                  "productQuality": 3,
+                  "teamTrust": 3,
+                  "stakeholderTrust": 3,
+                  "deliveryProgress": 4,
+                  "companyPerformance": 3,
+                  "playerReputation": 4
                 },
                 "storyFlags": {
                   "chapter1_demo_done": true
@@ -614,11 +614,11 @@
               "nextNodeId": "demo_closing",
               "effects": {
                 "metrics": {
-                  "stakeholderTrust": 9,
-                  "deliveryProgress": 10,
-                  "companyPerformance": 9,
-                  "playerReputation": 8,
-                  "teamTrust": 5
+                  "stakeholderTrust": 3,
+                  "deliveryProgress": 4,
+                  "companyPerformance": 3,
+                  "playerReputation": 3,
+                  "teamTrust": 2
                 },
                 "storyFlags": {
                   "chapter1_demo_done": true

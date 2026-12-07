@@ -20,7 +20,11 @@
       "id": "l4_intro",
       "backgroundId": "restaurant/warung-lunch.png",
       "actors": [
-        { "characterId": "nina", "expression": "smile", "slot": "center" }
+        {
+          "characterId": "nina",
+          "expression": "smile",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -32,7 +36,11 @@
       "id": "l4_transcript_1",
       "backgroundId": "restaurant/warung-lunch.png",
       "actors": [
-        { "characterId": "nina", "expression": "neutral", "slot": "center" }
+        {
+          "characterId": "nina",
+          "expression": "neutral",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Cerita #1 — Ibu Sari (Warung Kelontong)",
@@ -44,7 +52,11 @@
       "id": "l4_transcript_2",
       "backgroundId": "restaurant/warung-lunch.png",
       "actors": [
-        { "characterId": "nina", "expression": "thinking", "slot": "center" }
+        {
+          "characterId": "nina",
+          "expression": "thinking",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Cerita #2 & #3 — Pak Budi & Mbak Rina",
@@ -56,7 +68,11 @@
       "id": "l4_choice",
       "backgroundId": "restaurant/warung-lunch.png",
       "actors": [
-        { "characterId": "nina", "expression": "thinking", "slot": "center" }
+        {
+          "characterId": "nina",
+          "expression": "thinking",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -67,9 +83,19 @@
           "id": "l4_c_discovery",
           "label": "\"Boleh ceritain momen terakhir pas stok nggak cocok atau tiba-tiba habis? Bagian mana yang paling bikin repot pas warung lagi ramai?\"",
           "effects": {
-            "metrics": { "productQuality": 7, "teamTrust": 5, "playerReputation": 4 },
-            "relationship": { "npcId": "nina", "friendship": 14, "emotionalConnection": 8 },
-            "storyFlags": { "l4_discovery_quality": "high" },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 2,
+              "playerReputation": 2
+            },
+            "relationship": {
+              "npcId": "nina",
+              "friendship": 14,
+              "emotionalConnection": 8
+            },
+            "storyFlags": {
+              "l4_discovery_quality": "high"
+            },
             "advanceTime": 60
           },
           "nextLineId": "l4_resp_good"
@@ -78,9 +104,18 @@
           "id": "l4_c_leading",
           "label": "\"Kalau minggu depan kami bikinin tombol Export PDF sama scan barcode, Ibu dan Bapak pasti langsung pakai tiap hari kan?\"",
           "effects": {
-            "metrics": { "deliveryProgress": 3, "productQuality": -2 },
-            "relationship": { "npcId": "nina", "friendship": 6, "emotionalConnection": 2 },
-            "storyFlags": { "l4_discovery_quality": "leading" },
+            "metrics": {
+              "deliveryProgress": 1,
+              "productQuality": -2
+            },
+            "relationship": {
+              "npcId": "nina",
+              "friendship": 6,
+              "emotionalConnection": 2
+            },
+            "storyFlags": {
+              "l4_discovery_quality": "leading"
+            },
             "advanceTime": 60
           },
           "nextLineId": "l4_resp_learn"
@@ -91,7 +126,11 @@
       "id": "l4_resp_good",
       "backgroundId": "restaurant/warung-lunch.png",
       "actors": [
-        { "characterId": "nina", "expression": "smile", "slot": "center" }
+        {
+          "characterId": "nina",
+          "expression": "smile",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -103,7 +142,11 @@
       "id": "l4_resp_learn",
       "backgroundId": "restaurant/warung-lunch.png",
       "actors": [
-        { "characterId": "nina", "expression": "surprised", "slot": "center" }
+        {
+          "characterId": "nina",
+          "expression": "surprised",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",

@@ -19,8 +19,16 @@
         "id": "l46f_start",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "kevin_park", "expression": "happy", "slot": "left" },
-          { "characterId": "daniel_carter", "expression": "happy", "slot": "right" }
+          {
+            "characterId": "kevin_park",
+            "expression": "happy",
+            "slot": "left"
+          },
+          {
+            "characterId": "daniel_carter",
+            "expression": "happy",
+            "slot": "right"
+          }
         ],
         "activeSpeakerId": "narrator",
         "speakerName": "Narator",
@@ -30,8 +38,16 @@
             "id": "l46f_c_kevin",
             "label": "Genggam tangan Kevin Park & berjanji melangkah bersama setelah semua kesibukan rilis ini",
             "effects": {
-              "relationship": { "npcId": "kevin_park", "friendship": 20, "emotionalConnection": 20 },
-              "storyFlags": { "partner_npc_id": "kevin_park", "finale_route_npc": "kevin_park", "heart_to_heart_status": "Partner" },
+              "relationship": {
+                "npcId": "kevin_park",
+                "friendship": 20,
+                "emotionalConnection": 20
+              },
+              "storyFlags": {
+                "partner_npc_id": "kevin_park",
+                "finale_route_npc": "kevin_park",
+                "heart_to_heart_status": "Partner"
+              },
               "advanceTime": 60
             },
             "nextLineId": "l46f_kevin"
@@ -40,8 +56,16 @@
             "id": "l46f_c_daniel",
             "label": "Sambut senyum Daniel Carter & rayakan masa depan kalian berdua di Kota Arunika",
             "effects": {
-              "relationship": { "npcId": "daniel_carter", "friendship": 20, "emotionalConnection": 20 },
-              "storyFlags": { "partner_npc_id": "daniel_carter", "finale_route_npc": "daniel_carter", "heart_to_heart_status": "Partner" },
+              "relationship": {
+                "npcId": "daniel_carter",
+                "friendship": 20,
+                "emotionalConnection": 20
+              },
+              "storyFlags": {
+                "partner_npc_id": "daniel_carter",
+                "finale_route_npc": "daniel_carter",
+                "heart_to_heart_status": "Partner"
+              },
               "advanceTime": 60
             },
             "nextLineId": "l46f_daniel"
@@ -50,8 +74,14 @@
             "id": "l46f_c_solo",
             "label": "Nikmati hembusan angin malam Arunika sambil merayakan persahabatan erat dengan seluruh tim",
             "effects": {
-              "metrics": { "teamTrust": 8, "playerReputation": 8 },
-              "storyFlags": { "finale_route_npc": "solo_ally", "heart_to_heart_status": "Close Ally" },
+              "metrics": {
+                "teamTrust": 3,
+                "playerReputation": 3
+              },
+              "storyFlags": {
+                "finale_route_npc": "solo_ally",
+                "heart_to_heart_status": "Close Ally"
+              },
               "advanceTime": 60
             },
             "nextLineId": "l46f_solo"
@@ -62,7 +92,11 @@
         "id": "l46f_kevin",
         "backgroundId": "restaurant/cafe-night.png",
         "actors": [
-          { "characterId": "kevin_park", "expression": "embarrassed", "slot": "center" }
+          {
+            "characterId": "kevin_park",
+            "expression": "embarrassed",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "kevin_park",
         "speakerName": "Kevin Park",
@@ -74,7 +108,11 @@
         "id": "l46f_daniel",
         "backgroundId": "restaurant/cafe-night.png",
         "actors": [
-          { "characterId": "daniel_carter", "expression": "happy", "slot": "center" }
+          {
+            "characterId": "daniel_carter",
+            "expression": "happy",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "daniel_carter",
         "speakerName": "Daniel Carter",
@@ -86,8 +124,16 @@
         "id": "l46f_solo",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "kevin_park", "expression": "happy", "slot": "left" },
-          { "characterId": "daniel_carter", "expression": "happy", "slot": "right" }
+          {
+            "characterId": "kevin_park",
+            "expression": "happy",
+            "slot": "left"
+          },
+          {
+            "characterId": "daniel_carter",
+            "expression": "happy",
+            "slot": "right"
+          }
         ],
         "activeSpeakerId": "narrator",
         "speakerName": "Narator",
@@ -116,8 +162,16 @@
         "id": "l46m_start",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "maya_putri", "expression": "happy", "slot": "left" },
-          { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+          {
+            "characterId": "maya_putri",
+            "expression": "happy",
+            "slot": "left"
+          },
+          {
+            "characterId": "olivia_chen",
+            "expression": "happy",
+            "slot": "right"
+          }
         ],
         "activeSpeakerId": "narrator",
         "speakerName": "Narator",
@@ -127,8 +181,16 @@
             "id": "l46m_c_maya",
             "label": "Gandeng tangan Maya Putri & berjanji terus melukis cerita bersama di Arunika",
             "effects": {
-              "relationship": { "npcId": "maya_putri", "friendship": 20, "emotionalConnection": 20 },
-              "storyFlags": { "partner_npc_id": "maya_putri", "finale_route_npc": "maya_putri", "heart_to_heart_status": "Partner" },
+              "relationship": {
+                "npcId": "maya_putri",
+                "friendship": 20,
+                "emotionalConnection": 20
+              },
+              "storyFlags": {
+                "partner_npc_id": "maya_putri",
+                "finale_route_npc": "maya_putri",
+                "heart_to_heart_status": "Partner"
+              },
               "advanceTime": 60
             },
             "nextLineId": "l46m_maya"
@@ -137,8 +199,16 @@
             "id": "l46m_c_olivia",
             "label": "Beri janji setia kepada Olivia Chen menjelang kepindahannya ke Singapura",
             "effects": {
-              "relationship": { "npcId": "olivia_chen", "friendship": 20, "emotionalConnection": 20 },
-              "storyFlags": { "partner_npc_id": "olivia_chen", "finale_route_npc": "olivia_chen", "heart_to_heart_status": "Partner" },
+              "relationship": {
+                "npcId": "olivia_chen",
+                "friendship": 20,
+                "emotionalConnection": 20
+              },
+              "storyFlags": {
+                "partner_npc_id": "olivia_chen",
+                "finale_route_npc": "olivia_chen",
+                "heart_to_heart_status": "Partner"
+              },
               "advanceTime": 60
             },
             "nextLineId": "l46m_olivia"
@@ -147,8 +217,16 @@
             "id": "l46m_c_nina",
             "label": "Berjalan beriringan bersama Nina di bawah lampu malam Kota Arunika",
             "effects": {
-              "relationship": { "npcId": "nina", "friendship": 20, "emotionalConnection": 20 },
-              "storyFlags": { "partner_npc_id": "nina", "finale_route_npc": "nina", "heart_to_heart_status": "Partner" },
+              "relationship": {
+                "npcId": "nina",
+                "friendship": 20,
+                "emotionalConnection": 20
+              },
+              "storyFlags": {
+                "partner_npc_id": "nina",
+                "finale_route_npc": "nina",
+                "heart_to_heart_status": "Partner"
+              },
               "advanceTime": 60
             },
             "nextLineId": "l46m_nina"
@@ -157,8 +235,14 @@
             "id": "l46m_c_solo",
             "label": "Nikmati malam tenang Arunika sambil merayakan persahabatan erat dengan seluruh tim",
             "effects": {
-              "metrics": { "teamTrust": 8, "playerReputation": 8 },
-              "storyFlags": { "finale_route_npc": "solo_ally", "heart_to_heart_status": "Close Ally" },
+              "metrics": {
+                "teamTrust": 3,
+                "playerReputation": 3
+              },
+              "storyFlags": {
+                "finale_route_npc": "solo_ally",
+                "heart_to_heart_status": "Close Ally"
+              },
               "advanceTime": 60
             },
             "nextLineId": "l46m_solo"
@@ -169,7 +253,11 @@
         "id": "l46m_maya",
         "backgroundId": "restaurant/cafe-night.png",
         "actors": [
-          { "characterId": "maya_putri", "expression": "embarrassed", "slot": "center" }
+          {
+            "characterId": "maya_putri",
+            "expression": "embarrassed",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "maya_putri",
         "speakerName": "Maya Putri",
@@ -181,7 +269,11 @@
         "id": "l46m_olivia",
         "backgroundId": "restaurant/cafe-night.png",
         "actors": [
-          { "characterId": "olivia_chen", "expression": "happy", "slot": "center" }
+          {
+            "characterId": "olivia_chen",
+            "expression": "happy",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "olivia_chen",
         "speakerName": "Olivia Chen",
@@ -193,7 +285,11 @@
         "id": "l46m_nina",
         "backgroundId": "restaurant/cafe-night.png",
         "actors": [
-          { "characterId": "nina", "expression": "embarrassed", "slot": "center" }
+          {
+            "characterId": "nina",
+            "expression": "embarrassed",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "nina",
         "speakerName": "Nina",
@@ -205,8 +301,16 @@
         "id": "l46m_solo",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "maya_putri", "expression": "happy", "slot": "left" },
-          { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+          {
+            "characterId": "maya_putri",
+            "expression": "happy",
+            "slot": "left"
+          },
+          {
+            "characterId": "olivia_chen",
+            "expression": "happy",
+            "slot": "right"
+          }
         ],
         "activeSpeakerId": "narrator",
         "speakerName": "Narator",

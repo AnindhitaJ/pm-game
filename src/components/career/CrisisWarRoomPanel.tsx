@@ -74,16 +74,16 @@ export function CrisisWarRoomPanel() {
     applyDialogueEffects({
       metrics: isOptimal
         ? {
-            productQuality: 4,
-            teamTrust: 10,
-            stakeholderTrust: 6,
-            playerReputation: 10,
+            productQuality: 2,
+            teamTrust: 5,
+            stakeholderTrust: 3,
+            playerReputation: 5,
           }
         : {
             productQuality: -4,
-            teamTrust: 4,
+            teamTrust: 2,
             stakeholderTrust: -2,
-            playerReputation: 4,
+            playerReputation: 2,
           },
       storyFlags: {
         l34_triage_optimal: isOptimal,

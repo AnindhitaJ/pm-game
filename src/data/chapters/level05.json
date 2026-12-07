@@ -18,8 +18,16 @@
       "id": "l5_intro",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "daniel_carter",
       "speakerName": "Daniel Carter",
@@ -31,8 +39,16 @@
       "id": "l5_olivia_note",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "thinking", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -44,8 +60,16 @@
       "id": "l5_choice",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "neutral", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "daniel_carter",
       "speakerName": "Daniel Carter",
@@ -56,9 +80,19 @@
           "id": "l5_c_validate",
           "label": "\"Ide bagus untuk growth, Daniel! Yuk kita validasi dulu datanya bareng Nina & Olivia sambil memastikan fondasi stok aman agar promo tidak bikin kasir error.\"",
           "effects": {
-            "metrics": { "stakeholderTrust": 5, "teamTrust": 6, "productQuality": 5 },
-            "relationship": { "npcId": "daniel_carter", "friendship": 14, "emotionalConnection": 6 },
-            "storyFlags": { "l5_strategy": "data_validation" },
+            "metrics": {
+              "stakeholderTrust": 2,
+              "teamTrust": 2,
+              "productQuality": 2
+            },
+            "relationship": {
+              "npcId": "daniel_carter",
+              "friendship": 14,
+              "emotionalConnection": 6
+            },
+            "storyFlags": {
+              "l5_strategy": "data_validation"
+            },
             "advanceTime": 30
           },
           "nextLineId": "l5_resp_validate"
@@ -67,9 +101,20 @@
           "id": "l5_c_yes",
           "label": "\"Siap Daniel, langsung kita masukkan ke sprint minggu ini supaya target growth langsung terkejar!\"",
           "effects": {
-            "metrics": { "stakeholderTrust": 6, "deliveryProgress": 4, "teamTrust": -4, "productQuality": -3 },
-            "relationship": { "npcId": "daniel_carter", "friendship": 16, "emotionalConnection": 4 },
-            "storyFlags": { "l5_strategy": "immediate_yes" },
+            "metrics": {
+              "stakeholderTrust": 2,
+              "deliveryProgress": 2,
+              "teamTrust": -4,
+              "productQuality": -3
+            },
+            "relationship": {
+              "npcId": "daniel_carter",
+              "friendship": 16,
+              "emotionalConnection": 4
+            },
+            "storyFlags": {
+              "l5_strategy": "immediate_yes"
+            },
             "advanceTime": 30
           },
           "nextLineId": "l5_resp_yes"
@@ -80,8 +125,16 @@
       "id": "l5_resp_validate",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "daniel_carter",
       "speakerName": "Daniel Carter",
@@ -93,8 +146,16 @@
       "id": "l5_resp_yes",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "surprised", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "surprised",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",

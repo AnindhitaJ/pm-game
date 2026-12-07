@@ -76,10 +76,10 @@ export function AbTestSimulatorPanel() {
 
     applyDialogueEffects({
       metrics: {
-        productQuality: isStrong ? 9 : 3,
-        teamTrust: isStrong ? 8 : 3,
-        companyPerformance: isStrong ? 8 : 4,
-        playerReputation: isStrong ? 8 : 4,
+        productQuality: isStrong ? 4 : 1,
+        teamTrust: isStrong ? 4 : 1,
+        companyPerformance: isStrong ? 4 : 2,
+        playerReputation: isStrong ? 4 : 2,
       },
       storyFlags: {
         l23_ab_variant: variant,

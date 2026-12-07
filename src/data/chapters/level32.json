@@ -18,8 +18,16 @@
       "id": "l32_start",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -31,8 +39,16 @@
       "id": "l32_choice",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "thinking", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -43,8 +59,18 @@
           "id": "l32_c_standard_api",
           "label": "\"Kita terima kemitraannya dengan skema bertahap—bangun Standard Public API yang bisa dipakai semua distributor dalam 5 minggu, dimulai dengan pilot 500 warung dulu.\"",
           "effects": {
-            "metrics": { "productQuality": 9, "teamTrust": 9, "stakeholderTrust": 9, "companyPerformance": 10, "playerReputation": 9 },
-            "relationship": { "npcId": "sarah_williams", "friendship": 12, "emotionalConnection": 5 },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 3,
+              "stakeholderTrust": 3,
+              "companyPerformance": 4,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "sarah_williams",
+              "friendship": 12,
+              "emotionalConnection": 5
+            },
             "advanceTime": 60
           },
           "nextLineId": "l32_end_smart"
@@ -53,8 +79,17 @@
           "id": "l32_c_rush_custom",
           "label": "\"Peluang 15.000 warung terlalu besar untuk dilewatkan. Kita kerahkan seluruh squad lembur 3 minggu demi memenuhi API kustom mereka.\"",
           "effects": {
-            "metrics": { "productQuality": -6, "teamTrust": -9, "stakeholderTrust": 7, "companyPerformance": 5 },
-            "relationship": { "npcId": "kevin_park", "friendship": -4, "emotionalConnection": 0 },
+            "metrics": {
+              "productQuality": -6,
+              "teamTrust": -9,
+              "stakeholderTrust": 3,
+              "companyPerformance": 2
+            },
+            "relationship": {
+              "npcId": "kevin_park",
+              "friendship": -4,
+              "emotionalConnection": 0
+            },
             "advanceTime": 60
           },
           "nextLineId": "l32_end_rush"
@@ -65,8 +100,16 @@
       "id": "l32_end_smart",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -78,8 +121,16 @@
       "id": "l32_end_rush",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "neutral", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "sad", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "sad",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",

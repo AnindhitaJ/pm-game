@@ -18,8 +18,16 @@
       "id": "l22_start",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "surprised", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "surprised",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "daniel_carter",
       "speakerName": "Daniel Carter",
@@ -31,8 +39,16 @@
       "id": "l22_choice",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "thinking", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -43,9 +59,21 @@
           "id": "l22_c_differentiate",
           "label": "\"Jangan terjebak meniru semua fitur mereka. Kita bedah ulasan pengguna WarungKu dulu—keunggulan utama kita adalah aplikasi ringan dan anti-hilang saat offline!\"",
           "effects": {
-            "metrics": { "productQuality": 9, "teamTrust": 7, "stakeholderTrust": 8, "companyPerformance": 8, "playerReputation": 9 },
-            "relationship": { "npcId": "olivia_chen", "friendship": 10, "emotionalConnection": 5 },
-            "storyFlags": { "kc_competitor_trap": true },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 3,
+              "stakeholderTrust": 3,
+              "companyPerformance": 3,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 10,
+              "emotionalConnection": 5
+            },
+            "storyFlags": {
+              "kc_competitor_trap": true
+            },
             "advanceTime": 45
           },
           "nextLineId": "l22_end_smart"
@@ -54,9 +82,20 @@
           "id": "l22_c_copy",
           "label": "\"Kita kejar setidaknya 4 fitur populer mereka di sprint depan biar iklan kita tidak kalah ramai dari WarungKu.\"",
           "effects": {
-            "metrics": { "productQuality": -4, "teamTrust": -4, "deliveryProgress": 3, "companyPerformance": 2 },
-            "relationship": { "npcId": "daniel_carter", "friendship": 8, "emotionalConnection": 3 },
-            "storyFlags": { "kc_competitor_trap": true },
+            "metrics": {
+              "productQuality": -4,
+              "teamTrust": -4,
+              "deliveryProgress": 1,
+              "companyPerformance": 1
+            },
+            "relationship": {
+              "npcId": "daniel_carter",
+              "friendship": 8,
+              "emotionalConnection": 3
+            },
+            "storyFlags": {
+              "kc_competitor_trap": true
+            },
             "advanceTime": 45
           },
           "nextLineId": "l22_end_copy"
@@ -67,8 +106,16 @@
       "id": "l22_end_smart",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "daniel_carter",
       "speakerName": "Daniel Carter",
@@ -80,8 +127,16 @@
       "id": "l22_end_copy",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "neutral", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "sad", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "sad",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",

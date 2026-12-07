@@ -18,8 +18,16 @@
       "id": "l14_start",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "surprised", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "surprised",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -31,8 +39,16 @@
       "id": "l14_kevin",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "thinking", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",
@@ -43,8 +59,18 @@
           "id": "l14_c_hotfix_now",
           "label": "\"Kehilangan data penjualan itu bug kritis (P0). Segera jalankan hotfix sekarang, dan Nina bantu kabari 6 user beta bahwa data mereka sedang kami lindungi.\"",
           "effects": {
-            "metrics": { "productQuality": 9, "teamTrust": 7, "stakeholderTrust": 6, "companyPerformance": 6, "playerReputation": 8 },
-            "relationship": { "npcId": "nina", "friendship": 14, "emotionalConnection": 7 },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 3,
+              "stakeholderTrust": 2,
+              "companyPerformance": 2,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "nina",
+              "friendship": 14,
+              "emotionalConnection": 7
+            },
             "advanceTime": 60
           },
           "nextLineId": "l14_end_hotfix"
@@ -53,8 +79,17 @@
           "id": "l14_c_workaround",
           "label": "\"Kita kirim panduan workaround sementara lewat Nina agar user tidak menutup aplikasi saat offline, lalu jadwalkan fix setelah fitur lain beres.\"",
           "effects": {
-            "metrics": { "productQuality": -3, "teamTrust": 2, "deliveryProgress": 7, "stakeholderTrust": 2 },
-            "relationship": { "npcId": "nina", "friendship": 6, "emotionalConnection": 2 },
+            "metrics": {
+              "productQuality": -3,
+              "teamTrust": 1,
+              "deliveryProgress": 3,
+              "stakeholderTrust": 1
+            },
+            "relationship": {
+              "npcId": "nina",
+              "friendship": 6,
+              "emotionalConnection": 2
+            },
             "advanceTime": 45
           },
           "nextLineId": "l14_end_workaround"
@@ -65,8 +100,16 @@
       "id": "l14_end_hotfix",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "smile", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -78,8 +121,16 @@
       "id": "l14_end_workaround",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "thinking", "slot": "left" },
-        { "characterId": "kevin_park", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "kevin_park",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",

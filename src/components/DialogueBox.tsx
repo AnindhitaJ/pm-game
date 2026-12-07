@@ -28,6 +28,7 @@ export function DialogueBox() {
   const closeDialogue = useGameStore((s) => s.closeDialogue);
   const closeVNScript = useGameStore((s) => s.closeVNScript);
   const finishOpeningCinematic = useGameStore((s) => s.finishOpeningCinematic);
+  const setStarterDecor = useGameStore((s) => s.setStarterDecor);
   const setStoryFlag = useGameStore((s) => s.setStoryFlag);
   const completeLevelWithSummary = useGameStore(
     (s) => s.completeLevelWithSummary
@@ -83,8 +84,10 @@ export function DialogueBox() {
   // Sync VNStage background & character busts reactively
   useEffect(() => {
     if (scriptLine && activeScript) {
-      // Untuk Look Around di apartment, biarkan mengikuti waktu siang/malam saat ini
-      const keepCurrentRoomTimeBg = activeScript.id === 'l1_look_around';
+      // Untuk Look Around & Unpack Box di apartment, biarkan mengikuti waktu siang/malam saat ini
+      const keepCurrentRoomTimeBg =
+        activeScript.id === 'l1_look_around' ||
+        activeScript.id === 'l1_unpack_box';
 
       setStageVisual({
         backgroundOverride: keepCurrentRoomTimeBg
@@ -108,28 +111,28 @@ export function DialogueBox() {
       const actors: StageActor[] =
         activeDialogueNpcId === 'first_demo'
           ? [
-              {
-                characterId: 'olivia_chen',
-                expression: npcNode.speakerName.includes('Olivia')
-                  ? expression
-                  : 'smile',
-                slot: 'left',
-              },
-              {
-                characterId: 'sarah_williams',
-                expression: npcNode.speakerName.includes('Sarah')
-                  ? expression
-                  : 'smile',
-                slot: 'right',
-              },
-            ]
+            {
+              characterId: 'olivia_chen',
+              expression: npcNode.speakerName.includes('Olivia')
+                ? expression
+                : 'smile',
+              slot: 'left',
+            },
+            {
+              characterId: 'sarah_williams',
+              expression: npcNode.speakerName.includes('Sarah')
+                ? expression
+                : 'smile',
+              slot: 'right',
+            },
+          ]
           : [
-              {
-                characterId: activeDialogueNpcId,
-                expression,
-                slot: 'center',
-              },
-            ];
+            {
+              characterId: activeDialogueNpcId,
+              expression,
+              slot: 'center',
+            },
+          ];
 
       setStageVisual({
         backgroundOverride: null,
@@ -270,7 +273,7 @@ export function DialogueBox() {
   // Auto-advance timer when Auto mode is enabled & no choices pending
   const hasActiveChoices = Boolean(
     (scriptLine?.choices && scriptLine.choices.length > 0) ||
-      (npcNode?.choices && npcNode.choices.length > 0)
+    (npcNode?.choices && npcNode.choices.length > 0)
   );
 
   useEffect(() => {
@@ -345,6 +348,9 @@ export function DialogueBox() {
   };
 
   const handleScriptChoice = (choice: VNScriptChoice) => {
+    if (choice.starterDecor) {
+      setStarterDecor(choice.starterDecor);
+    }
     if (choice.effects) {
       applyDialogueEffects(choice.effects);
       pushMetricToasts(choice.effects.metrics);
@@ -388,11 +394,10 @@ export function DialogueBox() {
             return (
               <div
                 key={toast.id}
-                className={`border-2 px-3 py-1 text-xs font-extrabold shadow-[3px_3px_0px_#55505D] ${
-                  isPositive
-                    ? 'border-[#7252A5] bg-[#FFF5E8] text-[#7252A5]'
-                    : 'border-[#A77E62] bg-[#E8B8C6] text-[#55505D]'
-                }`}
+                className={`border-2 px-3 py-1 text-xs font-extrabold shadow-[3px_3px_0px_#55505D] ${isPositive
+                  ? 'border-[#7252A5] bg-[#FFF5E8] text-[#7252A5]'
+                  : 'border-[#A77E62] bg-[#E8B8C6] text-[#55505D]'
+                  }`}
               >
                 {isPositive ? `+${toast.delta}` : toast.delta}{' '}
                 {PM_METRIC_LABELS[toast.metricKey]}
@@ -477,11 +482,10 @@ export function DialogueBox() {
                 <button
                   type="button"
                   onClick={() => setIsAutoMode((v) => !v)}
-                  className={`cursor-pointer border-2 border-[#55505D] px-2.5 py-0.5 text-[11px] font-extrabold transition-colors ${
-                    isAutoMode
-                      ? 'bg-[#7252A5] text-[#FFF5E8]'
-                      : 'bg-[#FFF5E8] text-[#55505D] hover:bg-[#E8DDF3]'
-                  }`}
+                  className={`cursor-pointer border-2 border-[#55505D] px-2.5 py-0.5 text-[11px] font-extrabold transition-colors ${isAutoMode
+                    ? 'bg-[#7252A5] text-[#FFF5E8]'
+                    : 'bg-[#FFF5E8] text-[#55505D] hover:bg-[#E8DDF3]'
+                    }`}
                 >
                   {isAutoMode ? 'Auto: ON' : 'Auto'}
                 </button>

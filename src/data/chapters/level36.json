@@ -73,8 +73,8 @@
             "label": "Jaga kehangatan sebagai Close Ally terbaik sambil tetap fokus mengejar puncak karir bersama",
             "effects": {
               "metrics": {
-                "teamTrust": 10,
-                "playerReputation": 6
+                "teamTrust": 4,
+                "playerReputation": 2
               },
               "relationship": {
                 "npcId": "kevin_park",
@@ -236,8 +236,8 @@
             "label": "Jaga kehangatan sebagai Close Ally terbaik sambil tetap fokus mengejar puncak karir bersama",
             "effects": {
               "metrics": {
-                "teamTrust": 10,
-                "playerReputation": 6
+                "teamTrust": 4,
+                "playerReputation": 2
               },
               "relationship": {
                 "npcId": "maya_putri",

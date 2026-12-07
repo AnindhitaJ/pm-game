@@ -20,8 +20,16 @@
       "id": "l2_lobby_1",
       "backgroundId": "office/lobby-day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -33,8 +41,16 @@
       "id": "l2_lobby_2",
       "backgroundId": "office/lobby-day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "neutral", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -46,8 +62,16 @@
       "id": "l2_lobby_choice",
       "backgroundId": "office/lobby-day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -58,9 +82,19 @@
           "id": "l2_c1_learn",
           "label": "\"Terima kasih sambutannya! Aku siap mendengarkan dan belajar dari seluruh tim.\"",
           "effects": {
-            "metrics": { "teamTrust": 4, "stakeholderTrust": 4 },
-            "relationship": { "npcId": "olivia_chen", "friendship": 10, "emotionalConnection": 4 },
-            "storyFlags": { "sarah_intro_done": true, "olivia_briefing_done": true }
+            "metrics": {
+              "teamTrust": 2,
+              "stakeholderTrust": 2
+            },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 10,
+              "emotionalConnection": 4
+            },
+            "storyFlags": {
+              "sarah_intro_done": true,
+              "olivia_briefing_done": true
+            }
           },
           "nextLineId": "l2_office_kevin"
         },
@@ -68,9 +102,19 @@
           "id": "l2_c2_impact",
           "label": "\"Tidak sabar langsung ikut mendorong pertumbuhan Kataloka Bisnis untuk UMKM!\"",
           "effects": {
-            "metrics": { "stakeholderTrust": 5, "companyPerformance": 3 },
-            "relationship": { "npcId": "sarah_williams", "friendship": 10, "emotionalConnection": 4 },
-            "storyFlags": { "sarah_intro_done": true, "olivia_briefing_done": true }
+            "metrics": {
+              "stakeholderTrust": 2,
+              "companyPerformance": 1
+            },
+            "relationship": {
+              "npcId": "sarah_williams",
+              "friendship": 10,
+              "emotionalConnection": 4
+            },
+            "storyFlags": {
+              "sarah_intro_done": true,
+              "olivia_briefing_done": true
+            }
           },
           "nextLineId": "l2_office_kevin"
         }
@@ -80,8 +124,16 @@
       "id": "l2_office_kevin",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "neutral", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",
@@ -93,8 +145,16 @@
       "id": "l2_office_maya",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "thinking", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",
@@ -106,8 +166,16 @@
       "id": "l2_office_daniel",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "smile", "slot": "left" },
-        { "characterId": "nina", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "nina",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "daniel_carter",
       "speakerName": "Daniel Carter",
@@ -119,8 +187,16 @@
       "id": "l2_office_nina",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "daniel_carter", "expression": "surprised", "slot": "left" },
-        { "characterId": "nina", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "daniel_carter",
+          "expression": "surprised",
+          "slot": "left"
+        },
+        {
+          "characterId": "nina",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -141,7 +217,11 @@
       "id": "l2_wrap",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "center" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",

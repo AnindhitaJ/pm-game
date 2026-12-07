@@ -18,7 +18,11 @@
       "id": "l29_start",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "center" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -29,8 +33,16 @@
           "id": "l29_c_outcome",
           "label": "\"Fokus pada Outcome—tunjukkan bagaimana perbaikan offline, eksperimen onboarding, dan paket Kataloka Pro mendorong retensi sekaligus pendapatan sehat.\"",
           "effects": {
-            "metrics": { "stakeholderTrust": 10, "companyPerformance": 9, "playerReputation": 9 },
-            "relationship": { "npcId": "olivia_chen", "friendship": 12, "emotionalConnection": 6 },
+            "metrics": {
+              "stakeholderTrust": 4,
+              "companyPerformance": 3,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 12,
+              "emotionalConnection": 6
+            },
             "advanceTime": 60
           },
           "nextLineId": "l29_end_sharp"
@@ -39,8 +51,16 @@
           "id": "l29_c_features",
           "label": "\"Tampilkan daftar lengkap seluruh fitur yang sudah kita rilis kuartal ini agar investor melihat produktivitas tim kita sangat tinggi.\"",
           "effects": {
-            "metrics": { "stakeholderTrust": 5, "deliveryProgress": 6, "playerReputation": 5 },
-            "relationship": { "npcId": "olivia_chen", "friendship": 6, "emotionalConnection": 2 },
+            "metrics": {
+              "stakeholderTrust": 2,
+              "deliveryProgress": 2,
+              "playerReputation": 2
+            },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 6,
+              "emotionalConnection": 2
+            },
             "advanceTime": 60
           },
           "nextLineId": "l29_end_ok"
@@ -51,7 +71,11 @@
       "id": "l29_end_sharp",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "happy", "slot": "center" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "happy",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -63,7 +87,11 @@
       "id": "l29_end_ok",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "thinking", "slot": "center" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "thinking",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",

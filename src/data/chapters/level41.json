@@ -18,8 +18,16 @@
       "id": "l41_start",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "left" },
-        { "characterId": "sarah_williams", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "sarah_williams",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -31,8 +39,16 @@
       "id": "l41_sarah",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "neutral", "slot": "left" },
-        { "characterId": "sarah_williams", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "sarah_williams",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -43,8 +59,17 @@
           "id": "l41_c_ecosystem",
           "label": "\"Integrasi Kasir, Stok, dan Restok Otomatis ke Distributor—menghemat waktu belanja pemilik warung hingga 5 jam setiap minggu.\"",
           "effects": {
-            "metrics": { "productQuality": 8, "stakeholderTrust": 10, "companyPerformance": 10, "playerReputation": 9 },
-            "relationship": { "npcId": "sarah_williams", "friendship": 12, "emotionalConnection": 6 },
+            "metrics": {
+              "productQuality": 3,
+              "stakeholderTrust": 4,
+              "companyPerformance": 4,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "sarah_williams",
+              "friendship": 12,
+              "emotionalConnection": 6
+            },
             "advanceTime": 45
           },
           "nextLineId": "l41_end"
@@ -53,8 +78,17 @@
           "id": "l41_c_empower_team",
           "label": "\"Arsitektur modular yang ringan untuk HP spesifikasi rendah sekaligus memberdayakan tiga squad produk agar bisa merilis lebih mandiri.\"",
           "effects": {
-            "metrics": { "productQuality": 10, "teamTrust": 10, "deliveryProgress": 9, "playerReputation": 9 },
-            "relationship": { "npcId": "olivia_chen", "friendship": 12, "emotionalConnection": 6 },
+            "metrics": {
+              "productQuality": 4,
+              "teamTrust": 4,
+              "deliveryProgress": 3,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 12,
+              "emotionalConnection": 6
+            },
             "advanceTime": 45
           },
           "nextLineId": "l41_end"
@@ -65,8 +99,16 @@
       "id": "l41_end",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "happy", "slot": "left" },
-        { "characterId": "sarah_williams", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "sarah_williams",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",

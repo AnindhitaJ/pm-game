@@ -86,11 +86,11 @@ export function GoNoGoChecklistPanel() {
     if (decision === 'delay_24h') {
       applyDialogueEffects({
         metrics: {
-          productQuality: 10,
-          teamTrust: 8,
-          stakeholderTrust: 2,
-          companyPerformance: 6,
-          playerReputation: 8,
+          productQuality: 5,
+          teamTrust: 4,
+          stakeholderTrust: 1,
+          companyPerformance: 3,
+          playerReputation: 4,
         },
         storyFlags: {
           l18_release_decision: 'delay_24h',
@@ -115,11 +115,11 @@ export function GoNoGoChecklistPanel() {
       applyDialogueEffects({
         metrics: {
           productQuality: -2,
-          teamTrust: 2,
-          stakeholderTrust: 7,
-          deliveryProgress: 10,
-          companyPerformance: 5,
-          playerReputation: 5,
+          teamTrust: 1,
+          stakeholderTrust: 4,
+          deliveryProgress: 5,
+          companyPerformance: 3,
+          playerReputation: 3,
         },
         storyFlags: {
           l18_release_decision: 'ship_now',

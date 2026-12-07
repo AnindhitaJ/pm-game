@@ -19,8 +19,16 @@
         "id": "l26f_start",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
-          { "characterId": "daniel_carter", "expression": "smile", "slot": "right" }
+          {
+            "characterId": "kevin_park",
+            "expression": "smile",
+            "slot": "left"
+          },
+          {
+            "characterId": "daniel_carter",
+            "expression": "smile",
+            "slot": "right"
+          }
         ],
         "activeSpeakerId": "narrator",
         "speakerName": "Narator",
@@ -30,9 +38,17 @@
             "id": "l26f_c_kevin",
             "label": "Menghabiskan sore hingga malam di kedai kopi tenang bersama Kevin Park",
             "effects": {
-              "metrics": { "teamTrust": 6 },
-              "relationship": { "npcId": "kevin_park", "friendship": 30, "emotionalConnection": 35 },
-              "storyFlags": { "romantic_tension_partner": "kevin_park" },
+              "metrics": {
+                "teamTrust": 2
+              },
+              "relationship": {
+                "npcId": "kevin_park",
+                "friendship": 30,
+                "emotionalConnection": 35
+              },
+              "storyFlags": {
+                "romantic_tension_partner": "kevin_park"
+              },
               "advanceTime": 90
             },
             "nextLineId": "l26f_kevin_1"
@@ -41,9 +57,17 @@
             "id": "l26f_c_daniel",
             "label": "Menjelajahi festival kuliner malam & ngobrol berdua bersama Daniel Carter",
             "effects": {
-              "metrics": { "teamTrust": 6 },
-              "relationship": { "npcId": "daniel_carter", "friendship": 30, "emotionalConnection": 35 },
-              "storyFlags": { "romantic_tension_partner": "daniel_carter" },
+              "metrics": {
+                "teamTrust": 2
+              },
+              "relationship": {
+                "npcId": "daniel_carter",
+                "friendship": 30,
+                "emotionalConnection": 35
+              },
+              "storyFlags": {
+                "romantic_tension_partner": "daniel_carter"
+              },
               "advanceTime": 90
             },
             "nextLineId": "l26f_daniel_1"
@@ -54,7 +78,11 @@
         "id": "l26f_kevin_1",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "kevin_park", "expression": "embarrassed", "slot": "center" }
+          {
+            "characterId": "kevin_park",
+            "expression": "embarrassed",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "kevin_park",
         "speakerName": "Kevin Park",
@@ -66,7 +94,11 @@
         "id": "l26f_kevin_2",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "kevin_park", "expression": "happy", "slot": "center" }
+          {
+            "characterId": "kevin_park",
+            "expression": "happy",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "narrator",
         "speakerName": "Narator",
@@ -77,7 +109,11 @@
         "id": "l26f_daniel_1",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "daniel_carter", "expression": "embarrassed", "slot": "center" }
+          {
+            "characterId": "daniel_carter",
+            "expression": "embarrassed",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "daniel_carter",
         "speakerName": "Daniel Carter",
@@ -89,7 +125,11 @@
         "id": "l26f_daniel_2",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "daniel_carter", "expression": "happy", "slot": "center" }
+          {
+            "characterId": "daniel_carter",
+            "expression": "happy",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "narrator",
         "speakerName": "Narator",
@@ -118,8 +158,16 @@
         "id": "l26m_start",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "maya_putri", "expression": "happy", "slot": "left" },
-          { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+          {
+            "characterId": "maya_putri",
+            "expression": "happy",
+            "slot": "left"
+          },
+          {
+            "characterId": "olivia_chen",
+            "expression": "smile",
+            "slot": "right"
+          }
         ],
         "activeSpeakerId": "narrator",
         "speakerName": "Narator",
@@ -129,9 +177,17 @@
             "id": "l26m_c_maya",
             "label": "Jalan malam & mengunjungi galeri ilustrasi bersama Maya Putri",
             "effects": {
-              "metrics": { "teamTrust": 6 },
-              "relationship": { "npcId": "maya_putri", "friendship": 30, "emotionalConnection": 35 },
-              "storyFlags": { "romantic_tension_partner": "maya_putri" },
+              "metrics": {
+                "teamTrust": 2
+              },
+              "relationship": {
+                "npcId": "maya_putri",
+                "friendship": 30,
+                "emotionalConnection": 35
+              },
+              "storyFlags": {
+                "romantic_tension_partner": "maya_putri"
+              },
               "advanceTime": 90
             },
             "nextLineId": "l26m_maya_1"
@@ -140,9 +196,17 @@
             "id": "l26m_c_nina",
             "label": "Menikmati teh hangat & bercerita santai bersama Nina",
             "effects": {
-              "metrics": { "teamTrust": 6 },
-              "relationship": { "npcId": "nina", "friendship": 30, "emotionalConnection": 35 },
-              "storyFlags": { "romantic_tension_partner": "nina" },
+              "metrics": {
+                "teamTrust": 2
+              },
+              "relationship": {
+                "npcId": "nina",
+                "friendship": 30,
+                "emotionalConnection": 35
+              },
+              "storyFlags": {
+                "romantic_tension_partner": "nina"
+              },
               "advanceTime": 90
             },
             "nextLineId": "l26m_nina_1"
@@ -151,9 +215,17 @@
             "id": "l26m_c_olivia",
             "label": "Makan malam santai & jalan menyusuri Arunika bersama Olivia Chen",
             "effects": {
-              "metrics": { "teamTrust": 6 },
-              "relationship": { "npcId": "olivia_chen", "friendship": 30, "emotionalConnection": 35 },
-              "storyFlags": { "romantic_tension_partner": "olivia_chen" },
+              "metrics": {
+                "teamTrust": 2
+              },
+              "relationship": {
+                "npcId": "olivia_chen",
+                "friendship": 30,
+                "emotionalConnection": 35
+              },
+              "storyFlags": {
+                "romantic_tension_partner": "olivia_chen"
+              },
               "advanceTime": 90
             },
             "nextLineId": "l26m_olivia_1"
@@ -164,7 +236,11 @@
         "id": "l26m_maya_1",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "maya_putri", "expression": "embarrassed", "slot": "center" }
+          {
+            "characterId": "maya_putri",
+            "expression": "embarrassed",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "maya_putri",
         "speakerName": "Maya Putri",
@@ -176,7 +252,11 @@
         "id": "l26m_maya_2",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "maya_putri", "expression": "happy", "slot": "center" }
+          {
+            "characterId": "maya_putri",
+            "expression": "happy",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "narrator",
         "speakerName": "Narator",
@@ -187,7 +267,11 @@
         "id": "l26m_nina_1",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "nina", "expression": "embarrassed", "slot": "center" }
+          {
+            "characterId": "nina",
+            "expression": "embarrassed",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "nina",
         "speakerName": "Nina",
@@ -199,7 +283,11 @@
         "id": "l26m_olivia_1",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "olivia_chen", "expression": "embarrassed", "slot": "center" }
+          {
+            "characterId": "olivia_chen",
+            "expression": "embarrassed",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "olivia_chen",
         "speakerName": "Olivia Chen",
@@ -211,7 +299,11 @@
         "id": "l26m_olivia_2",
         "backgroundId": "city/street-night.png",
         "actors": [
-          { "characterId": "olivia_chen", "expression": "happy", "slot": "center" }
+          {
+            "characterId": "olivia_chen",
+            "expression": "happy",
+            "slot": "center"
+          }
         ],
         "activeSpeakerId": "narrator",
         "speakerName": "Narator",

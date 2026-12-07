@@ -25,8 +25,16 @@
       "id": "l40_start",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -38,8 +46,16 @@
       "id": "l40_choice",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "narrator",
       "speakerName": "Narator",
@@ -49,8 +65,19 @@
           "id": "l40_c_team",
           "label": "\"Promosi ini milik kita semua—dari Kevin yang menjaga server, Maya yang merawat desain, Nina yang mendengar warung, hingga Daniel yang membawa pertumbuhan. Mari kita bawa Kataloka Bisnis ke level berikutnya!\"",
           "effects": {
-            "metrics": { "productQuality": 10, "teamTrust": 12, "stakeholderTrust": 12, "deliveryProgress": 10, "companyPerformance": 12, "playerReputation": 12 },
-            "relationship": { "npcId": "sarah_williams", "friendship": 14, "emotionalConnection": 6 },
+            "metrics": {
+              "productQuality": 4,
+              "teamTrust": 4,
+              "stakeholderTrust": 4,
+              "deliveryProgress": 4,
+              "companyPerformance": 4,
+              "playerReputation": 4
+            },
+            "relationship": {
+              "npcId": "sarah_williams",
+              "friendship": 14,
+              "emotionalConnection": 6
+            },
             "advanceTime": 60
           },
           "nextLineId": "l40_finale"
@@ -59,8 +86,19 @@
           "id": "l40_c_mission",
           "label": "\"Kita mulai dari satu warung kecil di Arunika, dan krisis kemarin membuktikan betapa bergantungnya ribuan keluarga UMKM pada produk kita. Mari terus membangun dengan empati dan keberanian!\"",
           "effects": {
-            "metrics": { "productQuality": 12, "teamTrust": 10, "stakeholderTrust": 12, "deliveryProgress": 10, "companyPerformance": 12, "playerReputation": 12 },
-            "relationship": { "npcId": "olivia_chen", "friendship": 14, "emotionalConnection": 6 },
+            "metrics": {
+              "productQuality": 4,
+              "teamTrust": 4,
+              "stakeholderTrust": 4,
+              "deliveryProgress": 4,
+              "companyPerformance": 4,
+              "playerReputation": 4
+            },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 14,
+              "emotionalConnection": 6
+            },
             "advanceTime": 60
           },
           "nextLineId": "l40_finale"
@@ -71,8 +109,16 @@
       "id": "l40_finale",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",

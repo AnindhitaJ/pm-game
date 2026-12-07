@@ -10,6 +10,11 @@ import {
   START_DAY,
   START_TIME,
 } from '../data/constants';
+import {
+  getSleepCheckpointFlag,
+  getStoryTimeForState,
+  needsSleepForLevel,
+} from '../data/storySchedule';
 import { soundManager } from '../game/audio/soundManager';
 import type { DialogueEffect, NpcId, StoryFlagValue } from '../types/dialogue';
 import type {
@@ -64,7 +69,6 @@ const formatMinutesToTime = (totalMinutes: number): string => {
 };
 
 const MAX_MINUTES = parseTimeToMinutes(END_TIME);
-const OFFICE_ARRIVAL_MINUTES = parseTimeToMinutes('09:00');
 
 const computeNextTime = (currentTime: string, addMinutes: number): string => {
   const next = Math.min(
@@ -327,13 +331,8 @@ function writeSnapshot(state: GameState): string | null {
   }
 }
 
-export function isHangoutTimeAllowed(timeStr: string): boolean {
-  const mins = parseTimeToMinutes(timeStr);
-  const isLunch =
-    mins >= parseTimeToMinutes('12:00') && mins < parseTimeToMinutes('14:00');
-  const isEvening =
-    mins >= parseTimeToMinutes('17:00') && mins <= parseTimeToMinutes('21:00');
-  return isLunch || isEvening;
+export function isHangoutTimeAllowed(_timeStr: string): boolean {
+  return true;
 }
 
 const initialSaved = typeof window !== 'undefined' ? readSavedSnapshot() : null;
@@ -652,21 +651,28 @@ export const useGameStore = create<GameState>((set, get) => ({
       const nextTime =
         summary.levelCompleted === 1 && !alreadyDone ? START_TIME : state.time;
 
+      const nextLevel = Math.min(
+        50,
+        Math.max(state.currentLevel, summary.unlockedLevel)
+      );
+
       const synced = mergeUnlockedMessages(state.messages, {
         day: nextDay,
         location: state.location,
         storyFlags: nextFlags,
       });
 
+      const resolvedTime =
+        summary.levelCompleted === 1 && !alreadyDone
+          ? nextTime
+          : getStoryTimeForState(nextLevel, state.location, nextFlags);
+
       return {
         day: nextDay,
-        time: nextTime,
+        time: resolvedTime,
         xp: state.xp + (alreadyDone ? 0 : summary.xpReward),
         coins: state.coins + (alreadyDone ? 0 : summary.coinsReward),
-        currentLevel: Math.min(
-          50,
-          Math.max(state.currentLevel, summary.unlockedLevel)
-        ),
+        currentLevel: nextLevel,
         storyFlags: nextFlags,
         achievements: nextAchievements,
         levelCompleteModal: summary,
@@ -701,6 +707,11 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   setLocation: (location: LocationId) =>
     set((state) => {
+      const nextLevel = evaluateChapter1Level(
+        state.currentLevel,
+        location,
+        state.storyFlags
+      );
       const synced = mergeUnlockedMessages(state.messages, {
         day: state.day,
         location,
@@ -708,11 +719,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       });
       return {
         location,
-        currentLevel: evaluateChapter1Level(
-          state.currentLevel,
-          location,
-          state.storyFlags
-        ),
+        time: getStoryTimeForState(nextLevel, location, state.storyFlags),
+        currentLevel: nextLevel,
         messages: synced.messages,
         unreadCount: synced.unreadCount,
       };
@@ -720,12 +728,12 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   travelToOffice: () =>
     set((state) => {
-      const currentMinutes = parseTimeToMinutes(state.time);
-      const nextTime =
-        currentMinutes < OFFICE_ARRIVAL_MINUTES
-          ? '09:00'
-          : computeNextTime(state.time, 15);
       const nextLocation: LocationId = 'business_district';
+      const nextLevel = evaluateChapter1Level(
+        state.currentLevel,
+        nextLocation,
+        state.storyFlags
+      );
       const synced = mergeUnlockedMessages(state.messages, {
         day: state.day,
         location: nextLocation,
@@ -733,8 +741,24 @@ export const useGameStore = create<GameState>((set, get) => ({
       });
       return {
         location: nextLocation,
-        time: nextTime,
-        currentLevel: evaluateChapter1Level(
+        time: getStoryTimeForState(nextLevel, nextLocation, state.storyFlags),
+        currentLevel: nextLevel,
+        messages: synced.messages,
+        unreadCount: synced.unreadCount,
+      };
+    }),
+
+  travelToApartment: () =>
+    set((state) => {
+      const nextLocation: LocationId = 'harmoni_residence';
+      const synced = mergeUnlockedMessages(state.messages, {
+        day: state.day,
+        location: nextLocation,
+        storyFlags: state.storyFlags,
+      });
+      return {
+        location: nextLocation,
+        time: getStoryTimeForState(
           state.currentLevel,
           nextLocation,
           state.storyFlags
@@ -744,36 +768,26 @@ export const useGameStore = create<GameState>((set, get) => ({
       };
     }),
 
-  travelToApartment: () =>
-    set((state) => {
-      const nextTime = computeNextTime(state.time, 15);
-      const nextLocation: LocationId = 'harmoni_residence';
-      const synced = mergeUnlockedMessages(state.messages, {
-        day: state.day,
-        location: nextLocation,
-        storyFlags: state.storyFlags,
-      });
-      return {
-        location: nextLocation,
-        time: nextTime,
-        messages: synced.messages,
-        unreadCount: synced.unreadCount,
-      };
-    }),
-
   sleepAndStartNewDay: () => {
     set((state) => {
       const nextDay = state.day + 1;
       const nextLocation: LocationId = 'harmoni_residence';
+      const nextFlags = needsSleepForLevel(state.currentLevel, state.storyFlags)
+        ? {
+            ...state.storyFlags,
+            [getSleepCheckpointFlag(state.currentLevel)]: true,
+          }
+        : state.storyFlags;
       const synced = mergeUnlockedMessages(state.messages, {
         day: nextDay,
         location: nextLocation,
-        storyFlags: state.storyFlags,
+        storyFlags: nextFlags,
       });
       return {
         day: nextDay,
-        time: START_TIME,
+        time: getStoryTimeForState(state.currentLevel, nextLocation, nextFlags),
         location: nextLocation,
+        storyFlags: nextFlags,
         isSleepModalOpen: false,
         messages: synced.messages,
         unreadCount: synced.unreadCount,
@@ -834,10 +848,17 @@ export const useGameStore = create<GameState>((set, get) => ({
         ? { ...state.storyFlags, ...effects.storyFlags }
         : state.storyFlags;
 
-      const nextTime =
-        typeof effects.advanceTime === 'number' && effects.advanceTime > 0
-          ? computeNextTime(state.time, effects.advanceTime)
-          : state.time;
+      const nextLevel = evaluateChapter1Level(
+        state.currentLevel,
+        state.location,
+        nextFlags
+      );
+
+      const nextTime = getStoryTimeForState(
+        nextLevel,
+        state.location,
+        nextFlags
+      );
 
       const nextRelationships = { ...state.relationships };
       if (effects.relationship) {
@@ -876,11 +897,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         storyFlags: nextFlags,
         time: nextTime,
         relationships: nextRelationships,
-        currentLevel: evaluateChapter1Level(
-          state.currentLevel,
-          state.location,
-          nextFlags
-        ),
+        currentLevel: nextLevel,
         messages: synced.messages,
         unreadCount: synced.unreadCount,
       };
@@ -895,7 +912,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   completeCareerCase: ({
     result,
     storyFlag,
-    timeCostMinutes,
+    timeCostMinutes: _timeCostMinutes,
   }: CompleteCareerCasePayload) => {
     set((state) => {
       const alreadyCompleted = Boolean(state.completedTasks[result.caseId]);
@@ -923,7 +940,17 @@ export const useGameStore = create<GameState>((set, get) => ({
         [result.caseId]: result,
       };
 
-      const nextTime = computeNextTime(state.time, timeCostMinutes);
+      const nextLevel = evaluateChapter1Level(
+        state.currentLevel,
+        state.location,
+        nextFlags
+      );
+
+      const nextTime = getStoryTimeForState(
+        nextLevel,
+        state.location,
+        nextFlags
+      );
 
       const xpGain = alreadyCompleted ? 0 : result.rewards.xp;
       const coinsGain = alreadyCompleted ? 0 : result.rewards.coins;
@@ -943,11 +970,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         metrics: nextMetrics,
         storyFlags: nextFlags,
         completedTasks: nextCompleted,
-        currentLevel: evaluateChapter1Level(
-          state.currentLevel,
-          state.location,
-          nextFlags
-        ),
+        currentLevel: nextLevel,
         messages: synced.messages,
         unreadCount: synced.unreadCount,
       };
@@ -961,14 +984,6 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   hangoutWithNpc: (npcId: NpcId) => {
     const state = get();
-    if (!isHangoutTimeAllowed(state.time)) {
-      return {
-        ok: false,
-        reason:
-          'Aktivitas ini tersedia saat makan siang (12:00–13:59) atau setelah jam kerja (17:00–21:00).',
-      };
-    }
-
     const currentRel = state.relationships[npcId] ?? {
       friendship: 5,
       emotionalConnection: 0,
@@ -979,12 +994,11 @@ export const useGameStore = create<GameState>((set, get) => ({
     if (currentRel.lastHangoutDay === state.day) {
       return {
         ok: false,
-        reason: 'Kamu sudah meluangkan waktu santai dengannya hari ini.',
+        reason: 'Kamu sudah hangout dengannya hari ini.',
       };
     }
 
     set((prev) => ({
-      time: computeNextTime(prev.time, 60),
       relationships: {
         ...prev.relationships,
         [npcId]: {
@@ -996,7 +1010,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       },
       metrics: {
         ...prev.metrics,
-        teamTrust: clamp100(prev.metrics.teamTrust + 2),
+        teamTrust: clamp100(prev.metrics.teamTrust + 1),
       },
     }));
 

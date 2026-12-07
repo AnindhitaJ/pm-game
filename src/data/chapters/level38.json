@@ -18,8 +18,16 @@
       "id": "l38_start",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "thinking", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -31,8 +39,16 @@
       "id": "l38_choice",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "neutral", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -43,9 +59,20 @@
           "id": "l38_c_zoom_in",
           "label": "\"Lakukan Zoom-Out bertahap dari sekadar aplikasi kasir menjadi Ekosistem Kasir + Restok Terpadu—tetap jaga pencatatan stok gratis sebagai pintu masuk utama UMKM.\"",
           "effects": {
-            "metrics": { "productQuality": 9, "stakeholderTrust": 10, "companyPerformance": 12, "playerReputation": 10 },
-            "relationship": { "npcId": "sarah_williams", "friendship": 12, "emotionalConnection": 6 },
-            "storyFlags": { "kc_strategic_pivot": true },
+            "metrics": {
+              "productQuality": 3,
+              "stakeholderTrust": 4,
+              "companyPerformance": 4,
+              "playerReputation": 4
+            },
+            "relationship": {
+              "npcId": "sarah_williams",
+              "friendship": 12,
+              "emotionalConnection": 6
+            },
+            "storyFlags": {
+              "kc_strategic_pivot": true
+            },
             "advanceTime": 60
           },
           "nextLineId": "l38_end_vision"
@@ -54,9 +81,20 @@
           "id": "l38_c_full_pivot",
           "label": "\"Kita tinggalkan aplikasi kasir sepenuhnya dan berubah total menjadi marketplace grosir B2B murni.\"",
           "effects": {
-            "metrics": { "productQuality": -3, "teamTrust": -4, "stakeholderTrust": 4, "companyPerformance": 4 },
-            "relationship": { "npcId": "olivia_chen", "friendship": 4, "emotionalConnection": 0 },
-            "storyFlags": { "kc_strategic_pivot": true },
+            "metrics": {
+              "productQuality": -3,
+              "teamTrust": -4,
+              "stakeholderTrust": 2,
+              "companyPerformance": 2
+            },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 4,
+              "emotionalConnection": 0
+            },
+            "storyFlags": {
+              "kc_strategic_pivot": true
+            },
             "advanceTime": 60
           },
           "nextLineId": "l38_end_risky"
@@ -67,8 +105,16 @@
       "id": "l38_end_vision",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -80,8 +126,16 @@
       "id": "l38_end_risky",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "thinking", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "sad", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "sad",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",

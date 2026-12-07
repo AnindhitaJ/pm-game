@@ -18,8 +18,16 @@
       "id": "l17_start",
       "backgroundId": "restaurant/warung-lunch.png",
       "actors": [
-        { "characterId": "maya_putri", "expression": "smile", "slot": "left" },
-        { "characterId": "nina", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "maya_putri",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "nina",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -31,8 +39,16 @@
       "id": "l17_maya",
       "backgroundId": "restaurant/warung-lunch.png",
       "actors": [
-        { "characterId": "maya_putri", "expression": "thinking", "slot": "left" },
-        { "characterId": "nina", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "maya_putri",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "nina",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",
@@ -43,8 +59,17 @@
           "id": "l17_c_observe",
           "label": "\"Jangan langsung dibantu klik—biarkan Ibu Sari mencoba sendiri dulu sambil kita catat di titik mana beliau ragu, lalu tanyakan apa yang beliau harapkan muncul di layar.\"",
           "effects": {
-            "metrics": { "productQuality": 9, "teamTrust": 7, "deliveryProgress": 6, "playerReputation": 8 },
-            "relationship": { "npcId": "maya_putri", "friendship": 12, "emotionalConnection": 6 },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 3,
+              "deliveryProgress": 2,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "maya_putri",
+              "friendship": 12,
+              "emotionalConnection": 6
+            },
             "advanceTime": 60
           },
           "nextLineId": "l17_end_great"
@@ -53,8 +78,17 @@
           "id": "l17_c_guide",
           "label": "\"Kita tunjukkan pelan-pelan alur tombolnya supaya Ibu Sari cepat paham, lalu tanyakan apakah fiturnya sudah memuaskan.\"",
           "effects": {
-            "metrics": { "productQuality": 4, "teamTrust": 4, "deliveryProgress": 5, "playerReputation": 4 },
-            "relationship": { "npcId": "nina", "friendship": 10, "emotionalConnection": 4 },
+            "metrics": {
+              "productQuality": 2,
+              "teamTrust": 2,
+              "deliveryProgress": 2,
+              "playerReputation": 2
+            },
+            "relationship": {
+              "npcId": "nina",
+              "friendship": 10,
+              "emotionalConnection": 4
+            },
             "advanceTime": 60
           },
           "nextLineId": "l17_end_ok"
@@ -65,8 +99,16 @@
       "id": "l17_end_great",
       "backgroundId": "restaurant/warung-lunch.png",
       "actors": [
-        { "characterId": "maya_putri", "expression": "smile", "slot": "left" },
-        { "characterId": "nina", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "maya_putri",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "nina",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",
@@ -78,8 +120,16 @@
       "id": "l17_end_ok",
       "backgroundId": "restaurant/warung-lunch.png",
       "actors": [
-        { "characterId": "maya_putri", "expression": "thinking", "slot": "left" },
-        { "characterId": "nina", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "maya_putri",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "nina",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",

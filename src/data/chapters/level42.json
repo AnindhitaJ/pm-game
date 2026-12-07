@@ -18,8 +18,16 @@
       "id": "l42_start",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "thinking", "slot": "left" },
-        { "characterId": "daniel_carter", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "daniel_carter",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -31,8 +39,16 @@
       "id": "l42_choice",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "thinking", "slot": "left" },
-        { "characterId": "daniel_carter", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "daniel_carter",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "daniel_carter",
       "speakerName": "Daniel Carter",
@@ -43,8 +59,17 @@
           "id": "l42_c_value_monetize",
           "label": "\"Tawarkan paket Kataloka Pro Tahunan dengan fitur pencatatan pajak dan restok prioritas bagi toko grosir—pendapatan naik dari nilai nyata, bukan paksaan.\"",
           "effects": {
-            "metrics": { "productQuality": 8, "stakeholderTrust": 10, "companyPerformance": 10, "playerReputation": 10 },
-            "relationship": { "npcId": "sarah_williams", "friendship": 12, "emotionalConnection": 5 },
+            "metrics": {
+              "productQuality": 3,
+              "stakeholderTrust": 4,
+              "companyPerformance": 4,
+              "playerReputation": 4
+            },
+            "relationship": {
+              "npcId": "sarah_williams",
+              "friendship": 12,
+              "emotionalConnection": 5
+            },
             "advanceTime": 60
           },
           "nextLineId": "l42_end_smart"
@@ -53,8 +78,17 @@
           "id": "l42_c_aggressive",
           "label": "\"Kita naikkan harga paket Pro secara mendadak dan batasi fitur ekspor gratis untuk mengejar angka laporan 40 persen bulan ini.\"",
           "effects": {
-            "metrics": { "productQuality": -6, "teamTrust": -4, "stakeholderTrust": 4, "companyPerformance": 6 },
-            "relationship": { "npcId": "daniel_carter", "friendship": 6, "emotionalConnection": 2 },
+            "metrics": {
+              "productQuality": -6,
+              "teamTrust": -4,
+              "stakeholderTrust": 2,
+              "companyPerformance": 2
+            },
+            "relationship": {
+              "npcId": "daniel_carter",
+              "friendship": 6,
+              "emotionalConnection": 2
+            },
             "advanceTime": 60
           },
           "nextLineId": "l42_end_risk"
@@ -65,8 +99,16 @@
       "id": "l42_end_smart",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
-        { "characterId": "daniel_carter", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "daniel_carter",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -78,8 +120,16 @@
       "id": "l42_end_risk",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "sad", "slot": "left" },
-        { "characterId": "daniel_carter", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "sad",
+          "slot": "left"
+        },
+        {
+          "characterId": "daniel_carter",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",

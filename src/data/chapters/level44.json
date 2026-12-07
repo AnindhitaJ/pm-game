@@ -18,8 +18,16 @@
       "id": "l44_start",
       "backgroundId": "restaurant/cafe-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "happy", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -31,8 +39,16 @@
       "id": "l44_maya",
       "backgroundId": "restaurant/cafe-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "smile", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",
@@ -43,8 +59,17 @@
           "id": "l44_c_listen",
           "label": "\"Kataloka Bisnis 2.0 lahir dari keluhan dan saran Bapak Ibu sekalian. Kami berjanji akan selalu mendengar dan menjaga aplikasi tetap sederhana untuk dipakai setiap hari.\"",
           "effects": {
-            "metrics": { "productQuality": 8, "stakeholderTrust": 9, "companyPerformance": 8, "playerReputation": 10 },
-            "relationship": { "npcId": "nina", "friendship": 12, "emotionalConnection": 6 },
+            "metrics": {
+              "productQuality": 3,
+              "stakeholderTrust": 3,
+              "companyPerformance": 3,
+              "playerReputation": 4
+            },
+            "relationship": {
+              "npcId": "nina",
+              "friendship": 12,
+              "emotionalConnection": 6
+            },
             "advanceTime": 60
           },
           "nextLineId": "l44_end"
@@ -53,8 +78,17 @@
           "id": "l44_c_community",
           "label": "\"Hari ini kita resmikan Forum Sahabat Kataloka agar pemilik warung antar-kecamatan bisa saling berbagi tips usaha sekaligus menguji fitur baru lebih dulu.\"",
           "effects": {
-            "metrics": { "teamTrust": 8, "stakeholderTrust": 8, "companyPerformance": 10, "playerReputation": 10 },
-            "relationship": { "npcId": "maya_putri", "friendship": 12, "emotionalConnection": 6 },
+            "metrics": {
+              "teamTrust": 3,
+              "stakeholderTrust": 3,
+              "companyPerformance": 4,
+              "playerReputation": 4
+            },
+            "relationship": {
+              "npcId": "maya_putri",
+              "friendship": 12,
+              "emotionalConnection": 6
+            },
             "advanceTime": 60
           },
           "nextLineId": "l44_end"
@@ -65,8 +99,16 @@
       "id": "l44_end",
       "backgroundId": "restaurant/cafe-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "happy", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "narrator",
       "speakerName": "Narator",

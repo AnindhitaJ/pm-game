@@ -35,7 +35,9 @@
           "id": "l49_c_grateful",
           "label": "\"Setiap keputusan kecil ternyata membentuk siapa diriku hari ini. Ayo berangkat ke kantor untuk penutup perjalanan ini.\"",
           "effects": {
-            "metrics": { "playerReputation": 8 },
+            "metrics": {
+              "playerReputation": 3
+            },
             "advanceTime": 30
           },
           "nextLineId": null

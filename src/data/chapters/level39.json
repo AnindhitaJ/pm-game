@@ -18,7 +18,11 @@
       "id": "l39_start",
       "backgroundId": "restaurant/cafe-day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "center" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -30,7 +34,11 @@
       "id": "l39_reveal",
       "backgroundId": "restaurant/cafe-day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "happy", "slot": "center" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "happy",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -41,8 +49,16 @@
           "id": "l39_c_accept",
           "label": "\"Terima kasih sudah selalu membimbingku sejak hari pertama, Olivia. Aku siap menerima tantangan ini dan menjaga nilai-nilai yang kamu bangun di tim!\"",
           "effects": {
-            "metrics": { "teamTrust": 10, "stakeholderTrust": 10, "playerReputation": 12 },
-            "relationship": { "npcId": "olivia_chen", "friendship": 16, "emotionalConnection": 10 },
+            "metrics": {
+              "teamTrust": 4,
+              "stakeholderTrust": 4,
+              "playerReputation": 4
+            },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 16,
+              "emotionalConnection": 10
+            },
             "advanceTime": 60
           },
           "nextLineId": "l39_end"
@@ -51,8 +67,16 @@
           "id": "l39_c_humble",
           "label": "\"Sejujurnya aku masih agak gugup menggantikan posisimu, tapi dengan dukungan kamu dan seluruh squad, aku akan memberikan yang terbaik.\"",
           "effects": {
-            "metrics": { "teamTrust": 12, "stakeholderTrust": 8, "playerReputation": 10 },
-            "relationship": { "npcId": "olivia_chen", "friendship": 14, "emotionalConnection": 12 },
+            "metrics": {
+              "teamTrust": 4,
+              "stakeholderTrust": 3,
+              "playerReputation": 4
+            },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 14,
+              "emotionalConnection": 12
+            },
             "advanceTime": 60
           },
           "nextLineId": "l39_end"
@@ -63,7 +87,11 @@
       "id": "l39_end",
       "backgroundId": "restaurant/cafe-day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "happy", "slot": "center" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "happy",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",

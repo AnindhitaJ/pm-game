@@ -18,8 +18,16 @@
       "id": "l37_start",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "thinking", "slot": "left" },
-        { "characterId": "daniel_carter", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "daniel_carter",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -31,8 +39,16 @@
       "id": "l37_daniel",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "neutral", "slot": "left" },
-        { "characterId": "daniel_carter", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "daniel_carter",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "daniel_carter",
       "speakerName": "Daniel Carter",
@@ -43,8 +59,17 @@
           "id": "l37_c_transparent",
           "label": "\"Kirim surat permintaan maaf yang transparan berisi perbaikan sistem yang sudah kita lakukan, plus kompensasi 1 bulan gratis Kataloka Pro untuk warung terdampak.\"",
           "effects": {
-            "metrics": { "productQuality": 6, "stakeholderTrust": 10, "companyPerformance": 9, "playerReputation": 10 },
-            "relationship": { "npcId": "nina", "friendship": 12, "emotionalConnection": 6 },
+            "metrics": {
+              "productQuality": 2,
+              "stakeholderTrust": 4,
+              "companyPerformance": 3,
+              "playerReputation": 4
+            },
+            "relationship": {
+              "npcId": "nina",
+              "friendship": 12,
+              "emotionalConnection": 6
+            },
             "advanceTime": 60
           },
           "nextLineId": "l37_end_recover"
@@ -53,8 +78,16 @@
           "id": "l37_c_promo_new",
           "label": "\"Kita gencarkan promo diskon akuisisi user baru saja supaya total pelanggan aktif tetap terlihat naik di laporan akhir bulan.\"",
           "effects": {
-            "metrics": { "productQuality": -2, "stakeholderTrust": -4, "companyPerformance": 2 },
-            "relationship": { "npcId": "daniel_carter", "friendship": 6, "emotionalConnection": 2 },
+            "metrics": {
+              "productQuality": -2,
+              "stakeholderTrust": -4,
+              "companyPerformance": 1
+            },
+            "relationship": {
+              "npcId": "daniel_carter",
+              "friendship": 6,
+              "emotionalConnection": 2
+            },
             "advanceTime": 60
           },
           "nextLineId": "l37_end_shortterm"
@@ -65,8 +98,16 @@
       "id": "l37_end_recover",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "smile", "slot": "left" },
-        { "characterId": "daniel_carter", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "daniel_carter",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -78,8 +119,16 @@
       "id": "l37_end_shortterm",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "thinking", "slot": "left" },
-        { "characterId": "daniel_carter", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "daniel_carter",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",

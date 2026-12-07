@@ -18,8 +18,16 @@
       "id": "l43_start",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "sad", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "sad",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -31,8 +39,16 @@
       "id": "l43_choice",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "thinking", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",
@@ -43,9 +59,20 @@
           "id": "l43_c_reject_dark",
           "label": "\"Tolak keras! Hapus seluruh dark pattern—semua persetujuan langganan di Kataloka Bisnis wajib eksplisit, jujur, dan mudah dibatalkan kapan saja.\"",
           "effects": {
-            "metrics": { "productQuality": 10, "teamTrust": 12, "stakeholderTrust": 8, "playerReputation": 12 },
-            "relationship": { "npcId": "nina", "friendship": 14, "emotionalConnection": 8 },
-            "storyFlags": { "rejected_dark_pattern": true },
+            "metrics": {
+              "productQuality": 4,
+              "teamTrust": 4,
+              "stakeholderTrust": 3,
+              "playerReputation": 4
+            },
+            "relationship": {
+              "npcId": "nina",
+              "friendship": 14,
+              "emotionalConnection": 8
+            },
+            "storyFlags": {
+              "rejected_dark_pattern": true
+            },
             "advanceTime": 45
           },
           "nextLineId": "l43_end_ethical"
@@ -54,9 +81,20 @@
           "id": "l43_c_compromise",
           "label": "\"Jangan disembunyikan, ganti saja dengan masa uji coba 14 hari yang jelas disertai notifikasi pengingat H-2 sebelum penagihan pertama.\"",
           "effects": {
-            "metrics": { "productQuality": 7, "teamTrust": 8, "companyPerformance": 8, "playerReputation": 8 },
-            "relationship": { "npcId": "maya_putri", "friendship": 10, "emotionalConnection": 5 },
-            "storyFlags": { "rejected_dark_pattern": true },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 3,
+              "companyPerformance": 3,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "maya_putri",
+              "friendship": 10,
+              "emotionalConnection": 5
+            },
+            "storyFlags": {
+              "rejected_dark_pattern": true
+            },
             "advanceTime": 45
           },
           "nextLineId": "l43_end_transparent"
@@ -67,8 +105,16 @@
       "id": "l43_end_ethical",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "happy", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "nina",
       "speakerName": "Nina",
@@ -80,8 +126,16 @@
       "id": "l43_end_transparent",
       "backgroundId": "office/main-day.png",
       "actors": [
-        { "characterId": "nina", "expression": "smile", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "nina",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",

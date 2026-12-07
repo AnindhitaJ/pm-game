@@ -18,7 +18,11 @@
       "id": "l28_start",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "maya_putri", "expression": "sad", "slot": "center" }
+        {
+          "characterId": "maya_putri",
+          "expression": "sad",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",
@@ -30,7 +34,11 @@
       "id": "l28_choice",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "maya_putri", "expression": "sad", "slot": "center" }
+        {
+          "characterId": "maya_putri",
+          "expression": "sad",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",
@@ -41,8 +49,17 @@
           "id": "l28_c_empathetic",
           "label": "\"Kerja kerasmu di desain itu tetap luar biasa, Maya. Menghapus fitur bukan berarti desainnya gagal—itu bukti kita berani fokus ke fitur yang paling membantu UMKM, dan komponen visualmu akan kita pakai ulang di Kataloka Pro!\"",
           "effects": {
-            "metrics": { "productQuality": 9, "teamTrust": 10, "deliveryProgress": 7, "playerReputation": 9 },
-            "relationship": { "npcId": "maya_putri", "friendship": 14, "emotionalConnection": 8 },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 4,
+              "deliveryProgress": 3,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "maya_putri",
+              "friendship": 14,
+              "emotionalConnection": 8
+            },
             "advanceTime": 45
           },
           "nextLineId": "l28_end_warm"
@@ -51,8 +68,17 @@
           "id": "l28_c_blunt",
           "label": "\"Data tidak bisa dibantah, Maya. Di bawah 2 persen adopsi artinya kita harus langsung hapus minggu ini supaya aplikasi lebih ringan.\"",
           "effects": {
-            "metrics": { "productQuality": 7, "teamTrust": -4, "deliveryProgress": 8, "playerReputation": 4 },
-            "relationship": { "npcId": "maya_putri", "friendship": -2, "emotionalConnection": -2 },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": -4,
+              "deliveryProgress": 3,
+              "playerReputation": 2
+            },
+            "relationship": {
+              "npcId": "maya_putri",
+              "friendship": -2,
+              "emotionalConnection": -2
+            },
             "advanceTime": 45
           },
           "nextLineId": "l28_end_blunt"
@@ -63,7 +89,11 @@
       "id": "l28_end_warm",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "maya_putri", "expression": "happy", "slot": "center" }
+        {
+          "characterId": "maya_putri",
+          "expression": "happy",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",
@@ -75,7 +105,11 @@
       "id": "l28_end_blunt",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "maya_putri", "expression": "sad", "slot": "center" }
+        {
+          "characterId": "maya_putri",
+          "expression": "sad",
+          "slot": "center"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",

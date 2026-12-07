@@ -5,8 +5,8 @@
     {
       "level": 1,
       "title": "Welcome to Arunika",
-      "objective": "Balas pesan onboarding HR di Smartphone, lalu istirahat untuk hari pertamamu besok.",
-      "hint": "Buka Smartphone, balas chat HR Kataloka Digital, lalu klik Get Some Rest.",
+      "objective": "Bongkar kardus pindahan, balas pesan HR di Smartphone, lalu istirahat untuk hari pertamamu besok.",
+      "hint": "Buka kardus, balas chat HR di Smartphone, lalu klik Get Some Rest.",
       "completionCondition": { "requiredFlags": ["l1_completed"] }
     },
     {

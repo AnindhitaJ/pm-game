@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import rawLevelsData from '../data/chapter1_levels.json';
 import { LOCATION_LABELS, PM_METRIC_LABELS } from '../data/constants';
+import { needsSleepForLevel } from '../data/storySchedule';
 import { useGameStore } from '../store/useGameStore';
 import type { PMMetricKey } from '../types/game';
 import type { ChapterLevelsData } from '../types/player';
@@ -90,6 +91,9 @@ export function HudOverlay() {
   const isAllAvailableChaptersComplete = Boolean(
     storyFlags.chapter5_finale_done
   );
+  const mustSleepNow =
+    !isAllAvailableChaptersComplete &&
+    needsSleepForLevel(currentLevel, storyFlags);
 
   return (
     <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-3 sm:p-4">
@@ -134,9 +138,11 @@ export function HudOverlay() {
             <p className="mt-1 text-xs font-bold leading-snug text-[#55505D]">
               {isAllAvailableChaptersComplete
                 ? 'Selamat! Kamu telah menuntaskan seluruh 50 level Product Days!'
-                : currentLevelDef.objective}
+                : mustSleepNow
+                  ? `Aktivitas hari ini selesai! Pulang ke Harmoni Residence dan tidur untuk melanjutkan ke Day ${day + 1}.`
+                  : currentLevelDef.objective}
             </p>
-            {isAllAvailableChaptersComplete && (
+            {isAllAvailableChaptersComplete ? (
               <button
                 type="button"
                 onClick={() => setEndingModalOpen(true)}
@@ -144,10 +150,12 @@ export function HudOverlay() {
               >
                 🏆 Buka Ending &amp; Report Card
               </button>
-            )}
-            {!isAllAvailableChaptersComplete && (
+            ) : (
               <p className="mt-1 border-t border-[#E8DDF3] pt-1 text-[11px] font-semibold text-[#7252A5]">
-                💡 {currentLevelDef.hint}
+                💡{' '}
+                {mustSleepNow
+                  ? `Klik 🌙 Tidur untuk beristirahat sebelum memulai Level ${String(currentLevel).padStart(2, '0')}.`
+                  : currentLevelDef.hint}
               </p>
             )}
           </div>

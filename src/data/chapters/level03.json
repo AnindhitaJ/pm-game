@@ -21,8 +21,16 @@
       "id": "l3_walk_1",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "neutral", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -34,8 +42,16 @@
       "id": "l3_walk_2",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "thinking", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",
@@ -47,8 +63,16 @@
       "id": "l3_minicase",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "thinking", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen — PM Academy Mini-Case",
@@ -59,9 +83,19 @@
           "id": "l3_mc_problem",
           "label": "\"Pemilik warung kesulitan mengetahui barang yang hampir habis saat jam sibuk, sehingga sering terlambat restock.\"",
           "effects": {
-            "metrics": { "productQuality": 6, "teamTrust": 5, "playerReputation": 5 },
-            "relationship": { "npcId": "olivia_chen", "friendship": 12, "emotionalConnection": 6 },
-            "storyFlags": { "kc_problem_vs_solution": true },
+            "metrics": {
+              "productQuality": 2,
+              "teamTrust": 2,
+              "playerReputation": 2
+            },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 12,
+              "emotionalConnection": 6
+            },
+            "storyFlags": {
+              "kc_problem_vs_solution": true
+            },
             "advanceTime": 45
           },
           "nextLineId": "l3_resp_correct"
@@ -70,8 +104,13 @@
           "id": "l3_mc_solution_excel",
           "label": "\"Kita harus membuat fitur Export Excel dan 15 filter stok baru minggu ini.\"",
           "effects": {
-            "metrics": { "productQuality": -1, "deliveryProgress": 2 },
-            "storyFlags": { "kc_problem_vs_solution": true },
+            "metrics": {
+              "productQuality": -1,
+              "deliveryProgress": 1
+            },
+            "storyFlags": {
+              "kc_problem_vs_solution": true
+            },
             "advanceTime": 45
           },
           "nextLineId": "l3_resp_learn"
@@ -80,8 +119,13 @@
           "id": "l3_mc_solution_ai",
           "label": "\"Kita perlu membangun AI otomatis untuk memesan barang ke supplier.\"",
           "effects": {
-            "metrics": { "productQuality": -1, "stakeholderTrust": 1 },
-            "storyFlags": { "kc_problem_vs_solution": true },
+            "metrics": {
+              "productQuality": -1,
+              "stakeholderTrust": 1
+            },
+            "storyFlags": {
+              "kc_problem_vs_solution": true
+            },
             "advanceTime": 45
           },
           "nextLineId": "l3_resp_learn"
@@ -92,8 +136,16 @@
       "id": "l3_resp_correct",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -105,8 +157,16 @@
       "id": "l3_resp_learn",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "thinking", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "surprised", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "surprised",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -118,8 +178,16 @@
       "id": "l3_outro",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",

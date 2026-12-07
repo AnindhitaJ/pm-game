@@ -25,8 +25,16 @@
       "id": "l10_start",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -38,8 +46,16 @@
       "id": "l10_sarah_q",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "thinking", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -51,14 +67,18 @@
           "label": "\"Karena data wawancara Nina & Maya menunjukkan masalah stok adalah penyebab utama churn UMKM. Memperkuat retensi inti adalah fondasi terkuat sebelum kita scale.\"",
           "effects": {
             "metrics": {
-              "productQuality": 8,
-              "teamTrust": 8,
-              "stakeholderTrust": 10,
-              "deliveryProgress": 10,
-              "companyPerformance": 10,
-              "playerReputation": 10
+              "productQuality": 3,
+              "teamTrust": 3,
+              "stakeholderTrust": 4,
+              "deliveryProgress": 4,
+              "companyPerformance": 4,
+              "playerReputation": 4
             },
-            "relationship": { "npcId": "sarah_williams", "friendship": 16, "emotionalConnection": 8 },
+            "relationship": {
+              "npcId": "sarah_williams",
+              "friendship": 16,
+              "emotionalConnection": 8
+            },
             "advanceTime": 60
           },
           "nextLineId": "l10_finale"
@@ -68,14 +88,18 @@
           "label": "\"Dengan kapasitas 12 pts, kombinasi perbaikan bug kritis dan quick win onboarding memberi dampak bisnis tertinggi sekaligus menjaga kecepatan tim engineering tetap sehat.\"",
           "effects": {
             "metrics": {
-              "productQuality": 7,
-              "teamTrust": 10,
-              "stakeholderTrust": 9,
-              "deliveryProgress": 10,
-              "companyPerformance": 9,
-              "playerReputation": 10
+              "productQuality": 3,
+              "teamTrust": 4,
+              "stakeholderTrust": 3,
+              "deliveryProgress": 4,
+              "companyPerformance": 3,
+              "playerReputation": 4
             },
-            "relationship": { "npcId": "olivia_chen", "friendship": 16, "emotionalConnection": 8 },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 16,
+              "emotionalConnection": 8
+            },
             "advanceTime": 60
           },
           "nextLineId": "l10_finale"
@@ -86,8 +110,16 @@
       "id": "l10_finale",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",

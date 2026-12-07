@@ -14,12 +14,12 @@ export const LOCATION_LABELS: Record<LocationId, string> = {
 };
 
 export const INITIAL_PM_METRICS: PMMetrics = {
-  productQuality: 50,
-  teamTrust: 50,
-  stakeholderTrust: 50,
+  productQuality: 40,
+  teamTrust: 35,
+  stakeholderTrust: 35,
   deliveryProgress: 0,
-  companyPerformance: 50,
-  playerReputation: 50,
+  companyPerformance: 40,
+  playerReputation: 30,
 };
 
 export const PM_METRIC_LABELS: Record<PMMetricKey, string> = {

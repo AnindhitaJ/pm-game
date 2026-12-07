@@ -18,8 +18,16 @@
       "id": "l21_start",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",
@@ -31,8 +39,16 @@
       "id": "l21_olivia",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "neutral", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -43,8 +59,17 @@
           "id": "l21_c_grosir",
           "label": "\"Mulai dari toko grosir sembako dulu—kebutuhan pencatatan stok massal mereka paling dekat dengan fondasi Kataloka Bisnis yang sudah terbukti.\"",
           "effects": {
-            "metrics": { "productQuality": 8, "stakeholderTrust": 8, "companyPerformance": 8, "playerReputation": 8 },
-            "relationship": { "npcId": "olivia_chen", "friendship": 10, "emotionalConnection": 5 },
+            "metrics": {
+              "productQuality": 3,
+              "stakeholderTrust": 3,
+              "companyPerformance": 3,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 10,
+              "emotionalConnection": 5
+            },
             "advanceTime": 45
           },
           "nextLineId": "l21_end_grosir"
@@ -53,8 +78,17 @@
           "id": "l21_c_fnb",
           "label": "\"Kita uji segmen F&B dan kedai kopi lewat pilot 50 gerai dulu karena frekuensi transaksi harian mereka sangat tinggi dan cepat menyebar lewat komunitas.\"",
           "effects": {
-            "metrics": { "productQuality": 6, "stakeholderTrust": 9, "companyPerformance": 9, "playerReputation": 7 },
-            "relationship": { "npcId": "sarah_williams", "friendship": 10, "emotionalConnection": 5 },
+            "metrics": {
+              "productQuality": 2,
+              "stakeholderTrust": 3,
+              "companyPerformance": 3,
+              "playerReputation": 3
+            },
+            "relationship": {
+              "npcId": "sarah_williams",
+              "friendship": 10,
+              "emotionalConnection": 5
+            },
             "advanceTime": 45
           },
           "nextLineId": "l21_end_fnb"
@@ -65,8 +99,16 @@
       "id": "l21_end_grosir",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "happy", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "happy",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -78,8 +120,16 @@
       "id": "l21_end_fnb",
       "backgroundId": "meeting-room/day.png",
       "actors": [
-        { "characterId": "sarah_williams", "expression": "happy", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "sarah_williams",
+          "expression": "happy",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "sarah_williams",
       "speakerName": "Sarah Williams",

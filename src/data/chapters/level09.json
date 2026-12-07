@@ -18,8 +18,16 @@
       "id": "l9_crisis_1",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "surprised", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "surprised",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",
@@ -31,8 +39,16 @@
       "id": "l9_crisis_2",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "thinking", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",
@@ -43,8 +59,15 @@
           "id": "l9_c_quality",
           "label": "Jaga Kualitas — Bereskan edge case stok inventaris sampai tuntas, dan potong fitur pelengkap minor dari demo besok.",
           "effects": {
-            "metrics": { "productQuality": 9, "teamTrust": 7, "deliveryProgress": -2, "playerReputation": 5 },
-            "storyFlags": { "l9_tradeoff_choice": "protect_quality" },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 3,
+              "deliveryProgress": -2,
+              "playerReputation": 2
+            },
+            "storyFlags": {
+              "l9_tradeoff_choice": "protect_quality"
+            },
             "advanceTime": 60
           },
           "nextLineId": "l9_resp_quality"
@@ -53,8 +76,15 @@
           "id": "l9_c_deadline",
           "label": "Kejar Tenggat Rilis — Tampilkan semua fitur sesuai jadwal demo, beri catatan mitigasi sementara, dan perbaiki hotfix pasca-demo.",
           "effects": {
-            "metrics": { "deliveryProgress": 9, "stakeholderTrust": 5, "productQuality": -4, "teamTrust": -2 },
-            "storyFlags": { "l9_tradeoff_choice": "hit_deadline" },
+            "metrics": {
+              "deliveryProgress": 3,
+              "stakeholderTrust": 2,
+              "productQuality": -4,
+              "teamTrust": -2
+            },
+            "storyFlags": {
+              "l9_tradeoff_choice": "hit_deadline"
+            },
             "advanceTime": 60
           },
           "nextLineId": "l9_resp_deadline"
@@ -65,8 +95,16 @@
       "id": "l9_resp_quality",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",
@@ -78,8 +116,16 @@
       "id": "l9_resp_deadline",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "thinking", "slot": "left" },
-        { "characterId": "olivia_chen", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "olivia_chen",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "olivia_chen",
       "speakerName": "Olivia Chen",

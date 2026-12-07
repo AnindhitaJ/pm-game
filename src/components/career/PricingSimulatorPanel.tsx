@@ -80,10 +80,10 @@ export function PricingSimulatorPanel() {
 
     applyDialogueEffects({
       metrics: {
-        productQuality: isBalanced ? 7 : 2,
-        stakeholderTrust: isBalanced ? 10 : 4,
-        companyPerformance: isBalanced ? 10 : 4,
-        playerReputation: isBalanced ? 9 : 4,
+        productQuality: isBalanced ? 4 : 1,
+        stakeholderTrust: isBalanced ? 5 : 2,
+        companyPerformance: isBalanced ? 5 : 2,
+        playerReputation: isBalanced ? 4 : 2,
       },
       storyFlags: {
         l27_free_tier: freeTier,

@@ -210,12 +210,12 @@ function evaluateSprintPlan(
   }
 
   const metricDeltas: Partial<Record<PMMetricKey, number>> = {
-    productQuality: score >= 75 ? 7 : score >= 55 ? 3 : -3,
-    teamTrust: isOverCapacity ? -5 : score >= 75 ? 6 : 2,
-    stakeholderTrust: score >= 75 ? 5 : 2,
-    deliveryProgress: isEmptySprint ? 0 : isOverCapacity ? 4 : 8,
-    companyPerformance: score >= 75 ? 5 : 2,
-    playerReputation: score >= 85 ? 6 : score >= 60 ? 3 : 1,
+    productQuality: score >= 75 ? 4 : score >= 55 ? 2 : -3,
+    teamTrust: isOverCapacity ? -4 : score >= 75 ? 4 : 1,
+    stakeholderTrust: score >= 75 ? 3 : 1,
+    deliveryProgress: isEmptySprint ? 0 : isOverCapacity ? 2 : 5,
+    companyPerformance: score >= 75 ? 3 : 1,
+    playerReputation: score >= 85 ? 4 : score >= 60 ? 2 : 0,
   };
 
   const multiplier = grade === 'S' ? 1.25 : grade === 'A' ? 1.1 : 1;

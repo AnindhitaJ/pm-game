@@ -1,6 +1,8 @@
 import {
   BACKGROUND_MANIFEST,
   getCharacterBustAsset,
+  SHOP_DECOR_MANIFEST,
+  STARTER_DECOR_MANIFEST,
 } from '../data/assetManifest';
 import type { NpcId } from '../types/dialogue';
 import type { CharacterExpression } from '../types/vn';
@@ -41,6 +43,10 @@ export function startFullAssetPreload(): void {
   hasStartedFullPreload = true;
 
   const bgUrls = Object.values(BACKGROUND_MANIFEST).map((b) => b.src);
+  const decorUrls = [
+    ...Object.values(STARTER_DECOR_MANIFEST).map((d) => d.src),
+    ...Object.values(SHOP_DECOR_MANIFEST).map((d) => d.src),
+  ];
 
   const npcs: NpcId[] = [
     'sarah_williams',
@@ -70,8 +76,8 @@ export function startFullAssetPreload(): void {
 
   // Tahap 1: Semua background duluan (prioritas utama)
   void Promise.all(bgUrls.map(preloadSingle)).then(() => {
-    // Tahap 2: Potret karakter
-    for (const url of portraitUrls) {
+    // Tahap 2: Dekorasi & potret karakter
+    for (const url of [...decorUrls, ...portraitUrls]) {
       void preloadSingle(url);
     }
   });

@@ -20,8 +20,16 @@
       "id": "l7_sync_1",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "thinking", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "thinking",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",
@@ -33,8 +41,16 @@
       "id": "l7_sync_2",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "surprised", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "thinking", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "surprised",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "thinking",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Kevin Park",
@@ -46,8 +62,16 @@
       "id": "l7_sync_choice",
       "backgroundId": "office/main-evening.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "neutral", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "neutral", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "neutral",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "neutral",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "kevin_park",
       "speakerName": "Sinkronisasi Lintas Fungsi",
@@ -58,8 +82,16 @@
           "id": "l7_c_phased",
           "label": "\"Kita pecah dua fase aja, Sprint 1 fokus alur stok ringan sambil bereskan tech debt, lalu animasi polish masuk iterasi berikutnya.\"",
           "effects": {
-            "metrics": { "teamTrust": 8, "productQuality": 6, "deliveryProgress": 5 },
-            "relationship": { "npcId": "kevin_park", "friendship": 14, "emotionalConnection": 6 },
+            "metrics": {
+              "teamTrust": 3,
+              "productQuality": 2,
+              "deliveryProgress": 2
+            },
+            "relationship": {
+              "npcId": "kevin_park",
+              "friendship": 14,
+              "emotionalConnection": 6
+            },
             "advanceTime": 45
           },
           "nextLineId": "l7_night_intro"
@@ -68,8 +100,16 @@
           "id": "l7_c_design_lite",
           "label": "\"Kita pertahankan layout visual Maya yang paling membantu kejelasan tombol, tapi pangkas animasi berat agar lancar di HP 2GB.\"",
           "effects": {
-            "metrics": { "productQuality": 7, "teamTrust": 7, "playerReputation": 4 },
-            "relationship": { "npcId": "maya_putri", "friendship": 14, "emotionalConnection": 6 },
+            "metrics": {
+              "productQuality": 3,
+              "teamTrust": 3,
+              "playerReputation": 2
+            },
+            "relationship": {
+              "npcId": "maya_putri",
+              "friendship": 14,
+              "emotionalConnection": 6
+            },
             "advanceTime": 45
           },
           "nextLineId": "l7_night_intro"
@@ -80,8 +120,16 @@
       "id": "l7_night_intro",
       "backgroundId": "city/street-night.png",
       "actors": [
-        { "characterId": "kevin_park", "expression": "smile", "slot": "left" },
-        { "characterId": "maya_putri", "expression": "smile", "slot": "right" }
+        {
+          "characterId": "kevin_park",
+          "expression": "smile",
+          "slot": "left"
+        },
+        {
+          "characterId": "maya_putri",
+          "expression": "smile",
+          "slot": "right"
+        }
       ],
       "activeSpeakerId": "maya_putri",
       "speakerName": "Maya Putri",
@@ -92,8 +140,14 @@
           "id": "l7_hangout_kevin",
           "label": "Ngopi malam santai bersama Kevin Park di sudut kedai kopi.",
           "effects": {
-            "relationship": { "npcId": "kevin_park", "friendship": 18, "emotionalConnection": 10 },
-            "metrics": { "teamTrust": 3 },
+            "relationship": {
+              "npcId": "kevin_park",
+              "friendship": 18,
+              "emotionalConnection": 10
+            },
+            "metrics": {
+              "teamTrust": 1
+            },
             "advanceTime": 45
           },
           "nextLineId": "l7_hangout_done"
@@ -102,8 +156,14 @@
           "id": "l7_hangout_maya",
           "label": "Jalan santai & beli gelato bersama Maya Putri di trotoar Arunika.",
           "effects": {
-            "relationship": { "npcId": "maya_putri", "friendship": 18, "emotionalConnection": 10 },
-            "metrics": { "teamTrust": 3 },
+            "relationship": {
+              "npcId": "maya_putri",
+              "friendship": 18,
+              "emotionalConnection": 10
+            },
+            "metrics": {
+              "teamTrust": 1
+            },
             "advanceTime": 45
           },
           "nextLineId": "l7_hangout_done"
@@ -112,8 +172,14 @@
           "id": "l7_hangout_olivia",
           "label": "Mampir minum teh hangat bersama Olivia Chen yang baru keluar kantor.",
           "effects": {
-            "relationship": { "npcId": "olivia_chen", "friendship": 18, "emotionalConnection": 10 },
-            "metrics": { "stakeholderTrust": 3 },
+            "relationship": {
+              "npcId": "olivia_chen",
+              "friendship": 18,
+              "emotionalConnection": 10
+            },
+            "metrics": {
+              "stakeholderTrust": 1
+            },
             "advanceTime": 45
           },
           "nextLineId": "l7_hangout_done"
