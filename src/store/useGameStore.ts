@@ -417,7 +417,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       ownedDecor: [],
       achievements: [],
       day: START_DAY,
-      time: START_TIME,
+      time: getStoryTimeForState(1, INITIAL_LOCATION, initFlags),
       location: INITIAL_LOCATION,
       currentLevel: 1,
       xp: 0,
@@ -546,15 +546,19 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   playVNScript: (scriptId: string) =>
-    set({
+    set((state) => ({
       activeScriptId: scriptId,
       activeDialogueNpcId: null,
+      time:
+        scriptId === 'l1_get_rest' || scriptId === 'l1_look_around_night'
+          ? '21:00'
+          : state.time,
       isSmartphoneOpen: false,
       isCareerDashboardOpen: false,
       isWardrobeOpen: false,
       isSleepModalOpen: false,
       isSaveModalOpen: false,
-    }),
+    })),
 
   closeVNScript: () => set({ activeScriptId: null }),
 
@@ -1203,7 +1207,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       ownedDecor: [],
       achievements: [],
       day: START_DAY,
-      time: START_TIME,
+      time: getStoryTimeForState(1, INITIAL_LOCATION, initFlags),
       location: INITIAL_LOCATION,
       currentLevel: 1,
       xp: 0,
