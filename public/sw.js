@@ -1,4 +1,4 @@
-const CACHE_NAME = 'product-days-v1';
+const CACHE_NAME = 'product-days-v2';
 
 const APP_SHELL_URLS = [
   '/',
@@ -40,21 +40,29 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: network-first with offline fallback to cached shell
-  if (request.mode === 'navigate') {
+  // Code & navigation: network-first so PWA updates always appear immediately
+  if (
+    request.mode === 'navigate' ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css')
+  ) {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          if (res && res.status === 200 && res.type === 'basic') {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
           return res;
         })
-        .catch(() => caches.match('/index.html'))
+        .catch(() =>
+          caches.match(request).then((m) => m || caches.match('/index.html'))
+        )
     );
     return;
   }
 
-  // Static assets (JS, CSS, PNG, WebP, fonts): cache-first + runtime cache
+  // Static images/icons: cache-first + runtime cache
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;

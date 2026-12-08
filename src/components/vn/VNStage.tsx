@@ -195,8 +195,8 @@ export function VNStage() {
 
         {/* LAYER 2: Character Busts (768x1024) dengan Dimming Karakter Diam */}
         {actors.length > 0 && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-[180px] z-10 flex items-end justify-center px-4 sm:bottom-[195px]">
-            <div className="relative flex w-full max-w-5xl items-end justify-center gap-6 sm:gap-16">
+          <div className="pointer-events-none absolute inset-x-0 bottom-[230px] z-10 flex items-end justify-center px-3 sm:bottom-[195px] sm:px-4">
+            <div className="relative flex w-full max-w-5xl items-end justify-center gap-3 sm:gap-16">
               {actors.map((actor) => {
                 const isSpeaking =
                   !activeSpeakerId ||
@@ -234,7 +234,7 @@ export function VNStage() {
                       fallbackSublabel={asset.sublabel}
                       fallbackAccent={asset.accentColor}
                       variant="bust"
-                      className="h-[260px] w-auto object-contain drop-shadow-[0_8px_16px_rgba(36,30,48,0.45)] sm:h-[340px]"
+                      className="h-[225px] w-auto object-contain drop-shadow-[0_8px_16px_rgba(36,30,48,0.45)] sm:h-[340px]"
                     />
                   </div>
                 );
