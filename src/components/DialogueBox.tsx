@@ -522,8 +522,14 @@ export function DialogueBox() {
               {!isTyping && scriptLine?.choices && scriptLine.choices.length > 0 ? (
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center gap-2 text-[11px] font-extrabold text-[#7252A5]">
-                    <PlayerAvatarPreview profile={playerProfile} size="sm" />
-                    <span>Pilihan {playerProfile.name}:</span>
+                    {activeScript?.id === 'opening_cinematic' ? (
+                      <span>Pilihan Kamu:</span>
+                    ) : (
+                      <>
+                        <PlayerAvatarPreview profile={playerProfile} size="sm" />
+                        <span>Pilihan {playerProfile.name}:</span>
+                      </>
+                    )}
                   </div>
                   {scriptLine.choices.map((choice, idx) => (
                     <button

@@ -26,7 +26,7 @@
         "id": "train_choice",
         "backgroundId": "city/street-day.png",
         "activeSpeakerId": "protagonist",
-        "speakerName": "Monolog Internal",
+        "speakerName": "Narator",
         "text": "Saat kereta berhenti di Stasiun Arunika Sentral, satu pikiran terlintas di kepalamu...",
         "choices": [
           {
